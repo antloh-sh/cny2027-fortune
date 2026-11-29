@@ -8,7 +8,14 @@ const UI_TEXT = {
     btn_start: "Begin Your Reading",
     input_birth_date: "Birth Date",
     input_unknown_time: "Unknown birth time",
-    master_blessing: "Master's Blessing"
+    master_blessing: "Master's Blessing",
+    label_date: "Birth Date (Gregorian)",
+    label_time: "Birth Time",
+    label_time_unknown: "Unknown birth time",
+    label_city: "Birth City",
+    btn_reveal: "Reveal 2027 Fortune",
+    btn_back: "Back"
+
   },
   zh: {
     welcome_title: "2027 丁未火羊年八字生肖运程馆",
@@ -16,7 +23,13 @@ const UI_TEXT = {
     btn_start: "开始排盘",
     input_birth_date: "出生日期",
     input_unknown_time: "未知出生时辰",
-    master_blessing: "大师祝语"
+    master_blessing: "大师祝语",
+    label_date: "出生日期 (公历)",
+    label_time: "出生时辰",
+    label_time_unknown: "未知出生时辰",
+    label_city: "出生城市",
+    btn_reveal: "揭秘 2027 运程",
+    btn_back: "返回"
   }
 };
 
