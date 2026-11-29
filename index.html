@@ -137,7 +137,20 @@
       <!-- Time -->
       <div style="margin-bottom: 15px;">
         <label id="label-time" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth Time</label>
-        <input type="time" id="input-time" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
+        
+        <div id="time-inputs" style="display: flex; gap: 10px;">
+          <select id="input-hour" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
+            <!-- Hours populated by JS -->
+          </select>
+          <select id="input-minute" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
+            <!-- Minutes populated by JS -->
+          </select>
+          <select id="input-ampm" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
+            <option value="AM">AM</option>
+            <option value="PM">PM</option>
+          </select>
+        </div>
+
         <div style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
           <input type="checkbox" id="input-unknown-time" style="width: 20px; height: 20px;">
           <label id="label-unknown-time" for="input-unknown-time" style="color: var(--ivory); cursor: pointer;">Unknown birth time</label>
@@ -212,6 +225,46 @@
       document.getElementById(screenId).classList.add('active');
     }
 
+    // Populate Time Dropdowns
+    function populateTime() {
+      const hourSelect = document.getElementById('input-hour');
+      const minuteSelect = document.getElementById('input-minute');
+      const unknownCheckbox = document.getElementById('input-unknown-time');
+      const timeInputs = document.getElementById('time-inputs');
+
+      // Populate Hours (1 to 12)
+      for (let h = 1; h <= 12; h++) {
+        const opt = document.createElement('option');
+        opt.value = h;
+        opt.textContent = h < 10 ? '0' + h : h;
+        hourSelect.appendChild(opt);
+      }
+
+      // Populate Minutes (00 to 59)
+      for (let m = 0; m <= 59; m++) {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = m < 10 ? '0' + m : m;
+        minuteSelect.appendChild(opt);
+      }
+
+      // Default to 12:00 PM
+      hourSelect.value = "12";
+      minuteSelect.value = "00";
+      document.getElementById('input-ampm').value = "PM";
+
+      // Handle "Unknown birth time" checkbox
+      unknownCheckbox.addEventListener('change', (e) => {
+        if (e.target.checked) {
+          timeInputs.style.opacity = '0.3';
+          timeInputs.style.pointerEvents = 'none';
+        } else {
+          timeInputs.style.opacity = '1';
+          timeInputs.style.pointerEvents = 'auto';
+        }
+      });
+    }    
+    
     // Populate Date Dropdowns
     function populateDates() {
       const yearSelect = document.getElementById('input-year');
@@ -323,6 +376,7 @@
     // Initialize everything when the page loads
     window.addEventListener('DOMContentLoaded', () => {
       populateDates();
+      populateTime();
       setupCitySearch();
     });
   </script>
