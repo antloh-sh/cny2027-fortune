@@ -212,8 +212,10 @@
   </div>
 
   <!-- Scripts -->
+  <script src="./lib/lunar.min.js"></script>
   <script src="./data/cities.js"></script>
   <script src="./data/forecasts.js"></script>
+  
   <script>
     let currentLang = 'en';
 
@@ -402,6 +404,91 @@
       });
     }
 
+    // --- Copied Engine Logic from Phase 1 Harness ---
+    const StrengthScorer = (() => {
+      const HIDDEN = {
+        '子':['癸'], '丑':['己','癸','辛'], '寅':['甲','丙','戊'], '卯':['乙'],
+        '辰':['戊','乙','癸'], '巳':['丙','庚','戊'], '午':['丁','己'], '未':['己','丁','乙'],
+        '申':['庚','壬','戊'], '酉':['辛'], '戌':['戊','辛','丁'], '亥':['壬','甲']
+      };
+      const STEM_EL = { '甲':'木','乙':'木','丙':'火','丁':'火','戊':'土','己':'土','庚':'金','辛':'金','壬':'水','癸':'水' };
+      const CLASH = { '子':'午','午':'子','丑':'未','未':'丑','寅':'申','申':'寅','卯':'酉','酉':'卯','辰':'戌','戌':'辰','巳':'亥','亥':'巳' };
+      const PRODUCES = { '木':'火','火':'土','土':'金','金':'水','水':'木' };
+
+      function isSupport(dmEl, el) { return el === dmEl || PRODUCES[el] === dmEl; }
+
+      function score(pillars, dayMasterStem) {
+        const dmEl = STEM_EL[dayMasterStem];
+        const hasHour = !!pillars.hour;
+        const max = hasHour ? 100 : 81;
+        let earned = 0;
+
+        const monthBranch = pillars.month[1];
+        const monthPrimaryEl = STEM_EL[HIDDEN[monthBranch][0]];
+        let monthScore = 0;
+        if (isSupport(dmEl, monthPrimaryEl)) monthScore = 40;
+        else if (PRODUCES[dmEl] === monthPrimaryEl) monthScore = 12;
+
+        const dayBranch = pillars.day[1];
+        const yearBranch = pillars.year[1];
+        if (CLASH[monthBranch] === dayBranch || CLASH[monthBranch] === yearBranch) {
+          monthScore = Math.max(0, monthScore - 12);
+        }
+        earned += monthScore;
+
+        const nonMonth = [dayBranch, yearBranch];
+        if (hasHour) nonMonth.push(pillars.hour[1]);
+        for (const br of nonMonth) {
+          let bs = 0;
+          (HIDDEN[br] || []).forEach((stem, i) => {
+            if (isSupport(dmEl, STEM_EL[stem])) bs += [8, 3, 1][i] || 0;
+          });
+          earned += bs;
+        }
+
+        const stemScores = [
+          { pos: 'month', stem: pillars.month[0], pts: 10 },
+          { pos: 'year',  stem: pillars.year[0],  pts: 7  }
+        ];
+        if (hasHour) stemScores.push({ pos: 'hour', stem: pillars.hour[0], pts: 7 });
+        for (const s of stemScores) {
+          if (isSupport(dmEl, STEM_EL[s.stem])) earned += s.pts;
+        }
+
+        return { earned, max, norm: (earned / max) * 100 };
+      }
+
+      function classify(norm, hasHour) {
+        if (hasHour) {
+          if (norm >= 55) return 'Strong (身强)';
+          if (norm >= 40) return 'Balanced/Inconclusive (中和)';
+          return 'Weak (身弱)';
+        }
+        if (norm >= 61.2) return 'Strong (身强)';
+        if (norm > 33.8) return 'Balanced/Inconclusive (中和)';
+        return 'Weak (身弱)';
+      }
+      return { score, classify };
+    })();
+
+    const InterpretationAssembler = (() => {
+      function assemble(classification) {
+        const result = { strengthLabel: classification, balancingElement: null, hetuNumbers: [], hetuColors: [], transitionClause: "" };
+        if (classification.includes('Strong')) {
+          result.strengthLabel = "Vibrant & Self-Directed (身强·蓄势待发)";
+          result.balancingElement = "Metal / Water (moderating)";
+        } else if (classification.includes('Weak')) {
+          result.strengthLabel = "Receptive & Adaptable (身弱·借势纳福)";
+          result.balancingElement = "Wood / Fire (supportive)";
+        } else {
+          result.strengthLabel = "Harmonious & Fluid (中和·圆融通达)";
+          result.transitionClause = "While your core chart favours steady pacing, 2027's branch dynamics invite adaptability...";
+        }
+        return result;
+      }
+      return { assemble };
+    })();
+    
     // Generate the Fortune Card
     function generateFortune() {
       // 1. Get inputs
