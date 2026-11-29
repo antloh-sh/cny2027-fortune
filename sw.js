@@ -4,6 +4,7 @@ const CORE_ASSETS = [
   './index.html',
   './manifest.json',
   './lib/lunar.min.js',
+  './lib/html2canvas.min.js',
   './data/forecasts.js',
   './data/cities.js',
   './assets/icon.svg'
