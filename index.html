@@ -699,7 +699,6 @@
       if (zodiacBranch === '子') zodiacDesc = text.zodiac_rat;
       if (zodiacBranch === '戌') zodiacDesc = text.zodiac_dog;
 
-      // Dynamic Wishes
       const selectedWishes = Array.from(document.querySelectorAll('.wish-checkbox:checked')).map(cb => cb.value);
       let wishText = "";
       const dayElement = STEM_EN[ec.getDay()[0]].split(' ')[1].toLowerCase();
@@ -708,14 +707,14 @@
         selectedWishes.forEach(w => {
           if (WISH_GUIDANCE[currentLang][w]) {
             const dynamicText = getDynamicWish(dayElement, w, currentLang);
-            wishText += `${WISH_GUIDANCE[currentLang][w].title}: ${dynamicText}\n\n`;
+            wishText += `${WISH_GUIDANCE[currentLang][w].title}: ${dynamicText}\n`;
           }
         });
       }
 
       document.getElementById('result-chart').textContent = chartStr;
       document.getElementById('result-strength').textContent = profileData.title;
-      document.getElementById('result-strength-desc').textContent = profileData.description + `\n\n${luckProfile.title}: ${luckProfile.description}`;
+      document.getElementById('result-strength-desc').textContent = profileData.description + ` ${luckProfile.title}: ${luckProfile.description}`;
       document.getElementById('result-zodiac').textContent = zodiacDesc;
       
       const wishSection = document.getElementById('result-wishes-section');
@@ -725,19 +724,18 @@
       } else {
         wishSection.style.display = 'none';
       }
+
+      // 2027 Annual Influence
+      const annualInfluence = ANNUAL_2027[currentLang][dayStemEn] || fallbackStr;
       
       let transitionStr = "";
       if (classification.includes('Balanced')) {
         transitionStr = currentLang === 'en' 
-          ? "While your core chart favours steady pacing, 2027's branch dynamics invite adaptability..." 
-          : "虽然您的命局偏好稳健步伐，但2027年的地支动态邀请您灵活应变...";
+          ? "While your core chart favours steady pacing, 2027's branch dynamics invite adaptability... " 
+          : "虽然您的命局偏好稳健步伐，但2027年的地支动态邀请您灵活应变... ";
       }
-      
-      const fallbackStr = currentLang === 'en' 
-        ? "The warm Fire-Earth energy invites steady growth and meaningful action." 
-        : "温暖的火焰与大地能量邀请您稳步成长与行动。";
 
-      document.getElementById('result-annual').textContent = `${text.annual_prefix} ${transitionStr || fallbackStr}`;
+      document.getElementById('result-annual').textContent = `${text.annual_prefix} ${transitionStr} ${annualInfluence}`;
       
       const blessing = currentLang === 'en' ? MASTERS_BLESSINGS.en.ding_wei : MASTERS_BLESSINGS.zh.ding_wei;
       document.getElementById('result-blessing').textContent = blessing;
@@ -794,7 +792,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v6').then((cache) => {
+          caches.open('cny2027-bazi-cache-v8').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
