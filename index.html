@@ -195,6 +195,16 @@
       document.getElementById('label-city').textContent = text.label_city;
       document.getElementById('btn-reveal').textContent = text.btn_reveal;
       document.getElementById('btn-back').textContent = text.btn_back;
+
+      // Update the City input text if a city is already selected
+      const cityInput = document.getElementById('input-city');
+      if (cityInput && window.CITIES_DATA) {
+        const currentText = cityInput.value;
+        const matchedCity = CITIES_DATA.find(c => currentText.includes(c.name_en) || currentText.includes(c.name_zh));
+        if (matchedCity) {
+          cityInput.value = currentLang === 'en' ? matchedCity.name_en : matchedCity.name_zh;
+        }
+      }
     }
 
     function goToScreen(screenId) {
@@ -237,20 +247,16 @@
 
     // Custom City Search Logic
     function setupCitySearch() {
-      console.log("Setting up city search...");
       const input = document.getElementById('input-city');
       const dropdown = document.getElementById('city-dropdown');
       
-      if (!input || !dropdown) {
-        console.error("Could not find city input or dropdown elements!");
-        return;
-      }
+      if (!input || !dropdown) return;
 
-      // Default to Singapore
+      // Default to Singapore (in current language)
       if (window.CITIES_DATA) {
         const singapore = CITIES_DATA.find(c => c.name_en === 'Singapore');
         if (singapore) {
-          input.value = `${singapore.name_en} / ${singapore.name_zh}`;
+          input.value = currentLang === 'en' ? singapore.name_en : singapore.name_zh;
         }
       }
 
@@ -260,15 +266,18 @@
 
         const search = filterText.toLowerCase();
         
-        // Filter logic
+        // Filter logic - now language aware
         const matches = CITIES_DATA.filter(c => {
           const enName = (c.name_en || '').toLowerCase();
           const zhName = c.name_zh || '';
           const enCountry = (c.country_en || '').toLowerCase();
+          const zhCountry = c.country_zh || '';
           
-          return enName.includes(search) || 
-                 zhName.includes(filterText) ||
-                 enCountry.includes(search);
+          if (currentLang === 'en') {
+            return enName.includes(search) || enCountry.includes(search);
+          } else {
+            return zhName.includes(filterText) || zhCountry.includes(filterText);
+          }
         });
 
         if (matches.length === 0) {
@@ -278,15 +287,20 @@
 
         matches.forEach(city => {
           const div = document.createElement('div');
-          div.style.padding = '10px';
+          div.style.padding = '12px';
           div.style.cursor = 'pointer';
-          div.style.borderBottom = '1px solid #ccc';
-          div.style.color = 'var(--crimson)';
+          div.style.borderBottom = '1px solid #ddd';
+          div.style.color = '#450a0a';
           div.style.fontSize = '1rem';
-          div.textContent = `${city.name_en} / ${city.name_zh}`;
           
+          // Display in the active language
+          div.textContent = currentLang === 'en' ? city.name_en : city.name_zh;
+          
+          div.addEventListener('mouseover', () => { div.style.backgroundColor = '#e8c07a'; });
+          div.addEventListener('mouseout', () => { div.style.backgroundColor = 'transparent'; });
+
           div.addEventListener('click', () => {
-            input.value = `${city.name_en} / ${city.name_zh}`;
+            input.value = currentLang === 'en' ? city.name_en : city.name_zh;
             dropdown.style.display = 'none';
           });
 
@@ -294,18 +308,10 @@
         });
 
         dropdown.style.display = 'block';
-        dropdown.style.backgroundColor = '#f5e6c8';
-        dropdown.style.zIndex = '9999';
       }
 
-      input.addEventListener('input', (e) => {
-        console.log("Typing:", e.target.value);
-        renderDropdown(e.target.value);
-      });
-
-      input.addEventListener('focus', (e) => {
-        renderDropdown(e.target.value);
-      });
+      input.addEventListener('input', (e) => renderDropdown(e.target.value));
+      input.addEventListener('focus', (e) => renderDropdown(e.target.value));
 
       document.addEventListener('click', (e) => {
         if (e.target !== input && e.target !== dropdown) {
