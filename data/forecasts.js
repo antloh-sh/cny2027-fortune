@@ -75,7 +75,25 @@ const BAZI_PROFILES = {
     bing_bal: { title: "Bing Fire (Balanced)", description: "Your Bing Fire is beautifully balanced. You radiate just the right amount of warmth and light, naturally attracting positive energy in 2027." },
     ding_strong: { title: "Ding Fire (Strong)", description: "As a strong Ding Fire, you are a guiding flame. 2027 is a year for you to focus your inner light on specific goals and inspire those around you." },
     ding_weak: { title: "Ding Fire (Weak)", description: "As a gentle Ding Fire, you are like a candle. 2027 invites you to protect your spark, seeking supportive environments where your light can grow." },
-    ding_bal: { title: "Ding Fire (Balanced)", description: "Your Ding Fire is perfectly aligned. You bring clarity and comfort to any space, navigating 2027 with calm and focused intention." }
+    ding_bal: { title: "Ding Fire (Balanced)", description: "Your Ding Fire is perfectly aligned. You bring clarity and comfort to any space, navigating 2027 with calm and focused intention." },
+    wu_strong: { title: "Wu Earth (Strong)", description: "As a strong Wu Earth, you are a towering mountain. 2027's Fire energy warms your soil, giving you the stability to support others and manifest your goals." },
+    wu_weak: { title: "Wu Earth (Weak)", description: "As a gentle Wu Earth, you thrive with warmth. 2027 invites you to build your foundations steadily and trust your inner resilience." },
+    wu_bal: { title: "Wu Earth (Balanced)", description: "Your Wu Earth is beautifully grounded. You provide a calm, steady presence in 2027, easily weathering life's changes." },
+    ji_strong: { title: "Ji Earth (Strong)", description: "As a strong Ji Earth, you are rich and fertile soil. 2027 is a year for cultivating your ideas and nurturing meaningful projects." },
+    ji_weak: { title: "Ji Earth (Weak)", description: "As a delicate Ji Earth, you need gentle tending. 2027 encourages you to prioritize self-care and surround yourself with supportive people." },
+    ji_bal: { title: "Ji Earth (Balanced)", description: "Your Ji Earth is perfectly composed. You bring harmony and nourishment to your relationships and endeavors in 2027." },
+    geng_strong: { title: "Geng Metal (Strong)", description: "As a strong Geng Metal, you are a forged sword. 2027's Fire refines your edge, helping you cut through obstacles with precision and purpose." },
+    geng_weak: { title: "Geng Metal (Weak)", description: "As a gentle Geng Metal, you are unrefined ore. 2027 offers opportunities to learn, polish your skills, and discover your true strength." },
+    geng_bal: { title: "Geng Metal (Balanced)", description: "Your Geng Metal is perfectly honed. You possess a clear mind and a sharp intuition, navigating 2027 with decisive action." },
+    xin_strong: { title: "Xin Metal (Strong)", description: "As a strong Xin Metal, you are a gleaming jewel. 2027 allows you to shine, attracting appreciation for your refined skills and attention to detail." },
+    xin_weak: { title: "Xin Metal (Weak)", description: "As a delicate Xin Metal, you are a precious gem. 2027 invites you to protect your energy and focus on quality over quantity." },
+    xin_bal: { title: "Xin Metal (Balanced)", description: "Your Xin Metal is beautifully polished. You bring elegance and clarity to your interactions, making 2027 a year of graceful progress." },
+    ren_strong: { title: "Ren Water (Strong)", description: "As a strong Ren Water, you are a powerful river. 2027's Earth energy provides banks to direct your immense flow toward meaningful goals." },
+    ren_weak: { title: "Ren Water (Weak)", description: "As a gentle Ren Water, you are a stream. 2027 encourages you to seek out the right channels to express your creativity and wisdom." },
+    ren_bal: { title: "Ren Water (Balanced)", description: "Your Ren Water is perfectly navigated. You adapt fluidly to 2027's currents, moving with wisdom and ease." },
+    gui_strong: { title: "Gui Water (Strong)", description: "As a strong Gui Water, you are a deep ocean. 2027 invites you to explore your vast inner depths and support others with your abundant wisdom." },
+    gui_weak: { title: "Gui Water (Weak)", description: "As a delicate Gui Water, you are morning mist. 2027 invites you to conserve your energy and seek clarity in peaceful, nurturing environments." },
+    gui_bal: { title: "Gui Water (Balanced)", description: "Your Gui Water is perfectly clear. You possess a quiet, intuitive power that allows you to gently influence and nourish your surroundings." }
   },
   zh: {
     jia_strong: { title: "甲木·身强", description: "身强的甲木如同参天大树。2027年的火羊能量非常适合您将强大的动力转化为创造力与领导力。" },
@@ -89,7 +107,25 @@ const BAZI_PROFILES = {
     bing_bal: { title: "丙火·中和", description: "您的丙火命局完美平衡。您散发着恰到好处的温暖与光芒，在2027年自然吸引正能量。" },
     ding_strong: { title: "丁火·身强", description: "身强的丁火如同指路明灯。2027年是您将内心的光芒聚焦于特定目标，并启发周围人的一年。" },
     ding_weak: { title: "丁火·身弱", description: "柔弱的丁火宛如烛光。2027年邀请您保护内心的火花，寻找能助您光大的支持性环境。" },
-    ding_bal: { title: "丁火·中和", description: "您的丁火命局完美对齐。您为任何空间带来清晰与舒适，以平静和专注的意图驾驭2027年。" }
+    ding_bal: { title: "丁火·中和", description: "您的丁火命局完美对齐。您为任何空间带来清晰与舒适，以平静和专注的意图驾驭2027年。" },
+    wu_strong: { title: "戊土·身强", description: "身强的戊土如同巍峨高山。2027年的火能量温暖您的土壤，赋予您稳固的基础去支撑他人并实现目标。" },
+    wu_weak: { title: "戊土·身弱", description: "柔和的戊土需要温暖。2027年邀请您稳步建立基础，相信内在的韧性。" },
+    wu_bal: { title: "戊土·中和", description: "您的戊土命局完美扎根。您在2027年展现出平静稳健的存在感，能轻松应对生活的变化。" },
+    ji_strong: { title: "己土·身强", description: "身强的己土如同肥沃的土壤。2027年是您耕耘思想、培育有意义项目的一年。" },
+    ji_weak: { title: "己土·身弱", description: "柔弱的己土需要悉心照料。2027年鼓励您优先自我照顾，并与支持您的人为伴。" },
+    ji_bal: { title: "己土·中和", description: "您的己土命局恰如其分。2027年，您为人际关系和事业带来和谐与滋养。" },
+    geng_strong: { title: "庚金·身强", description: "身强的庚金如同锻造的利剑。2027年的火淬炼您的锋芒，助您以精准和目标斩断障碍。" },
+    geng_weak: { title: "庚金·身弱", description: "柔和的庚金是未提炼的矿石。2027年提供机会让您学习、打磨技能，发现真正的力量。" },
+    geng_bal: { title: "庚金·中和", description: "您的庚金命局完美打磨。您头脑清晰、直觉敏锐，以果断的行动驾驭2027年。" },
+    xin_strong: { title: "辛金·身强", description: "身强的辛金如同闪耀的珠宝。2027年让您绽放光芒，以精致的技能和对细节的关注获得赏识。" },
+    xin_weak: { title: "辛金·身弱", description: "柔弱的辛金是珍贵的宝石。2027年邀请您保护能量，注重质量而非数量。" },
+    xin_bal: { title: "辛金·中和", description: "您的辛金命局光彩夺目。您在人际互动中带来优雅与清晰，让2027年成为优雅进步的一年。" },
+    ren_strong: { title: "壬水·身强", description: "身强的壬水如同奔腾的江河。2027年的土能量为您的浩瀚水流提供堤岸，引导您走向有意义的目标。" },
+    ren_weak: { title: "壬水·身弱", description: "柔和的壬水是涓涓细流。2027年鼓励您寻找正确的渠道，表达您的创造力与智慧。" },
+    ren_bal: { title: "壬水·中和", description: "您的壬水命局完美导航。您从容顺应2027年的水流，以智慧与从容前行。" },
+    gui_strong: { title: "癸水·身强", description: "身强的癸水如同深邃的海洋。2027年邀请您探索内在的深渊，以丰沛的智慧支持他人。" },
+    gui_weak: { title: "癸水·身弱", description: "柔弱的癸水是清晨的薄雾。2027年邀请您保存能量，在宁静、滋养的环境中寻求清晰。" },
+    gui_bal: { title: "癸水·中和", description: "您的癸水命局清澈透明。您拥有静谧的直觉力量，能温柔地影响并滋养周围的环境。" }
   }
 };
 
