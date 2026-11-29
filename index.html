@@ -151,7 +151,7 @@
         <input type="text" id="input-city" placeholder="Search city..." autocomplete="off" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem; box-sizing: border-box;">
         
         <!-- Custom Dropdown -->
-        <div id="city-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--ivory); border: 1px solid var(--gold); border-top: none; border-radius: 0 0 4px 4px; max-height: 200px; overflow-y: auto; z-index: 1000; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+        <div id="city-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--ivory); border: 1px solid var(--gold); border-top: none; border-radius: 0 0 4px 4px; max-height: 200px; overflow-y: auto; z-index: 9999; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
           <!-- Items populated by JS -->
         </div>
       </div>
@@ -238,16 +238,20 @@
 
     // Custom City Search Logic
     function setupCitySearch() {
+      console.log("Setting up city search...");
       const input = document.getElementById('input-city');
       const dropdown = document.getElementById('city-dropdown');
-      let selectedCityObj = null;
+      
+      if (!input || !dropdown) {
+        console.error("Could not find city input or dropdown elements!");
+        return;
+      }
 
       // Default to Singapore
       if (window.CITIES_DATA) {
         const singapore = CITIES_DATA.find(c => c.name_en === 'Singapore');
         if (singapore) {
           input.value = `${singapore.name_en} / ${singapore.name_zh}`;
-          selectedCityObj = singapore;
         }
       }
 
@@ -256,16 +260,16 @@
         if (!window.CITIES_DATA) return;
 
         const search = filterText.toLowerCase();
+        
+        // Filter logic
         const matches = CITIES_DATA.filter(c => {
-          const enName = c.name_en ? c.name_en.toLowerCase() : '';
-          const zhName = c.name_zh ? c.name_zh : '';
-          const enCountry = c.country_en ? c.country_en.toLowerCase() : '';
-          const zhCountry = c.country_zh ? c.country_zh : '';
+          const enName = (c.name_en || '').toLowerCase();
+          const zhName = c.name_zh || '';
+          const enCountry = (c.country_en || '').toLowerCase();
           
           return enName.includes(search) || 
                  zhName.includes(filterText) ||
-                 enCountry.includes(search) ||
-                 zhCountry.includes(filterText);
+                 enCountry.includes(search);
         });
 
         if (matches.length === 0) {
@@ -277,17 +281,13 @@
           const div = document.createElement('div');
           div.style.padding = '10px';
           div.style.cursor = 'pointer';
-          div.style.borderBottom = '1px solid rgba(0,0,0,0.1)';
+          div.style.borderBottom = '1px solid #ccc';
           div.style.color = 'var(--crimson)';
           div.style.fontSize = '1rem';
           div.textContent = `${city.name_en} / ${city.name_zh}`;
           
-          div.addEventListener('mouseover', () => div.style.background = 'var(--gold)');
-          div.addEventListener('mouseout', () => div.style.background = 'transparent');
-
           div.addEventListener('click', () => {
             input.value = `${city.name_en} / ${city.name_zh}`;
-            selectedCityObj = city;
             dropdown.style.display = 'none';
           });
 
@@ -298,7 +298,7 @@
       }
 
       input.addEventListener('input', (e) => {
-        selectedCityObj = null;
+        console.log("Typing:", e.target.value);
         renderDropdown(e.target.value);
       });
 
@@ -309,11 +309,6 @@
       document.addEventListener('click', (e) => {
         if (e.target !== input && e.target !== dropdown) {
           dropdown.style.display = 'none';
-          
-          if (input.value.trim() === '' && window.CITIES_DATA) {
-             const sg = CITIES_DATA.find(c => c.name_en === 'Singapore');
-             if (sg) input.value = `${sg.name_en} / ${sg.name_zh}`;
-          }
         }
       });
     }
