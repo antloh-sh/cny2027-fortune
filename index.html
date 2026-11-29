@@ -256,11 +256,17 @@
         if (!window.CITIES_DATA) return;
 
         const search = filterText.toLowerCase();
-        const matches = CITIES_DATA.filter(c => 
-          c.name_en.toLowerCase().includes(search) || 
-          c.name_zh.includes(filterText) ||
-          c.country_en.toLowerCase().includes(search)
-        );
+        const matches = CITIES_DATA.filter(c => {
+          const enName = c.name_en ? c.name_en.toLowerCase() : '';
+          const zhName = c.name_zh ? c.name_zh : '';
+          const enCountry = c.country_en ? c.country_en.toLowerCase() : '';
+          const zhCountry = c.country_zh ? c.country_zh : '';
+          
+          return enName.includes(search) || 
+                 zhName.includes(filterText) ||
+                 enCountry.includes(search) ||
+                 zhCountry.includes(filterText);
+        });
 
         if (matches.length === 0) {
           dropdown.style.display = 'none';
