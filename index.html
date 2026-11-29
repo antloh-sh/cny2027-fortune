@@ -357,7 +357,7 @@
       document.getElementById('ceremony-title').textContent = currentLang === 'en' ? "Preparing your 2027 Fortune Card..." : "正在为您呈献 2027 运程卡...";
       document.getElementById('ceremony-subtitle').textContent = currentLang === 'en' ? "Aligning the stars and elements..." : "正在推演星辰与五行...";
       document.getElementById('btn-skip').textContent = currentLang === 'en' ? "Skip Animation" : "跳过";
-
+      
       // Translate Disclaimer
       document.getElementById('disclaimer-text').textContent = currentLang === 'en' 
         ? "Chinese metaphysical interpretations are based on traditional cultural systems and are intended for entertainment and personal reflection. They should not be treated as guaranteed predictions or professional medical, financial, or legal advice."
@@ -680,4 +680,57 @@
           : "虽然您的命局偏好稳健步伐，但2027年的地支动态邀请您灵活应变...";
       }
       
-      const fallbackStr = currentLang === '
+      const fallbackStr = currentLang === 'en' 
+        ? "The warm Fire-Earth energy invites steady growth and meaningful action." 
+        : "温暖的火焰与大地能量邀请您稳步成长与行动。";
+
+      document.getElementById('result-annual').textContent = `${text.annual_prefix} ${transitionStr || fallbackStr}`;
+      
+      const blessing = currentLang === 'en' ? MASTERS_BLESSINGS.en.ding_wei : MASTERS_BLESSINGS.zh.ding_wei;
+      document.getElementById('result-blessing').textContent = blessing;
+      
+      // Show Ceremony Screen
+      goToScreen('screen-ceremony');
+      
+      // Wait 3.5 seconds, then show result
+      setTimeout(() => {
+        // Check if user hasn't already skipped
+        if (document.getElementById('screen-ceremony').classList.contains('active')) {
+          goToScreen('screen-result');
+        }
+      }, 3500);
+    }
+
+    // Initialize everything when the page loads
+    window.addEventListener('DOMContentLoaded', () => {
+      populateDates();
+      populateTime();
+      setupCitySearch();
+    });
+  </script>
+  
+  <script>
+    // Register Service Worker for offline support
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          console.log('Service Worker registered!', reg);
+          
+          // Check if all assets are cached
+          caches.open('cny2027-bazi-cache-v2').then((cache) => {
+            cache.keys().then((keys) => {
+              // If we have cached files, show the badge
+              if (keys.length > 0) {
+                const badge = document.getElementById('offline-badge');
+                if (badge) badge.style.display = 'flex';
+              }
+            });
+          });
+        }).catch((err) => {
+          console.log('Service Worker registration failed:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
