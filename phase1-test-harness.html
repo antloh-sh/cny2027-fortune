@@ -102,7 +102,7 @@ const BaZiIntervalEngine = (() => {
     const h = Math.floor(startMin / 60), m = startMin % 60;
     const solar = Solar.fromYmdHms(year, month, day, h, m, 0);
     const ec = solar.getLunar().getEightChar();
-    return { year: ec.getYear(), month: ec.getMonth(), day: ec.getDay(), hour: ec.getHour() };
+    return { year: ec.getYear(), month: ec.getMonth(), day: ec.getDay(), hour: ec.getTime() };
   }
 
   return { segmentDate, pillarsForSegment, getJieTimestampsOnDate };
