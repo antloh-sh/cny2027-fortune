@@ -87,6 +87,7 @@
       background-color: var(--gold);
       color: var(--crimson);
     }
+    
     /* Character Animation */
     .character-container {
       margin-bottom: 20px;
@@ -133,9 +134,11 @@
       <button id="btn-lang-zh" onclick="setLanguage('zh')">中文 (简体)</button>
     </div>
     <h1 id="welcome-title">2027 Fire Goat Fortune Pavilion</h1>
+    
     <div class="character-container">
       <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Confucius_Tang_Dynasty.jpg/400px-Confucius_Tang_Dynasty.jpg" alt="Fortune Master" class="character-img">
     </div>
+    
     <p id="welcome-subtitle">A culturally respectful and festive web application for your 2027 annual forecast.</p>
     <button onclick="goToScreen('screen-input')" id="btn-start">Begin Your Reading</button>
   </div>
@@ -268,6 +271,23 @@
   <script>
     let currentLang = 'en';
 
+    // Translation maps for BaZi pillars
+    const STEM_EN = {
+      '甲': 'Yang Wood', '乙': 'Yin Wood', '丙': 'Yang Fire', '丁': 'Yin Fire', '戊': 'Yang Earth',
+      '己': 'Yin Earth', '庚': 'Yang Metal', '辛': 'Yin Metal', '壬': 'Yang Water', '癸': 'Yin Water'
+    };
+    const BRANCH_EN = {
+      '子': 'Rat', '丑': 'Ox', '寅': 'Tiger', '卯': 'Rabbit', '辰': 'Dragon', '巳': 'Snake',
+      '午': 'Horse', '未': 'Goat', '申': 'Monkey', '酉': 'Rooster', '戌': 'Dog', '亥': 'Pig'
+    };
+
+    function translatePillar(pillarStr, lang) {
+      if (lang === 'zh' || !pillarStr || pillarStr === '未知' || pillarStr === 'Unknown') return pillarStr;
+      const stem = pillarStr[0];
+      const branch = pillarStr[1];
+      return `${STEM_EN[stem] || stem} ${BRANCH_EN[branch] || branch}`;
+    }
+
     function setLanguage(lang) {
       currentLang = lang;
       
@@ -308,16 +328,44 @@
       document.getElementById('btn-skip').textContent = currentLang === 'en' ? "Skip Animation" : "跳过";
     }
 
-      // Translate Fortune Card Headers
-      document.getElementById('title-bazi').textContent = currentLang === 'en' ? "1. Natal BaZi Foundation" : "1. 先天八字根基";
-      document.getElementById('title-annual').textContent = currentLang === 'en' ? "2. 2027 Annual Influence" : "2. 2027 流年运势";
-      document.getElementById('title-zodiac').textContent = currentLang === 'en' ? "3. Zodiac Outlook" : "3. 生肖解析";
-      document.getElementById('title-blessing').textContent = currentLang === 'en' ? "Master's Blessing" : "大师祝语";
-    }
-
     function goToScreen(screenId) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(screenId).classList.add('active');
+    }
+
+    // Populate Date Dropdowns
+    function populateDates() {
+      const yearSelect = document.getElementById('input-year');
+      const daySelect = document.getElementById('input-day');
+      const monthSelect = document.getElementById('input-month');
+
+      for (let y = 2027; y >= 1920; y--) {
+        const opt = document.createElement('option');
+        opt.value = y;
+        opt.textContent = y;
+        yearSelect.appendChild(opt);
+      }
+      
+      // Set default to 70 years ago
+      const defaultYear = new Date().getFullYear() - 70;
+      yearSelect.value = defaultYear.toString();
+
+      function updateDays() {
+        const y = parseInt(yearSelect.value);
+        const m = parseInt(monthSelect.value);
+        const daysInMonth = new Date(y, m, 0).getDate();
+        daySelect.innerHTML = '';
+        for (let d = 1; d <= daysInMonth; d++) {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d < 10 ? '0' + d : d;
+          daySelect.appendChild(opt);
+        }
+      }
+
+      yearSelect.addEventListener('change', updateDays);
+      monthSelect.addEventListener('change', updateDays);
+      updateDays();
     }
 
     // Populate Time Dropdowns
@@ -359,41 +407,6 @@
           timeInputs.style.pointerEvents = 'auto';
         }
       });
-    }    
-    
-    // Populate Date Dropdowns
-    function populateDates() {
-      const yearSelect = document.getElementById('input-year');
-      const daySelect = document.getElementById('input-day');
-      const monthSelect = document.getElementById('input-month');
-
-      for (let y = 2027; y >= 1920; y--) {
-        const opt = document.createElement('option');
-        opt.value = y;
-        opt.textContent = y;
-        yearSelect.appendChild(opt);
-      }
-      
-      // Set default to 70 years ago
-      const defaultYear = new Date().getFullYear() - 70;
-      yearSelect.value = defaultYear.toString();
-
-      function updateDays() {
-        const y = parseInt(yearSelect.value);
-        const m = parseInt(monthSelect.value);
-        const daysInMonth = new Date(y, m, 0).getDate();
-        daySelect.innerHTML = '';
-        for (let d = 1; d <= daysInMonth; d++) {
-          const opt = document.createElement('option');
-          opt.value = d;
-          opt.textContent = d < 10 ? '0' + d : d;
-          daySelect.appendChild(opt);
-        }
-      }
-
-      yearSelect.addEventListener('change', updateDays);
-      monthSelect.addEventListener('change', updateDays);
-      updateDays();
     }
 
     // Custom City Search Logic
@@ -417,7 +430,7 @@
 
         const search = filterText.toLowerCase();
         
-        // Filter logic - now language aware
+        // Filter logic - language aware
         const matches = CITIES_DATA.filter(c => {
           const enName = (c.name_en || '').toLowerCase();
           const zhName = c.name_zh || '';
@@ -459,6 +472,8 @@
         });
 
         dropdown.style.display = 'block';
+        dropdown.style.backgroundColor = '#f5e6c8';
+        dropdown.style.zIndex = '9999';
       }
 
       input.addEventListener('input', (e) => renderDropdown(e.target.value));
@@ -554,25 +569,8 @@
         return result;
       }
       return { assemble };
-    })();    
+    })();
 
-    // Translation maps for BaZi pillars
-    const STEM_EN = {
-      '甲': 'Yang Wood', '乙': 'Yin Wood', '丙': 'Yang Fire', '丁': 'Yin Fire', '戊': 'Yang Earth',
-      '己': 'Yin Earth', '庚': 'Yang Metal', '辛': 'Yin Metal', '壬': 'Yang Water', '癸': 'Yin Water'
-    };
-    const BRANCH_EN = {
-      '子': 'Rat', '丑': 'Ox', '寅': 'Tiger', '卯': 'Rabbit', '辰': 'Dragon', '巳': 'Snake',
-      '午': 'Horse', '未': 'Goat', '申': 'Monkey', '酉': 'Rooster', '戌': 'Dog', '亥': 'Pig'
-    };
-
-    function translatePillar(pillarStr, lang) {
-      if (lang === 'zh' || !pillarStr || pillarStr === '未知' || pillarStr === 'Unknown') return pillarStr;
-      const stem = pillarStr[0];
-      const branch = pillarStr[1];
-      return `${STEM_EN[stem] || stem} ${BRANCH_EN[branch] || branch}`;
-    }
-    
     // Generate the Fortune Card
     function generateFortune() {
       const text = UI_TEXT[currentLang];
@@ -660,7 +658,7 @@
         }
       }, 3500);
     }
-    
+
     // Initialize everything when the page loads
     window.addEventListener('DOMContentLoaded', () => {
       populateDates();
