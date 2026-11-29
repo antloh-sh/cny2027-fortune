@@ -1,5 +1,5 @@
 # 2027 丁未火羊年八字生肖运程馆
-## 2027 Fire Goat Fortune Pavilion
+# 2027 Fire Goat Fortune Pavilion
 
 A culturally respectful, festive, mobile-first **bilingual** web app for a single Chinese New Year 2027 gathering. Guests interact with an animated digital Feng Shui master through a guided wizard to receive a transparent, warm, personalized 2027 annual forecast combining BaZi (八字 / Four Pillars of Destiny), 10-Year Luck Pillars (大运), Chinese Zodiac (生肖), Five-Element associations, Personal Wish Guidance, and a Master's Blessing (大师祝语).
 
