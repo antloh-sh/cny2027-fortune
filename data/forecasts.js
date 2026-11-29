@@ -9,6 +9,10 @@ const UI_TEXT = {
     label_date: "Birth Date",
     label_time: "Birth Time",
     label_time_unknown: "Unknown birth time",
+    label_gender: "Gender (For Luck Pillars)",
+    opt_male: "Male",
+    opt_female: "Female",
+    opt_skip: "Skip / Prefer not to say",
     label_city: "Birth City",
     btn_reveal: "Reveal 2027 Fortune",
     btn_back: "Back",
@@ -38,6 +42,10 @@ const UI_TEXT = {
     label_date: "出生日期",
     label_time: "出生时辰",
     label_time_unknown: "未知出生时辰",
+    label_gender: "性别 (用于大运排盘)",
+    opt_male: "男",
+    opt_female: "女",
+    opt_skip: "跳过 / 不愿透露",
     label_city: "出生城市",
     btn_reveal: "揭秘 2027 运程",
     btn_back: "返回",
@@ -134,61 +142,13 @@ const ZODIAC_PROFILES = {
     ox: { title: "Ox", description: "Dynamic movement, change in routine or travel, and proactive adaptation are highlighted in 2027." },
     horse: { title: "Horse", description: "Supportive partnerships, smoother collaboration, and mutual assistance." },
     rat: { title: "Rat", description: "Subtle friction or miscommunication requiring patience and clarity." },
-    dog: { title: "Dog", description: "A gentle reminder for patience, humility, and avoiding unnecessary overthinking." },
-    tiger: { title: "Tiger", description: "A standard year focusing on personal dynamics." },
-    rabbit: { title: "Rabbit", description: "A year of partial affinity, favorable for growth." },
-    dragon: { title: "Dragon", description: "A stable year for building foundations." },
-    snake: { title: "Snake", description: "A year to focus on inner wisdom and steady progress." },
-    goat: { title: "Goat", description: "Your Ben Ming Nian. Heightened visibility, fresh starts, and mindful self-care." },
-    monkey: { title: "Monkey", description: "A year for clever adaptation and seizing opportunities." },
-    rooster: { title: "Rooster", description: "A year for precision, organization, and clear communication." },
-    pig: { title: "Pig", description: "A year of partial affinity, favorable for relationships." }
+    dog: { title: "Dog", description: "A gentle reminder for patience, humility, and avoiding unnecessary overthinking." }
   },
   zh: {
     ox: { title: "生肖牛", description: "2027年强调动态的变动、常规或旅行的改变，以及主动适应。" },
     horse: { title: "生肖马", description: "利于合作与互助，人际关系顺遂，相互扶持。" },
     rat: { title: "生肖鼠", description: "易有细微摩擦或沟通不畅，需耐心与清晰。" },
-    dog: { title: "生肖狗", description: "温和提醒您保持耐心与谦虚，避免过度思虑。" },
-    tiger: { title: "生肖虎", description: "平和流年，专注于个人动态。" },
-    rabbit: { title: "生肖兔", description: "半合之年，利于成长。" },
-    dragon: { title: "生肖龙", description: "稳定之年，适合建立基础。" },
-    snake: { title: "生肖蛇", description: "专注内在智慧与稳步进展的一年。" },
-    goat: { title: "生肖羊", description: "本命年。关注度提升，新的开始，注意自我照顾。" },
-    monkey: { title: "生肖猴", description: "灵活应变，把握机遇的一年。" },
-    rooster: { title: "生肖鸡", description: "注重精确、条理与清晰沟通的一年。" },
-    pig: { title: "生肖猪", description: "半合之年，利于人际关系。" }
-  }
-};
-
-const WISH_GUIDANCE = {
-  en: {
-    career: { title: "Career & Work", guidance: "Focus on steady progress and collaboration. The Fire Goat year rewards adaptability." },
-    wealth: { title: "Wealth & Finances", guidance: "Exercise prudence. Moderate spending and seek steady investments." },
-    health: { title: "Health & Wellbeing", guidance: "Prioritize rest and balance. Avoid burnout." },
-    relationship: { title: "Relationships & Family", guidance: "Communicate clearly and nurture your bonds." },
-    growth: { title: "Personal Growth", guidance: "Learn a new skill and reflect on your inner journey." }
-  },
-  zh: {
-    career: { title: "事业与工作", guidance: "专注于稳步进展与合作。火羊年奖励适应能力。" },
-    wealth: { title: "财富与财务", guidance: "保持谨慎。适度消费，寻求稳健投资。" },
-    health: { title: "健康与身心", guidance: "优先休息与平衡。避免过度疲劳。" },
-    relationship: { title: "人际关系与家庭", guidance: "清晰沟通，滋养您的人际纽带。" },
-    growth: { title: "个人成长", guidance: "学习新技能，反思内心旅程。" }
-  }
-};
-
-const MASTERS_BLESSINGS = {
-  en: {
-    ding_wei: "Ding-Wei Auspiciousness",
-    shun_sui: "Smooth & Peaceful",
-    rui_qi: "Auspicious Energy Fills the Home",
-    he_qi: "Harmony Brings Blessings"
-  },
-  zh: {
-    ding_wei: "丁未吉庆",
-    shun_sui: "顺遂安康",
-    rui_qi: "瑞气盈门",
-    he_qi: "和气致祥"
+    dog: { title: "生肖狗", description: "温和提醒您保持耐心与谦虚，避免过度思虑。" }
   }
 };
 
@@ -206,5 +166,20 @@ const LUCK_PILLAR_PROFILES = {
     earth: { title: "土运", description: "稳定、扎根与巩固的周期。您的能量将导向建立坚实基础与滋养关系。" },
     metal: { title: "金运", description: "精炼、自律与果断行动的周期。您的能量将导向摒弃多余，追求清晰。" },
     water: { title: "水运", description: "智慧、流动与深度反思的周期。您的能量将导向适应力、直觉与内在成长。" }
+  }
+};
+
+const MASTERS_BLESSINGS = {
+  en: {
+    ding_wei: "Ding-Wei Auspiciousness",
+    shun_sui: "Smooth & Peaceful",
+    rui_qi: "Auspicious Energy Fills the Home",
+    he_qi: "Harmony Brings Blessings"
+  },
+  zh: {
+    ding_wei: "丁未吉庆",
+    shun_sui: "顺遂安康",
+    rui_qi: "瑞气盈门",
+    he_qi: "和气致祥"
   }
 };
