@@ -216,3 +216,37 @@ const MASTERS_BLESSINGS = {
     he_qi: "和气致祥"
   }
 };
+
+// Dynamic Wish Generator (combines Wish + Day Master Element)
+function getDynamicWish(dayElement, wishKey, lang) {
+  const wishes = WISH_GUIDANCE[lang][wishKey];
+  if (!wishes) return "";
+
+  const elementMap = {
+    en: { wood: "Wood", fire: "Fire", earth: "Earth", metal: "Metal", water: "Water" },
+    zh: { wood: "木", fire: "火", earth: "土", metal: "金", water: "水" }
+  };
+
+  const elName = elementMap[lang][dayElement.toLowerCase()] || "";
+
+  const elementAdvice = {
+    en: {
+      wood: "Focus on planting seeds for the future.",
+      fire: "Shine brightly but avoid burnout.",
+      earth: "Ground yourself in stability and patience.",
+      metal: "Cut through the noise with clarity and purpose.",
+      water: "Flow with the changes and trust your intuition."
+    },
+    zh: {
+      wood: "专注于播种未来的种子。",
+      fire: "绽放光芒，但避免过度消耗。",
+      earth: "保持稳定与耐心，扎根前行。",
+      metal: "以清晰与目标斩断杂音。",
+      water: "顺应变化，相信你的直觉。"
+    }
+  };
+
+  const advice = elementAdvice[lang][dayElement.toLowerCase()] || "";
+
+  return `${wishes.guidance} (${lang === 'en' ? 'Day Master ' + elName : '日主 ' + elName}): ${advice}`;
+}
