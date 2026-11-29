@@ -146,12 +146,14 @@
       </div>
 
       <!-- City -->
-      <div style="margin-bottom: 15px;">
+      <div style="margin-bottom: 15px; position: relative;">
         <label id="label-city" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth City</label>
-        <input type="text" id="input-city" list="city-list" placeholder="Search city..." style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
-        <datalist id="city-list">
-          <!-- Populated by JS -->
-        </datalist>
+        <input type="text" id="input-city" placeholder="Search city..." autocomplete="off" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem; box-sizing: border-box;">
+        
+        <!-- Custom Dropdown -->
+        <div id="city-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--ivory); border: 1px solid var(--gold); border-top: none; border-radius: 0 0 4px 4px; max-height: 200px; overflow-y: auto; z-index: 1000; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+          <!-- Items populated by JS -->
+        </div>
       </div>
 
     </div>
@@ -180,36 +182,33 @@
     function setLanguage(lang) {
       currentLang = lang;
       
-      // Update toggle buttons
       document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
       document.getElementById('btn-lang-zh').classList.toggle('active', lang === 'zh');
 
-      // Update text
       const text = UI_TEXT[lang];
       document.getElementById('welcome-title').textContent = text.welcome_title;
       document.getElementById('welcome-subtitle').textContent = text.welcome_subtitle;
+      document.getElementById('btn-start').textContent = text.btn_start;
+      
       document.getElementById('label-date').textContent = text.label_date;
       document.getElementById('label-time').textContent = text.label_time;
       document.getElementById('label-unknown-time').textContent = text.label_time_unknown;
       document.getElementById('label-city').textContent = text.label_city;
       document.getElementById('btn-reveal').textContent = text.btn_reveal;
       document.getElementById('btn-back').textContent = text.btn_back;
-      document.getElementById('btn-start').textContent = text.btn_start;
     }
 
     function goToScreen(screenId) {
-      // Hide all screens
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      // Show target screen
       document.getElementById(screenId).classList.add('active');
     }
+
     // Populate Date Dropdowns
     function populateDates() {
       const yearSelect = document.getElementById('input-year');
       const daySelect = document.getElementById('input-day');
       const monthSelect = document.getElementById('input-month');
 
-      // Populate Years (1920 to 2027)
       for (let y = 2027; y >= 1920; y--) {
         const opt = document.createElement('option');
         opt.value = y;
@@ -217,10 +216,8 @@
         yearSelect.appendChild(opt);
       }
       
-      // Set default to 1990
       yearSelect.value = "1990";
 
-      // Function to update days based on month/year
       function updateDays() {
         const y = parseInt(yearSelect.value);
         const m = parseInt(monthSelect.value);
@@ -234,26 +231,91 @@
         }
       }
 
-      // Update days when year or month changes
       yearSelect.addEventListener('change', updateDays);
       monthSelect.addEventListener('change', updateDays);
-
-      // Initial call
       updateDays();
     }
-    // Populate City Dropdown on Load
-    window.addEventListener('DOMContentLoaded', () => {
-      populateDates(); 
-      const cityList = document.getElementById('city-list');
+
+    // Custom City Search Logic
+    function setupCitySearch() {
+      const input = document.getElementById('input-city');
+      const dropdown = document.getElementById('city-dropdown');
+      let selectedCityObj = null;
+
+      // Default to Singapore
       if (window.CITIES_DATA) {
-        CITIES_DATA.forEach(city => {
-          const option = document.createElement('option');
-          option.value = `${city.name_en} / ${city.name_zh}`;
-          cityList.appendChild(option);
-        });
+        const singapore = CITIES_DATA.find(c => c.name_en === 'Singapore');
+        if (singapore) {
+          input.value = `${singapore.name_en} / ${singapore.name_zh}`;
+          selectedCityObj = singapore;
+        }
       }
-      // Default the city to Singapore
-      document.getElementById('input-city').value = "Singapore / 新加坡";
+
+      function renderDropdown(filterText) {
+        dropdown.innerHTML = '';
+        if (!window.CITIES_DATA) return;
+
+        const search = filterText.toLowerCase();
+        const matches = CITIES_DATA.filter(c => 
+          c.name_en.toLowerCase().includes(search) || 
+          c.name_zh.includes(filterText) ||
+          c.country_en.toLowerCase().includes(search)
+        );
+
+        if (matches.length === 0) {
+          dropdown.style.display = 'none';
+          return;
+        }
+
+        matches.forEach(city => {
+          const div = document.createElement('div');
+          div.style.padding = '10px';
+          div.style.cursor = 'pointer';
+          div.style.borderBottom = '1px solid rgba(0,0,0,0.1)';
+          div.style.color = 'var(--crimson)';
+          div.style.fontSize = '1rem';
+          div.textContent = `${city.name_en} / ${city.name_zh}`;
+          
+          div.addEventListener('mouseover', () => div.style.background = 'var(--gold)');
+          div.addEventListener('mouseout', () => div.style.background = 'transparent');
+
+          div.addEventListener('click', () => {
+            input.value = `${city.name_en} / ${city.name_zh}`;
+            selectedCityObj = city;
+            dropdown.style.display = 'none';
+          });
+
+          dropdown.appendChild(div);
+        });
+
+        dropdown.style.display = 'block';
+      }
+
+      input.addEventListener('input', (e) => {
+        selectedCityObj = null;
+        renderDropdown(e.target.value);
+      });
+
+      input.addEventListener('focus', (e) => {
+        renderDropdown(e.target.value);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (e.target !== input && e.target !== dropdown) {
+          dropdown.style.display = 'none';
+          
+          if (input.value.trim() === '' && window.CITIES_DATA) {
+             const sg = CITIES_DATA.find(c => c.name_en === 'Singapore');
+             if (sg) input.value = `${sg.name_en} / ${sg.name_zh}`;
+          }
+        }
+      });
+    }
+
+    // Initialize everything when the page loads
+    window.addEventListener('DOMContentLoaded', () => {
+      populateDates();
+      setupCitySearch();
     });
     
   </script>
