@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cny2027-bazi-cache-v1';
+const CACHE_NAME = 'cny2027-bazi-cache-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ const CORE_ASSETS = [
   './app.js',     // (We will create this later)
   './lib/lunar.min.js',
   './data/forecasts.js',
-  './data/cities.js'
+  './data/cities.js',
+  './assets/icon.svg'
 ];
 
 // Install Event: Fetch and cache files
