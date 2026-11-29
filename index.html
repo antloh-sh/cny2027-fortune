@@ -726,7 +726,7 @@
       }
 
       // 2027 Annual Influence
-      const annualInfluence = ANNUAL_2027[currentLang][dayStemEn] || fallbackStr;
+      const annualInfluence = ANNUAL_2027[currentLang][dayStemEn] || "";
       
       let transitionStr = "";
       if (classification.includes('Balanced')) {
