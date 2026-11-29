@@ -170,7 +170,7 @@
 
     </div>
 
-    <button onclick="goToScreen('screen-result')" id="btn-reveal">Reveal 2027 Fortune</button>
+    <button onclick="generateFortune()" id="btn-reveal">Reveal 2027 Fortune</button>
     <button onclick="goToScreen('screen-welcome')" style="background: transparent; color: var(--ivory); border: 1px solid var(--ivory);" id="btn-back">Back</button>
   </div>
 
@@ -178,8 +178,34 @@
   <div id="screen-result" class="screen">
     <h2 id="result-title">Your 2027 Fortune Card</h2>
     
-    <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 100%; margin-bottom: 20px;">
-      <p>The personalized BaZi reading, Zodiac outlook, and Master's Blessing will appear here.</p>
+    <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 100%; margin-bottom: 20px; text-align: left;">
+      
+      <!-- Section 1: BaZi Foundation -->
+      <div style="margin-bottom: 20px; border-bottom: 1px solid var(--gold); padding-bottom: 15px;">
+        <h3 style="color: var(--gold); margin-top: 0;">1. Natal BaZi Foundation</h3>
+        <p id="result-chart" style="font-size: 1.2rem; font-weight: bold; color: #fff; letter-spacing: 2px;">(Chart)</p>
+        <p id="result-strength" style="margin-bottom: 5px;">(Strength Profile)</p>
+        <p id="result-strength-desc" style="font-size: 1rem; color: var(--ivory); opacity: 0.9;">(Description)</p>
+      </div>
+
+      <!-- Section 2: 2027 Annual Influence -->
+      <div style="margin-bottom: 20px; border-bottom: 1px solid var(--gold); padding-bottom: 15px;">
+        <h3 style="color: var(--gold); margin-top: 0;">2. 2027 Annual Influence</h3>
+        <p id="result-annual" style="font-size: 1rem;">(Annual influence description)</p>
+      </div>
+
+      <!-- Section 3: Zodiac Outlook -->
+      <div style="margin-bottom: 20px; border-bottom: 1px solid var(--gold); padding-bottom: 15px;">
+        <h3 style="color: var(--gold); margin-top: 0;">3. Zodiac Outlook</h3>
+        <p id="result-zodiac" style="font-size: 1rem;">(Zodiac description)</p>
+      </div>
+
+      <!-- Section 4: Master's Blessing -->
+      <div style="text-align: center; margin-top: 10px;">
+        <h3 style="color: var(--gold); margin-bottom: 5px;">Master's Blessing</h3>
+        <p id="result-blessing" style="font-size: 1.5rem; font-weight: bold; color: var(--gold); letter-spacing: 4px;">(Blessing)</p>
+      </div>
+
     </div>
 
     <button onclick="goToScreen('screen-input')" id="btn-edit">Edit Details</button>
@@ -376,6 +402,73 @@
       });
     }
 
+    // Generate the Fortune Card
+    function generateFortune() {
+      // 1. Get inputs
+      const year = parseInt(document.getElementById('input-year').value);
+      const month = parseInt(document.getElementById('input-month').value);
+      const day = parseInt(document.getElementById('input-day').value);
+      
+      const isUnknownTime = document.getElementById('input-unknown-time').checked;
+      let h = parseInt(document.getElementById('input-hour').value);
+      const m = parseInt(document.getElementById('input-minute').value);
+      const ampm = document.getElementById('input-ampm').value;
+
+      // Convert 12hr to 24hr
+      if (ampm === 'PM' && h < 12) h += 12;
+      if (ampm === 'AM' && h === 12) h = 0;
+      
+      // 2. Calculate BaZi using lunar-javascript
+      const solar = Solar.fromYmdHms(year, month, day, h, m, 0);
+      const lunar = solar.getLunar();
+      const ec = lunar.getEightChar();
+
+      // 3. Build the chart string
+      let chartStr = "";
+      if (isUnknownTime) {
+        chartStr = `Year: ${ec.getYear()} | Month: ${ec.getMonth()} | Day: ${ec.getDay()} | Hour: ?`;
+      } else {
+        chartStr = `Year: ${ec.getYear()} | Month: ${ec.getMonth()} | Day: ${ec.getDay()} | Hour: ${ec.getTime()}`;
+      }
+
+      // 4. Simple strength check (using our Module 4 logic)
+      const pillars = {
+        year: ec.getYear(),
+        month: ec.getMonth(),
+        day: ec.getDay(),
+        hour: isUnknownTime ? null : ec.getTime()
+      };
+      const scoreResult = StrengthScorer.score(pillars, ec.getDay()[0]);
+      const classification = StrengthScorer.classify(scoreResult.norm, !isUnknownTime);
+      const interpret = InterpretationAssembler.assemble(classification);
+
+      // 5. Populate the DOM
+      document.getElementById('result-chart').textContent = chartStr;
+      document.getElementById('result-strength').textContent = interpret.strengthLabel;
+      document.getElementById('result-strength-desc').textContent = `${scoreResult.norm.toFixed(1)}% support score. ${interpret.balancingElement ? 'Suggested balancing elements: ' + interpret.balancingElement : 'Your chart is balanced. No specific element is forced.'}`;
+      
+      // Zodiac calculation (Year Branch)
+      const zodiacBranch = ec.getYear()[1];
+      let zodiacDesc = "Standard year. Focus on your personal BaZi dynamics.";
+      if (zodiacBranch === '午') zodiacDesc = "Horse: Six Harmony (午未六合). Supportive partnerships and smoother collaboration.";
+      if (zodiacBranch === '丑') zodiacDesc = "Ox: Six Clash (丑未六冲). Dynamic movement and proactive adaptation.";
+      if (zodiacBranch === '子') zodiacDesc = "Rat: Six Harm (子未六害). Subtle friction requiring patience and clarity.";
+      if (zodiacBranch === '戌') zodiacDesc = "Dog: Partial Punishment (未戌相刑). A gentle reminder for patience and humility.";
+      
+      const currentLangText = UI_TEXT[currentLang] || UI_TEXT['en'];
+      document.getElementById('result-zodiac').textContent = zodiacDesc;
+      
+      // Annual Influence
+      document.getElementById('result-annual').textContent = `2027 is the Ding-Wei (丁未) Fire Goat year. ${interpret.transitionClause || 'The warm Fire-Earth energy invites steady growth and meaningful action.'}`;
+      
+      // Master's Blessing
+      const blessing = currentLang === 'en' ? MASTERS_BLESSINGS.en.ding_wei : MASTERS_BLESSINGS.zh.ding_wei;
+      document.getElementById('result-blessing').textContent = blessing;
+      
+      // Go to result screen
+      goToScreen('screen-result');
+    }    
+    
     // Initialize everything when the page loads
     window.addEventListener('DOMContentLoaded', () => {
       populateDates();
