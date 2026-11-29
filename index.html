@@ -6,7 +6,6 @@
   <title>2027 Fire Goat Fortune Pavilion</title>
   <link rel="manifest" href="./manifest.json">
   
-  <!-- Critical CSS (inlined for instant first paint) -->
   <style>
     :root {
       --crimson: #450a0a;
@@ -88,7 +87,6 @@
       color: var(--crimson);
     }
     
-    /* Character Animation */
     .character-container {
       margin-bottom: 20px;
       position: relative;
@@ -108,7 +106,6 @@
       100% { transform: translateY(0px); }
     }
     
-    /* Ceremonial Screen */
     #screen-ceremony {
       background-color: var(--crimson);
     }
@@ -134,7 +131,6 @@
       <button id="btn-lang-zh" onclick="setLanguage('zh')">中文 (简体)</button>
     </div>
     
-    <!-- Offline Ready Badge -->
     <div id="offline-badge" style="display: none; background: #2e7d32; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 15px; align-items: center; gap: 5px;">
       <span>✓</span> <span id="offline-text">Offline Ready</span>
     </div>
@@ -168,61 +164,49 @@
       <div style="margin-bottom: 15px;">
         <label id="label-date" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth Date</label>
         <div style="display: flex; gap: 10px;">
-          <select id="input-year" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
-            <!-- Years populated by JS -->
-          </select>
+          <select id="input-year" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;"></select>
           <select id="input-month" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
-            <option value="1">01</option>
-            <option value="2">02</option>
-            <option value="3">03</option>
-            <option value="4">04</option>
-            <option value="5">05</option>
-            <option value="6">06</option>
-            <option value="7">07</option>
-            <option value="8">08</option>
-            <option value="9">09</option>
-            <option value="10">10</option>
-            <option value="11">11</option>
-            <option value="12">12</option>
+            <option value="1">01</option><option value="2">02</option><option value="3">03</option>
+            <option value="4">04</option><option value="5">05</option><option value="6">06</option>
+            <option value="7">07</option><option value="8">08</option><option value="9">09</option>
+            <option value="10">10</option><option value="11">11</option><option value="12">12</option>
           </select>
-          <select id="input-day" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
-            <!-- Days populated by JS -->
-          </select>
+          <select id="input-day" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;"></select>
         </div>
       </div>
 
       <!-- Time -->
       <div style="margin-bottom: 15px;">
         <label id="label-time" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth Time</label>
-        
         <div id="time-inputs" style="display: flex; gap: 10px;">
-          <select id="input-hour" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
-            <!-- Hours populated by JS -->
-          </select>
-          <select id="input-minute" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
-            <!-- Minutes populated by JS -->
-          </select>
+          <select id="input-hour" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;"></select>
+          <select id="input-minute" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;"></select>
           <select id="input-ampm" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
             <option value="AM">AM</option>
             <option value="PM">PM</option>
           </select>
         </div>
-
         <div style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
           <input type="checkbox" id="input-unknown-time" style="width: 20px; height: 20px;">
           <label id="label-unknown-time" for="input-unknown-time" style="color: var(--ivory); cursor: pointer;">Unknown birth time</label>
         </div>
       </div>
 
+      <!-- Gender -->
+      <div style="margin-bottom: 15px;">
+        <label id="label-gender" style="display: block; margin-bottom: 5px; color: var(--gold);">Gender (For Luck Pillars)</label>
+        <select id="input-gender" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
+          <option value="male" id="opt-male">Male</option>
+          <option value="female" id="opt-female">Female</option>
+          <option value="skip" id="opt-skip">Skip / Prefer not to say</option>
+        </select>
+      </div>
+
       <!-- City -->
       <div style="margin-bottom: 15px; position: relative; z-index: 100;">
         <label id="label-city" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth City</label>
         <input type="text" id="input-city" placeholder="Search city..." autocomplete="off" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem; box-sizing: border-box;">
-        
-        <!-- Custom Dropdown -->
-        <div id="city-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: #f5e6c8; border: 2px solid var(--gold); border-top: none; border-radius: 0 0 4px 4px; max-height: 200px; overflow-y: auto; z-index: 9999; box-shadow: 0 4px 6px rgba(0,0,0,0.5);">
-          <!-- Items populated by JS -->
-        </div>
+        <div id="city-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: #f5e6c8; border: 2px solid var(--gold); border-top: none; border-radius: 0 0 4px 4px; max-height: 200px; overflow-y: auto; z-index: 9999; box-shadow: 0 4px 6px rgba(0,0,0,0.5);"></div>
       </div>
 
     </div>
@@ -302,7 +286,6 @@
   <script>
     let currentLang = 'en';
 
-    // Translation maps for BaZi pillars
     const STEM_EN = {
       '甲': 'Yang Wood', '乙': 'Yin Wood', '丙': 'Yang Fire', '丁': 'Yin Fire', '戊': 'Yang Earth',
       '己': 'Yin Earth', '庚': 'Yang Metal', '辛': 'Yin Metal', '壬': 'Yang Water', '癸': 'Yin Water'
@@ -337,7 +320,12 @@
       document.getElementById('btn-reveal').textContent = text.btn_reveal;
       document.getElementById('btn-back').textContent = text.btn_back;
 
-      // Update the City input text if a city is already selected
+      // Gender Translations
+      document.getElementById('label-gender').textContent = text.label_gender;
+      document.getElementById('opt-male').textContent = text.opt_male;
+      document.getElementById('opt-female').textContent = text.opt_female;
+      document.getElementById('opt-skip').textContent = text.opt_skip;
+
       const cityInput = document.getElementById('input-city');
       if (cityInput && window.CITIES_DATA) {
         const currentText = cityInput.value;
@@ -347,23 +335,19 @@
         }
       }
 
-      // Translate Fortune Card Headers
       document.getElementById('title-bazi').textContent = currentLang === 'en' ? "1. Natal BaZi Foundation" : "1. 先天八字根基";
       document.getElementById('title-annual').textContent = currentLang === 'en' ? "2. 2027 Annual Influence" : "2. 2027 流年运势";
       document.getElementById('title-zodiac').textContent = currentLang === 'en' ? "3. Zodiac Outlook" : "3. 生肖解析";
       document.getElementById('title-blessing').textContent = currentLang === 'en' ? "Master's Blessing" : "大师祝语";
 
-      // Translate Ceremony Screen
       document.getElementById('ceremony-title').textContent = currentLang === 'en' ? "Preparing your 2027 Fortune Card..." : "正在为您呈献 2027 运程卡...";
       document.getElementById('ceremony-subtitle').textContent = currentLang === 'en' ? "Aligning the stars and elements..." : "正在推演星辰与五行...";
       document.getElementById('btn-skip').textContent = currentLang === 'en' ? "Skip Animation" : "跳过";
       
-      // Translate Disclaimer
       document.getElementById('disclaimer-text').textContent = currentLang === 'en' 
         ? "Chinese metaphysical interpretations are based on traditional cultural systems and are intended for entertainment and personal reflection. They should not be treated as guaranteed predictions or professional medical, financial, or legal advice."
         : "中华传统命理与生肖解析源于传统文化体系，仅供娱乐与个人参考启发，不构成任何确定性预言，亦不可替代专业医疗、财务或法律建议。";
 
-      // Translate Offline Badge
       const offlineText = document.getElementById('offline-text');
       if (offlineText) {
         offlineText.textContent = lang === 'en' ? "Offline Ready" : "已支持离线使用";
@@ -375,7 +359,6 @@
       document.getElementById(screenId).classList.add('active');
     }
 
-    // Populate Date Dropdowns
     function populateDates() {
       const yearSelect = document.getElementById('input-year');
       const daySelect = document.getElementById('input-day');
@@ -388,7 +371,6 @@
         yearSelect.appendChild(opt);
       }
       
-      // Set default to 70 years ago
       const defaultYear = new Date().getFullYear() - 70;
       yearSelect.value = defaultYear.toString();
 
@@ -410,14 +392,12 @@
       updateDays();
     }
 
-    // Populate Time Dropdowns
     function populateTime() {
       const hourSelect = document.getElementById('input-hour');
       const minuteSelect = document.getElementById('input-minute');
       const unknownCheckbox = document.getElementById('input-unknown-time');
       const timeInputs = document.getElementById('time-inputs');
 
-      // Populate Hours (1 to 12)
       for (let h = 1; h <= 12; h++) {
         const opt = document.createElement('option');
         opt.value = h;
@@ -425,7 +405,6 @@
         hourSelect.appendChild(opt);
       }
 
-      // Populate Minutes (00 to 59)
       for (let m = 0; m <= 59; m++) {
         const opt = document.createElement('option');
         const valStr = m < 10 ? '0' + m : m.toString();
@@ -434,12 +413,10 @@
         minuteSelect.appendChild(opt);
       }
 
-      // Default to 12:00 PM
       hourSelect.value = "12";
       minuteSelect.value = "00";
       document.getElementById('input-ampm').value = "PM";
 
-      // Handle "Unknown birth time" checkbox
       unknownCheckbox.addEventListener('change', (e) => {
         if (e.target.checked) {
           timeInputs.style.opacity = '0.3';
@@ -451,14 +428,12 @@
       });
     }
 
-    // Custom City Search Logic
     function setupCitySearch() {
       const input = document.getElementById('input-city');
       const dropdown = document.getElementById('city-dropdown');
       
       if (!input || !dropdown) return;
 
-      // Default to Singapore (in current language)
       if (window.CITIES_DATA) {
         const singapore = CITIES_DATA.find(c => c.name_en === 'Singapore');
         if (singapore) {
@@ -472,7 +447,6 @@
 
         const search = filterText.toLowerCase();
         
-        // Filter logic - language aware
         const matches = CITIES_DATA.filter(c => {
           const enName = (c.name_en || '').toLowerCase();
           const zhName = c.name_zh || '';
@@ -499,7 +473,6 @@
           div.style.color = '#450a0a';
           div.style.fontSize = '1rem';
           
-          // Display in the active language
           div.textContent = currentLang === 'en' ? city.name_en : city.name_zh;
           
           div.addEventListener('mouseover', () => { div.style.backgroundColor = '#e8c07a'; });
@@ -528,7 +501,6 @@
       });
     }
 
-    // --- Copied Engine Logic from Phase 1 Harness ---
     const StrengthScorer = (() => {
       const HIDDEN = {
         '子':['癸'], '丑':['己','癸','辛'], '寅':['甲','丙','戊'], '卯':['乙'],
@@ -613,11 +585,9 @@
       return { assemble };
     })();
 
-    // Generate the Fortune Card
     function generateFortune() {
       const text = UI_TEXT[currentLang];
       
-      // 1. Get inputs
       const year = parseInt(document.getElementById('input-year').value);
       const month = parseInt(document.getElementById('input-month').value);
       const day = parseInt(document.getElementById('input-day').value);
@@ -630,12 +600,10 @@
       if (ampm === 'PM' && h < 12) h += 12;
       if (ampm === 'AM' && h === 12) h = 0;
       
-      // 2. Calculate BaZi
       const solar = Solar.fromYmdHms(year, month, day, h, m, 0);
       const lunar = solar.getLunar();
       const ec = lunar.getEightChar();
 
-      // 3. Build the chart string
       const yStr = translatePillar(ec.getYear(), currentLang);
       const mStr = translatePillar(ec.getMonth(), currentLang);
       const dStr = translatePillar(ec.getDay(), currentLang);
@@ -643,14 +611,12 @@
 
       const chartStr = `${text.chart_year}: ${yStr} | ${text.chart_month}: ${mStr} | ${text.chart_day}: ${dStr} | ${text.chart_hour}: ${hStr}`;
 
-      // 4. Simple strength check
       const pillars = { year: ec.getYear(), month: ec.getMonth(), day: ec.getDay(), hour: isUnknownTime ? null : ec.getTime() };
       const scoreResult = StrengthScorer.score(pillars, ec.getDay()[0]);
       const classification = StrengthScorer.classify(scoreResult.norm, !isUnknownTime);
       
-      // Determine Day Master (Stem of the Day Pillar) and translate to English key
       const dayStemZh = ec.getDay()[0];
-      const dayStemEn = STEM_EN[dayStemZh].split(' ')[1].toLowerCase(); // e.g., "jia", "yi", "bing"
+      const dayStemEn = STEM_EN[dayStemZh].split(' ')[1].toLowerCase();
       
       let state = "bal";
       let strengthLabel = text.balanced_label;
@@ -663,11 +629,41 @@
         strengthLabel = text.weak_label;
       }
 
-      // Look up the specific profile
       const profileKey = `${dayStemEn}_${state}`;
       const profileData = BAZI_PROFILES[currentLang][profileKey] || { title: strengthLabel, description: "" };
 
-      // 5. Zodiac logic
+      // --- Luck Pillar Calculation ---
+      const gender = document.getElementById('input-gender').value;
+      let luckProfile = { title: "", description: "" };
+      
+      if (gender === 'skip') {
+        luckProfile.title = currentLang === 'en' ? "Luck Pillar Calculation Omitted" : "已跳过排大运";
+        luckProfile.description = currentLang === 'en' ? "You chose not to provide gender, so 10-Year Luck Pillar calculations are omitted." : "您选择不提供性别，因此省略十年大运排盘。";
+      } else {
+        const isYangYear = ['甲','丙','戊','庚','壬'].includes(ec.getYear()[0]);
+        let direction = 1; // 1 = Forward, -1 = Reverse
+        
+        if (isYangYear) {
+          direction = (gender === 'male') ? 1 : -1;
+        } else {
+          direction = (gender === 'male') ? -1 : 1;
+        }
+        
+        const currentYear = 2027;
+        const age = currentYear - year;
+        
+        const monthBranchIndex = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'].indexOf(ec.getMonth()[1]);
+        const pillarIndex = (monthBranchIndex + (Math.floor(age / 10) * direction)) % 12;
+        const currentBranch = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'][(pillarIndex + 12) % 12];
+        
+        const branchElementMap = {
+          '子':'water', '丑':'earth', '寅':'wood', '卯':'wood', '辰':'earth', '巳':'fire',
+          '午':'fire', '未':'earth', '申':'metal', '酉':'metal', '戌':'earth', '亥':'water'
+        };
+        const luckElement = branchElementMap[currentBranch];
+        luckProfile = LUCK_PILLAR_PROFILES[currentLang][luckElement];
+      }
+
       const zodiacBranch = ec.getYear()[1];
       let zodiacDesc = text.zodiac_std;
       if (zodiacBranch === '午') zodiacDesc = text.zodiac_horse;
@@ -675,10 +671,13 @@
       if (zodiacBranch === '子') zodiacDesc = text.zodiac_rat;
       if (zodiacBranch === '戌') zodiacDesc = text.zodiac_dog;
 
-      // 6. Populate DOM
       document.getElementById('result-chart').textContent = chartStr;
       document.getElementById('result-strength').textContent = profileData.title;
       document.getElementById('result-strength-desc').textContent = profileData.description;
+      
+      // Add Luck Pillar
+      document.getElementById('result-strength-desc').textContent += `\n\n${luckProfile.title}: ${luckProfile.description}`;
+      
       document.getElementById('result-zodiac').textContent = zodiacDesc;
       
       let transitionStr = "";
@@ -697,19 +696,15 @@
       const blessing = currentLang === 'en' ? MASTERS_BLESSINGS.en.ding_wei : MASTERS_BLESSINGS.zh.ding_wei;
       document.getElementById('result-blessing').textContent = blessing;
       
-      // Show Ceremony Screen
       goToScreen('screen-ceremony');
       
-      // Wait 3.5 seconds, then show result
       setTimeout(() => {
-        // Check if user hasn't already skipped
         if (document.getElementById('screen-ceremony').classList.contains('active')) {
           goToScreen('screen-result');
         }
       }, 3500);
     }
 
-    // Initialize everything when the page loads
     window.addEventListener('DOMContentLoaded', () => {
       populateDates();
       populateTime();
@@ -718,16 +713,12 @@
   </script>
   
   <script>
-    // Register Service Worker for offline support
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          
-          // Check if all assets are cached
           caches.open('cny2027-bazi-cache-v3').then((cache) => {
             cache.keys().then((keys) => {
-              // If we have cached files, show the badge
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
                 if (badge) badge.style.display = 'flex';
