@@ -243,8 +243,9 @@
       // Populate Minutes (00 to 59)
       for (let m = 0; m <= 59; m++) {
         const opt = document.createElement('option');
-        opt.value = m;
-        opt.textContent = m < 10 ? '0' + m : m;
+        const valStr = m < 10 ? '0' + m : m.toString();
+        opt.value = valStr;
+        opt.textContent = valStr;
         minuteSelect.appendChild(opt);
       }
 
@@ -278,7 +279,9 @@
         yearSelect.appendChild(opt);
       }
       
-      yearSelect.value = "1990";
+      // Set default to 60 years ago
+      const defaultYear = new Date().getFullYear() - 60;
+      yearSelect.value = defaultYear.toString();
 
       function updateDays() {
         const y = parseInt(yearSelect.value);
