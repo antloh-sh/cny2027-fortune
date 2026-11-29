@@ -9,7 +9,6 @@ const CORE_ASSETS = [
   './assets/icon.svg'
 ];
 
-// Install Event: Fetch and cache files
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -18,7 +17,6 @@ self.addEventListener('install', (e) => {
   );
 });
 
-// Activate Event: Clean up old caches
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) => {
@@ -31,12 +29,10 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Fetch Event: Network-First, falling back to Cache
 self.addEventListener('fetch', (e) => {
   e.respondWith(
     fetch(e.request)
       .then((response) => {
-        // If network is successful, clone the response and update the cache
         const responseClone = response.clone();
         caches.open(CACHE_NAME).then((cache) => {
           cache.put(e.request, responseClone);
@@ -44,7 +40,6 @@ self.addEventListener('fetch', (e) => {
         return response;
       })
       .catch(() => {
-        // If network fails (offline), serve from cache
         return caches.match(e.request);
       })
   );

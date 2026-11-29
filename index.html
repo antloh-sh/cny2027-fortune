@@ -209,6 +209,33 @@
         <div id="city-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: #f5e6c8; border: 2px solid var(--gold); border-top: none; border-radius: 0 0 4px 4px; max-height: 200px; overflow-y: auto; z-index: 9999; box-shadow: 0 4px 6px rgba(0,0,0,0.5);"></div>
       </div>
 
+      <!-- Wishes -->
+      <div style="margin-bottom: 15px; text-align: left;">
+        <label id="label-wishes" style="display: block; margin-bottom: 5px; color: var(--gold);">2027 Intentions (Select all that apply)</label>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <label style="color: var(--ivory); cursor: pointer; display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" value="career" class="wish-checkbox" style="width: 20px; height: 20px;">
+            <span id="wish-career">Career & Work</span>
+          </label>
+          <label style="color: var(--ivory); cursor: pointer; display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" value="wealth" class="wish-checkbox" style="width: 20px; height: 20px;">
+            <span id="wish-wealth">Wealth & Finances</span>
+          </label>
+          <label style="color: var(--ivory); cursor: pointer; display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" value="health" class="wish-checkbox" style="width: 20px; height: 20px;">
+            <span id="wish-health">Health & Wellbeing</span>
+          </label>
+          <label style="color: var(--ivory); cursor: pointer; display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" value="relationship" class="wish-checkbox" style="width: 20px; height: 20px;">
+            <span id="wish-relationship">Relationships & Family</span>
+          </label>
+          <label style="color: var(--ivory); cursor: pointer; display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" value="growth" class="wish-checkbox" style="width: 20px; height: 20px;">
+            <span id="wish-growth">Personal Growth</span>
+          </label>
+        </div>
+      </div>
+
     </div>
 
     <button onclick="generateFortune()" id="btn-reveal">Reveal 2027 Fortune</button>
@@ -245,7 +272,7 @@
         <h3 id="title-bazi" style="color: var(--gold); margin-top: 0;">1. Natal BaZi Foundation</h3>
         <p id="result-chart" style="font-size: 1.2rem; font-weight: bold; color: #fff; letter-spacing: 2px;">(Chart)</p>
         <p id="result-strength" style="margin-bottom: 5px;">(Strength Profile)</p>
-        <p id="result-strength-desc" style="font-size: 1rem; color: var(--ivory); opacity: 0.9;">(Description)</p>
+        <p id="result-strength-desc" style="font-size: 1rem; color: var(--ivory); opacity: 0.9; white-space: pre-line;">(Description)</p>
       </div>
 
       <!-- Section 2: 2027 Annual Influence -->
@@ -260,7 +287,13 @@
         <p id="result-zodiac" style="font-size: 1rem;">(Zodiac description)</p>
       </div>
 
-      <!-- Section 4: Master's Blessing -->
+      <!-- Section 4: Wishes (Dynamic) -->
+      <div id="result-wishes-section" style="display: none; margin-bottom: 20px; border-bottom: 1px solid var(--gold); padding-bottom: 15px;">
+        <h3 id="title-wishes" style="color: var(--gold); margin-top: 0;">4. Wish Guidance</h3>
+        <p id="result-wishes" style="font-size: 1rem; white-space: pre-line;">(Wish guidance)</p>
+      </div>
+
+      <!-- Section 5: Master's Blessing -->
       <div style="text-align: center; margin-top: 10px;">
         <h3 id="title-blessing" style="color: var(--gold); margin-bottom: 5px;">Master's Blessing</h3>
         <p id="result-blessing" style="font-size: 1.5rem; font-weight: bold; color: var(--gold); letter-spacing: 4px;">(Blessing)</p>
@@ -275,7 +308,14 @@
 
     </div>
 
-    <button onclick="goToScreen('screen-input')" id="btn-edit">Edit Details</button>
+    <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; margin-top: 20px;">
+      <button onclick="goToScreen('screen-input')" id="btn-edit">Edit Details</button>
+      <button onclick="copyWhatsAppText()" style="background: #25D366; color: white; border: none;" id="btn-copy">Copy Text for WhatsApp</button>
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+        <input type="checkbox" id="privacy-toggle" style="width: 20px; height: 20px;">
+        <label for="privacy-toggle" style="color: var(--ivory); cursor: pointer; font-size: 0.9rem;" id="label-privacy">Hide Personal Details Before Sharing</label>
+      </div>
+    </div>
   </div>
 
   <!-- Scripts -->
@@ -320,11 +360,21 @@
       document.getElementById('btn-reveal').textContent = text.btn_reveal;
       document.getElementById('btn-back').textContent = text.btn_back;
 
-      // Gender Translations
+      // Gender
       document.getElementById('label-gender').textContent = text.label_gender;
       document.getElementById('opt-male').textContent = text.opt_male;
       document.getElementById('opt-female').textContent = text.opt_female;
       document.getElementById('opt-skip').textContent = text.opt_skip;
+
+      // Wishes
+      document.getElementById('label-wishes').textContent = text.label_wishes;
+      document.getElementById('wish-career').textContent = text.wish_career;
+      document.getElementById('wish-wealth').textContent = text.wish_wealth;
+      document.getElementById('wish-health').textContent = text.wish_health;
+      document.getElementById('wish-relationship').textContent = text.wish_relationship;
+      document.getElementById('wish-growth').textContent = text.wish_growth;
+      document.getElementById('label-privacy').textContent = text.label_privacy;
+      document.getElementById('btn-copy').textContent = text.btn_copy;
 
       const cityInput = document.getElementById('input-city');
       if (cityInput && window.CITIES_DATA) {
@@ -338,6 +388,7 @@
       document.getElementById('title-bazi').textContent = currentLang === 'en' ? "1. Natal BaZi Foundation" : "1. 先天八字根基";
       document.getElementById('title-annual').textContent = currentLang === 'en' ? "2. 2027 Annual Influence" : "2. 2027 流年运势";
       document.getElementById('title-zodiac').textContent = currentLang === 'en' ? "3. Zodiac Outlook" : "3. 生肖解析";
+      document.getElementById('title-wishes').textContent = currentLang === 'en' ? "4. Wish Guidance" : "4. 祈愿指导";
       document.getElementById('title-blessing').textContent = currentLang === 'en' ? "Master's Blessing" : "大师祝语";
 
       document.getElementById('ceremony-title').textContent = currentLang === 'en' ? "Preparing your 2027 Fortune Card..." : "正在为您呈献 2027 运程卡...";
@@ -632,7 +683,7 @@
       const profileKey = `${dayStemEn}_${state}`;
       const profileData = BAZI_PROFILES[currentLang][profileKey] || { title: strengthLabel, description: "" };
 
-      // --- Luck Pillar Calculation ---
+      // Luck Pillar
       const gender = document.getElementById('input-gender').value;
       let luckProfile = { title: "", description: "" };
       
@@ -641,13 +692,9 @@
         luckProfile.description = currentLang === 'en' ? "You chose not to provide gender, so 10-Year Luck Pillar calculations are omitted." : "您选择不提供性别，因此省略十年大运排盘。";
       } else {
         const isYangYear = ['甲','丙','戊','庚','壬'].includes(ec.getYear()[0]);
-        let direction = 1; // 1 = Forward, -1 = Reverse
-        
-        if (isYangYear) {
-          direction = (gender === 'male') ? 1 : -1;
-        } else {
-          direction = (gender === 'male') ? -1 : 1;
-        }
+        let direction = 1;
+        if (isYangYear) direction = (gender === 'male') ? 1 : -1;
+        else direction = (gender === 'male') ? -1 : 1;
         
         const currentYear = 2027;
         const age = currentYear - year;
@@ -671,14 +718,30 @@
       if (zodiacBranch === '子') zodiacDesc = text.zodiac_rat;
       if (zodiacBranch === '戌') zodiacDesc = text.zodiac_dog;
 
+      // Wishes
+      const selectedWishes = Array.from(document.querySelectorAll('.wish-checkbox:checked')).map(cb => cb.value);
+      let wishText = "";
+      if (selectedWishes.length > 0) {
+        selectedWishes.forEach(w => {
+          if (WISH_GUIDANCE[currentLang][w]) {
+            wishText += `${WISH_GUIDANCE[currentLang][w].title}: ${WISH_GUIDANCE[currentLang][w].guidance}\n`;
+          }
+        });
+      }
+
       document.getElementById('result-chart').textContent = chartStr;
       document.getElementById('result-strength').textContent = profileData.title;
-      document.getElementById('result-strength-desc').textContent = profileData.description;
-      
-      // Add Luck Pillar
-      document.getElementById('result-strength-desc').textContent += `\n\n${luckProfile.title}: ${luckProfile.description}`;
-      
+      document.getElementById('result-strength-desc').textContent = profileData.description + `\n\n${luckProfile.title}: ${luckProfile.description}`;
       document.getElementById('result-zodiac').textContent = zodiacDesc;
+      
+      // Wishes section
+      const wishSection = document.getElementById('result-wishes-section');
+      if (wishText) {
+        wishSection.style.display = 'block';
+        document.getElementById('result-wishes').textContent = wishText.trim();
+      } else {
+        wishSection.style.display = 'none';
+      }
       
       let transitionStr = "";
       if (classification.includes('Balanced')) {
@@ -695,6 +758,16 @@
       
       const blessing = currentLang === 'en' ? MASTERS_BLESSINGS.en.ding_wei : MASTERS_BLESSINGS.zh.ding_wei;
       document.getElementById('result-blessing').textContent = blessing;
+
+      // Save state for copy
+      window._lastFortune = {
+        chartStr: chartStr,
+        strength: profileData.title,
+        luck: luckProfile.title,
+        zodiac: zodiacDesc,
+        blessing: blessing,
+        wishes: wishText
+      };
       
       goToScreen('screen-ceremony');
       
@@ -703,6 +776,28 @@
           goToScreen('screen-result');
         }
       }, 3500);
+    }
+
+    function copyWhatsAppText() {
+      if (!window._lastFortune) return;
+      const f = window._lastFortune;
+      const isPrivacy = document.getElementById('privacy-toggle').checked;
+      
+      let text = `🐐🔥 2027 Fire Goat Fortune Pavilion\n\n`;
+      if (!isPrivacy) {
+        text += `BaZi Chart: ${f.chartStr}\n`;
+        text += `Strength: ${f.strength}\n`;
+        text += `Luck Pillar: ${f.luck}\n`;
+      }
+      text += `Zodiac: ${f.zodiac}\n`;
+      if (f.wishes) text += `\nWishes:\n${f.wishes}\n`;
+      text += `Master's Blessing: ${f.blessing}`;
+      
+      navigator.clipboard.writeText(text).then(() => {
+        alert(currentLang === 'en' ? "Copied to clipboard! Ready to paste in WhatsApp." : "已复制到剪贴板！准备粘贴到微信或WhatsApp。");
+      }).catch(err => {
+        alert("Failed to copy text. Please select and copy manually.");
+      });
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -717,7 +812,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v3').then((cache) => {
+          caches.open('cny2027-bazi-cache-v4').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
