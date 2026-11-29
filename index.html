@@ -182,7 +182,7 @@
       
       <!-- Section 1: BaZi Foundation -->
       <div style="margin-bottom: 20px; border-bottom: 1px solid var(--gold); padding-bottom: 15px;">
-        <h3 style="color: var(--gold); margin-top: 0;">1. Natal BaZi Foundation</h3>
+        <h3 id="title-bazi" style="color: var(--gold); margin-top: 0;">1. Natal BaZi Foundation</h3>
         <p id="result-chart" style="font-size: 1.2rem; font-weight: bold; color: #fff; letter-spacing: 2px;">(Chart)</p>
         <p id="result-strength" style="margin-bottom: 5px;">(Strength Profile)</p>
         <p id="result-strength-desc" style="font-size: 1rem; color: var(--ivory); opacity: 0.9;">(Description)</p>
@@ -190,19 +190,19 @@
 
       <!-- Section 2: 2027 Annual Influence -->
       <div style="margin-bottom: 20px; border-bottom: 1px solid var(--gold); padding-bottom: 15px;">
-        <h3 style="color: var(--gold); margin-top: 0;">2. 2027 Annual Influence</h3>
+        <h3 id="title-annual" style="color: var(--gold); margin-top: 0;">2. 2027 Annual Influence</h3>
         <p id="result-annual" style="font-size: 1rem;">(Annual influence description)</p>
       </div>
 
       <!-- Section 3: Zodiac Outlook -->
       <div style="margin-bottom: 20px; border-bottom: 1px solid var(--gold); padding-bottom: 15px;">
-        <h3 style="color: var(--gold); margin-top: 0;">3. Zodiac Outlook</h3>
+        <h3 id="title-zodiac" style="color: var(--gold); margin-top: 0;">3. Zodiac Outlook</h3>
         <p id="result-zodiac" style="font-size: 1rem;">(Zodiac description)</p>
       </div>
 
       <!-- Section 4: Master's Blessing -->
       <div style="text-align: center; margin-top: 10px;">
-        <h3 style="color: var(--gold); margin-bottom: 5px;">Master's Blessing</h3>
+        <h3 id="title-blessing" style="color: var(--gold); margin-bottom: 5px;">Master's Blessing</h3>
         <p id="result-blessing" style="font-size: 1.5rem; font-weight: bold; color: var(--gold); letter-spacing: 4px;">(Blessing)</p>
       </div>
 
@@ -246,6 +246,12 @@
           cityInput.value = currentLang === 'en' ? matchedCity.name_en : matchedCity.name_zh;
         }
       }
+
+      // Translate Fortune Card Headers
+      document.getElementById('title-bazi').textContent = currentLang === 'en' ? "1. Natal BaZi Foundation" : "1. 先天八字根基";
+      document.getElementById('title-annual').textContent = currentLang === 'en' ? "2. 2027 Annual Influence" : "2. 2027 流年运势";
+      document.getElementById('title-zodiac').textContent = currentLang === 'en' ? "3. Zodiac Outlook" : "3. 生肖解析";
+      document.getElementById('title-blessing').textContent = currentLang === 'en' ? "Master's Blessing" : "大师祝语";
     }
 
     function goToScreen(screenId) {
@@ -487,10 +493,12 @@
         return result;
       }
       return { assemble };
-    })();
+    })();    
     
     // Generate the Fortune Card
     function generateFortune() {
+      const text = UI_TEXT[currentLang];
+      
       // 1. Get inputs
       const year = parseInt(document.getElementById('input-year').value);
       const month = parseInt(document.getElementById('input-month').value);
@@ -501,11 +509,10 @@
       const m = parseInt(document.getElementById('input-minute').value);
       const ampm = document.getElementById('input-ampm').value;
 
-      // Convert 12hr to 24hr
       if (ampm === 'PM' && h < 12) h += 12;
       if (ampm === 'AM' && h === 12) h = 0;
       
-      // 2. Calculate BaZi using lunar-javascript
+      // 2. Calculate BaZi
       const solar = Solar.fromYmdHms(year, month, day, h, m, 0);
       const lunar = solar.getLunar();
       const ec = lunar.getEightChar();
@@ -513,48 +520,59 @@
       // 3. Build the chart string
       let chartStr = "";
       if (isUnknownTime) {
-        chartStr = `Year: ${ec.getYear()} | Month: ${ec.getMonth()} | Day: ${ec.getDay()} | Hour: ?`;
+        chartStr = `${text.chart_year}: ${ec.getYear()} | ${text.chart_month}: ${ec.getMonth()} | ${text.chart_day}: ${ec.getDay()} | ${text.chart_hour}: ${text.unknown}`;
       } else {
-        chartStr = `Year: ${ec.getYear()} | Month: ${ec.getMonth()} | Day: ${ec.getDay()} | Hour: ${ec.getTime()}`;
+        chartStr = `${text.chart_year}: ${ec.getYear()} | ${text.chart_month}: ${ec.getMonth()} | ${text.chart_day}: ${ec.getDay()} | ${text.chart_hour}: ${ec.getTime()}`;
       }
 
-      // 4. Simple strength check (using our Module 4 logic)
-      const pillars = {
-        year: ec.getYear(),
-        month: ec.getMonth(),
-        day: ec.getDay(),
-        hour: isUnknownTime ? null : ec.getTime()
-      };
+      // 4. Simple strength check
+      const pillars = { year: ec.getYear(), month: ec.getMonth(), day: ec.getDay(), hour: isUnknownTime ? null : ec.getTime() };
       const scoreResult = StrengthScorer.score(pillars, ec.getDay()[0]);
       const classification = StrengthScorer.classify(scoreResult.norm, !isUnknownTime);
-      const interpret = InterpretationAssembler.assemble(classification);
+      
+      let strengthLabel = text.balanced_label;
+      let strengthDesc = text.balanced_desc;
+      
+      if (classification.includes('Strong')) {
+        strengthLabel = text.strong_label;
+        strengthDesc = text.strong_balancing;
+      } else if (classification.includes('Weak')) {
+        strengthLabel = text.weak_label;
+        strengthDesc = text.weak_balancing;
+      }
 
-      // 5. Populate the DOM
-      document.getElementById('result-chart').textContent = chartStr;
-      document.getElementById('result-strength').textContent = interpret.strengthLabel;
-      document.getElementById('result-strength-desc').textContent = `${scoreResult.norm.toFixed(1)}% support score. ${interpret.balancingElement ? 'Suggested balancing elements: ' + interpret.balancingElement : 'Your chart is balanced. No specific element is forced.'}`;
-      
-      // Zodiac calculation (Year Branch)
+      // 5. Zodiac logic
       const zodiacBranch = ec.getYear()[1];
-      let zodiacDesc = "Standard year. Focus on your personal BaZi dynamics.";
-      if (zodiacBranch === '午') zodiacDesc = "Horse: Six Harmony (午未六合). Supportive partnerships and smoother collaboration.";
-      if (zodiacBranch === '丑') zodiacDesc = "Ox: Six Clash (丑未六冲). Dynamic movement and proactive adaptation.";
-      if (zodiacBranch === '子') zodiacDesc = "Rat: Six Harm (子未六害). Subtle friction requiring patience and clarity.";
-      if (zodiacBranch === '戌') zodiacDesc = "Dog: Partial Punishment (未戌相刑). A gentle reminder for patience and humility.";
-      
-      const currentLangText = UI_TEXT[currentLang] || UI_TEXT['en'];
+      let zodiacDesc = text.zodiac_std;
+      if (zodiacBranch === '午') zodiacDesc = text.zodiac_horse;
+      if (zodiacBranch === '丑') zodiacDesc = text.zodiac_ox;
+      if (zodiacBranch === '子') zodiacDesc = text.zodiac_rat;
+      if (zodiacBranch === '戌') zodiacDesc = text.zodiac_dog;
+
+      // 6. Populate DOM
+      document.getElementById('result-chart').textContent = chartStr;
+      document.getElementById('result-strength').textContent = strengthLabel;
+      document.getElementById('result-strength-desc').textContent = `${scoreResult.norm.toFixed(1)}% ${text.score_desc} ${strengthDesc}`;
       document.getElementById('result-zodiac').textContent = zodiacDesc;
       
-      // Annual Influence
-      document.getElementById('result-annual').textContent = `2027 is the Ding-Wei (丁未) Fire Goat year. ${interpret.transitionClause || 'The warm Fire-Earth energy invites steady growth and meaningful action.'}`;
+      let transitionStr = "";
+      if (classification.includes('Balanced')) {
+        transitionStr = currentLang === 'en' 
+          ? "While your core chart favours steady pacing, 2027's branch dynamics invite adaptability..." 
+          : "虽然您的命局偏好稳健步伐，但2027年的地支动态邀请您灵活应变...";
+      }
       
-      // Master's Blessing
+      const fallbackStr = currentLang === 'en' 
+        ? "The warm Fire-Earth energy invites steady growth and meaningful action." 
+        : "温暖的火焰与大地能量邀请您稳步成长与行动。";
+
+      document.getElementById('result-annual').textContent = `${text.annual_prefix} ${transitionStr || fallbackStr}`;
+      
       const blessing = currentLang === 'en' ? MASTERS_BLESSINGS.en.ding_wei : MASTERS_BLESSINGS.zh.ding_wei;
       document.getElementById('result-blessing').textContent = blessing;
       
-      // Go to result screen
       goToScreen('screen-result');
-    }    
+    }
     
     // Initialize everything when the page loads
     window.addEventListener('DOMContentLoaded', () => {
