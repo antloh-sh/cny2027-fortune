@@ -63,6 +63,18 @@
     details summary { cursor: pointer; color: var(--gold); font-weight: bold; }
     details p { font-size: 0.95rem; margin-top: 10px; }
     .hint { font-size: 0.8rem; opacity: 0.75; margin-top: 6px; font-style: italic; }
+    
+    /* He Tu Table */
+    .hetu-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    .hetu-table th, .hetu-table td { padding: 6px 8px; text-align: left; border-bottom: 1px solid rgba(232,192,122,0.2); }
+    .hetu-table th { color: var(--gold); font-weight: bold; width: 35%; }
+    .hetu-table td { color: var(--ivory); }
+    
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .character-img { animation: none; }
+      .ceremony-text { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -83,8 +95,6 @@
         <path d="M 30 70 Q 50 90 70 70 L 70 50 Q 50 40 30 50 Z" fill="#e8c07a" opacity="0.8"/>
         <circle cx="50" cy="35" r="15" fill="#e8c07a"/>
         <path d="M 40 25 Q 50 15 60 25" stroke="#450a0a" stroke-width="2" fill="none"/>
-        <line x1="50" y1="10" x2="50" y2="20" stroke="#e8c07a" stroke-width="2"/>
-        <line x1="45" y1="15" x2="55" y2="15" stroke="#e8c07a" stroke-width="2"/>
       </svg>
     </div>
     <p id="welcome-subtitle">A culturally respectful and festive web application for your 2027 annual forecast.</p>
@@ -97,16 +107,14 @@
     
     <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 100%; margin-bottom: 20px; text-align: left;">
       
-      <!-- Calendar Mode -->
       <div style="margin-bottom: 15px;">
         <label id="label-calendar" style="display: block; margin-bottom: 5px; color: var(--gold);">Calendar</label>
         <select id="input-calendar" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
-          <option value="gregorian" id="opt-gregorian">Gregorian (公历)</option>
-          <option value="lunar" id="opt-lunar">Lunar (农历)</option>
+          <option value="gregorian" id="opt-gregorian">Gregorian</option>
+          <option value="lunar" id="opt-lunar">Lunar</option>
         </select>
       </div>
 
-      <!-- Date -->
       <div style="margin-bottom: 15px;">
         <label id="label-date" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth Date</label>
         <div style="display: flex; gap: 10px;">
@@ -116,11 +124,10 @@
         </div>
         <div id="leap-month-wrapper" style="display: none; margin-top: 10px; align-items: center; gap: 8px;">
           <input type="checkbox" id="input-leap-month" style="width: 18px; height: 18px;">
-          <label for="input-leap-month" id="label-leap-month" style="color: var(--ivory); cursor: pointer; font-size: 0.9rem;">Is this a Leap Month (闰月)?</label>
+          <label for="input-leap-month" id="label-leap-month" style="color: var(--ivory); cursor: pointer; font-size: 0.9rem;">Is this a Leap Month?</label>
         </div>
       </div>
 
-      <!-- Time -->
       <div style="margin-bottom: 15px;">
         <label id="label-time" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth Time</label>
         <div id="time-inputs" style="display: flex; gap: 10px;">
@@ -137,7 +144,6 @@
         </div>
       </div>
 
-      <!-- Gender -->
       <div style="margin-bottom: 15px;">
         <label id="label-gender" style="display: block; margin-bottom: 5px; color: var(--gold);">Gender (For Luck Pillars)</label>
         <select id="input-gender" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
@@ -147,15 +153,13 @@
         </select>
       </div>
 
-      <!-- City -->
       <div style="margin-bottom: 15px; position: relative; z-index: 100;">
         <label id="label-city" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth City</label>
         <input type="text" id="input-city" placeholder="Search city..." autocomplete="off" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem; box-sizing: border-box;">
         <div id="city-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: #f5e6c8; border: 2px solid var(--gold); border-top: none; border-radius: 0 0 4px 4px; max-height: 200px; overflow-y: auto; z-index: 9999; box-shadow: 0 4px 6px rgba(0,0,0,0.5);"></div>
-        <p class="hint" id="hint-pre1980">Born before 1980? Your city's timezone may have shifted. If you know your exact historical offset, you can verify it here.</p>
+        <p class="hint" id="hint-pre1980"></p>
       </div>
 
-      <!-- Wishes -->
       <div style="margin-bottom: 15px; text-align: left;">
         <label id="label-wishes" style="display: block; margin-bottom: 5px; color: var(--gold);">2027 Intentions (Select all that apply)</label>
         <div style="display: flex; flex-direction: column; gap: 8px;">
@@ -207,7 +211,8 @@
   <div id="screen-result" class="screen">
     <h2 id="result-title">Your 2027 Fortune Card</h2>
     
-    <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 100%; margin-bottom: 20px; text-align: left;">
+    <!-- This div is what html2canvas will capture -->
+    <div id="fortune-card-body" style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 100%; margin-bottom: 20px; text-align: left;">
       
       <div style="margin-bottom: 20px; border-bottom: 1px solid var(--gold); padding-bottom: 15px;">
         <h3 id="title-bazi" style="color: var(--gold); margin-top: 0;">1. Natal BaZi Foundation</h3>
@@ -215,7 +220,16 @@
         <p id="result-strength" style="margin-bottom: 5px;">(Strength Profile)</p>
         <p id="result-strength-desc" style="font-size: 1rem; color: var(--ivory); opacity: 0.9; white-space: pre-line;">(Description)</p>
         
-        <!-- Master's Nuance Accordion (only shown for unknown time) -->
+        <!-- He Tu Table -->
+        <div id="hetu-section" style="display: none;">
+          <h4 id="title-hetu" style="color: var(--gold); margin: 15px 0 5px 0; font-size: 1rem;">Suggested Balancing Elements</h4>
+          <table class="hetu-table">
+            <tr><th id="label-lucky-numbers">Lucky Numbers</th><td id="hetu-numbers">—</td></tr>
+            <tr><th id="label-lucky-colors">Lucky Colors</th><td id="hetu-colors">—</td></tr>
+            <tr><th id="label-lucky-direction">Direction</th><td id="hetu-direction">—</td></tr>
+          </table>
+        </div>
+        
         <details id="nuance-accordion" style="display:none;">
           <summary id="nuance-summary">Master's Nuance: What if my birth hour was different?</summary>
           <p id="nuance-content">(Alternative pillars)</p>
@@ -248,19 +262,26 @@
 
     </div>
 
+    <!-- Action bar -->
     <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; margin-top: 20px;">
       <button onclick="goToScreen('screen-input')" id="btn-edit">Edit Details</button>
+      <button onclick="saveFortuneAsPNG()" style="background: #1e88e5; color: white; border: none;" id="btn-save-png">Save Image</button>
       <button onclick="copyWhatsAppText()" style="background: #25D366; color: white; border: none;" id="btn-copy">Copy Text for WhatsApp</button>
+      <button onclick="shareFortune()" style="background: #8e24aa; color: white; border: none;" id="btn-share">Share</button>
+      
       <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
         <input type="checkbox" id="privacy-toggle" style="width: 20px; height: 20px;">
         <label for="privacy-toggle" style="color: var(--ivory); cursor: pointer; font-size: 0.9rem;" id="label-privacy">Hide Personal Details Before Sharing</label>
       </div>
+      
+      <button onclick="restartApp()" style="background: transparent; color: #ff6b6b; border: 1px solid #ff6b6b; margin-top: 15px;" id="btn-restart">Restart</button>
     </div>
   </div>
 
   <script src="./lib/lunar.min.js"></script>
   <script src="./data/cities.js"></script>
   <script src="./data/forecasts.js"></script>
+  <script src="./lib/html2canvas.min.js"></script>
   
   <script>
     let currentLang = 'en';
@@ -274,8 +295,75 @@
       '子': 'Rat', '丑': 'Ox', '寅': 'Tiger', '卯': 'Rabbit', '辰': 'Dragon', '巳': 'Snake',
       '午': 'Horse', '未': 'Goat', '申': 'Monkey', '酉': 'Rooster', '戌': 'Dog', '亥': 'Pig'
     };
-    const LUNAR_MONTH_EN = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'];
-    const LUNAR_MONTH_ZH = ['', '正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+    const ELEMENT_KEY = {
+      '甲': 'wood', '乙': 'wood', '丙': 'fire', '丁': 'fire', '戊': 'earth',
+      '己': 'earth', '庚': 'metal', '辛': 'metal', '壬': 'water', '癸': 'water'
+    };
+
+    // ===== Session persistence (Section 19) =====
+    function saveSession() {
+      const data = {
+        year: document.getElementById('input-year').value,
+        month: document.getElementById('input-month').value,
+        day: document.getElementById('input-day').value,
+        leap: document.getElementById('input-leap-month').checked,
+        calendar: currentCalendarMode,
+        hour: document.getElementById('input-hour').value,
+        minute: document.getElementById('input-minute').value,
+        ampm: document.getElementById('input-ampm').value,
+        unknown: document.getElementById('input-unknown-time').checked,
+        gender: document.getElementById('input-gender').value,
+        city: document.getElementById('input-city').value,
+        wishes: Array.from(document.querySelectorAll('.wish-checkbox:checked')).map(cb => cb.value),
+        lang: currentLang
+      };
+      try { sessionStorage.setItem('cny2027_form', JSON.stringify(data)); } catch(e) {}
+    }
+
+    function restoreSession() {
+      try {
+        const raw = sessionStorage.getItem('cny2027_form');
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (!data) return false;
+        if (data.lang) setLanguage(data.lang);
+        if (data.calendar) {
+          currentCalendarMode = data.calendar;
+          document.getElementById('input-calendar').value = data.calendar;
+          populateDates();
+        }
+        if (data.year) document.getElementById('input-year').value = data.year;
+        if (data.month) document.getElementById('input-month').value = data.month;
+        updateDays(data.day);
+        if (data.leap) document.getElementById('input-leap-month').checked = true;
+        if (data.hour) document.getElementById('input-hour').value = data.hour;
+        if (data.minute) document.getElementById('input-minute').value = data.minute;
+        if (data.ampm) document.getElementById('input-ampm').value = data.ampm;
+        if (data.unknown) document.getElementById('input-unknown-time').checked = true;
+        if (data.gender) document.getElementById('input-gender').value = data.gender;
+        if (data.city) document.getElementById('input-city').value = data.city;
+        if (data.wishes) {
+          document.querySelectorAll('.wish-checkbox').forEach(cb => {
+            if (data.wishes.includes(cb.value)) cb.checked = true;
+          });
+        }
+        return true;
+      } catch(e) { return false; }
+    }
+
+    function restartApp() {
+      try { sessionStorage.removeItem('cny2027_form'); } catch(e) {}
+      document.querySelectorAll('.wish-checkbox').forEach(cb => cb.checked = false);
+      document.getElementById('input-unknown-time').checked = false;
+      document.getElementById('input-gender').value = 'male';
+      document.getElementById('input-leap-month').checked = false;
+      document.getElementById('input-calendar').value = 'gregorian';
+      currentCalendarMode = 'gregorian';
+      populateDates();
+      populateTime();
+      document.getElementById('input-city').value = currentLang === 'en' ? 'Singapore' : '新加坡';
+      goToScreen('screen-welcome');
+    }
 
     function translatePillar(pillarStr, lang) {
       if (lang === 'zh' || !pillarStr || pillarStr === '未知' || pillarStr === 'Unknown') return pillarStr;
@@ -288,50 +376,58 @@
       document.getElementById('btn-lang-zh').classList.toggle('active', lang === 'zh');
 
       const text = UI_TEXT[lang];
-      document.getElementById('welcome-title').textContent = text.welcome_title;
-      document.getElementById('welcome-subtitle').textContent = text.welcome_subtitle;
-      document.getElementById('btn-start').textContent = text.btn_start;
+      const ids = {
+        'welcome-title': text.welcome_title,
+        'welcome-subtitle': text.welcome_subtitle,
+        'btn-start': text.btn_start,
+        'label-calendar': text.label_calendar,
+        'opt-gregorian': text.calendar_gregorian,
+        'opt-lunar': text.calendar_lunar,
+        'label-date': text.label_date,
+        'label-leap-month': text.label_leap_month,
+        'label-time': text.label_time,
+        'label-unknown-time': text.label_time_unknown,
+        'label-gender': text.label_gender,
+        'opt-male': text.opt_male,
+        'opt-female': text.opt_female,
+        'opt-skip': text.opt_skip,
+        'label-city': text.label_city,
+        'hint-pre1980': text.label_pre1980,
+        'label-wishes': text.label_wishes,
+        'wish-career': text.wish_career,
+        'wish-wealth': text.wish_wealth,
+        'wish-health': text.wish_health,
+        'wish-relationship': text.wish_relationship,
+        'wish-growth': text.wish_growth,
+        'btn-reveal': text.btn_reveal,
+        'btn-back': text.btn_back,
+        'btn-copy': text.btn_copy,
+        'btn-save-png': text.btn_save_png,
+        'btn-share': text.btn_share,
+        'btn-restart': text.btn_restart,
+        'label-privacy': text.label_privacy,
+        'nuance-summary': text.label_master_nuance,
+        'title-hetu': text.label_hetu_title,
+        'label-lucky-numbers': text.label_lucky_numbers,
+        'label-lucky-colors': text.label_lucky_colors,
+        'label-lucky-direction': text.label_lucky_direction,
+        'title-bazi': currentLang === 'en' ? "1. Natal BaZi Foundation" : "1. 先天八字根基",
+        'title-annual': currentLang === 'en' ? "2. 2027 Annual Influence" : "2. 2027 流年运势",
+        'title-zodiac': currentLang === 'en' ? "3. Zodiac Outlook" : "3. 生肖解析",
+        'title-wishes': currentLang === 'en' ? "4. Wish Guidance" : "4. 祈愿指导",
+        'title-blessing': currentLang === 'en' ? "Master's Blessing" : "大师祝语",
+        'ceremony-title': currentLang === 'en' ? "Preparing your 2027 Fortune Card..." : "正在为您呈献 2027 运程卡...",
+        'ceremony-subtitle': currentLang === 'en' ? "Aligning the stars and elements..." : "正在推演星辰与五行...",
+        'btn-skip': currentLang === 'en' ? "Skip Animation" : "跳过",
+        'disclaimer-text': currentLang === 'en' 
+          ? "Chinese metaphysical interpretations are based on traditional cultural systems and are intended for entertainment and personal reflection. They should not be treated as guaranteed predictions or professional medical, financial, or legal advice."
+          : "中华传统命理与生肖解析源于传统文化体系，仅供娱乐与个人参考启发，不构成任何确定性预言，亦不可替代专业医疗、财务或法律建议。"
+      };
+      for (const [id, val] of Object.entries(ids)) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
       
-      document.getElementById('label-calendar').textContent = text.label_calendar;
-      document.getElementById('opt-gregorian').textContent = text.calendar_gregorian;
-      document.getElementById('opt-lunar').textContent = text.calendar_lunar;
-      document.getElementById('label-date').textContent = text.label_date;
-      document.getElementById('label-leap-month').textContent = text.label_leap_month;
-      document.getElementById('label-time').textContent = text.label_time;
-      document.getElementById('label-unknown-time').textContent = text.label_time_unknown;
-      document.getElementById('label-gender').textContent = text.label_gender;
-      document.getElementById('opt-male').textContent = text.opt_male;
-      document.getElementById('opt-female').textContent = text.opt_female;
-      document.getElementById('opt-skip').textContent = text.opt_skip;
-      document.getElementById('label-city').textContent = text.label_city;
-      document.getElementById('hint-pre1980').textContent = text.label_pre1980;
-      document.getElementById('label-wishes').textContent = text.label_wishes;
-      document.getElementById('wish-career').textContent = text.wish_career;
-      document.getElementById('wish-wealth').textContent = text.wish_wealth;
-      document.getElementById('wish-health').textContent = text.wish_health;
-      document.getElementById('wish-relationship').textContent = text.wish_relationship;
-      document.getElementById('wish-growth').textContent = text.wish_growth;
-      document.getElementById('btn-reveal').textContent = text.btn_reveal;
-      document.getElementById('btn-back').textContent = text.btn_back;
-      document.getElementById('btn-copy').textContent = text.btn_copy;
-      document.getElementById('label-privacy').textContent = text.label_privacy;
-
-      document.getElementById('ceremony-title').textContent = currentLang === 'en' ? "Preparing your 2027 Fortune Card..." : "正在为您呈献 2027 运程卡...";
-      document.getElementById('ceremony-subtitle').textContent = currentLang === 'en' ? "Aligning the stars and elements..." : "正在推演星辰与五行...";
-      document.getElementById('btn-skip').textContent = currentLang === 'en' ? "Skip Animation" : "跳过";
-
-      document.getElementById('title-bazi').textContent = currentLang === 'en' ? "1. Natal BaZi Foundation" : "1. 先天八字根基";
-      document.getElementById('title-annual').textContent = currentLang === 'en' ? "2. 2027 Annual Influence" : "2. 2027 流年运势";
-      document.getElementById('title-zodiac').textContent = currentLang === 'en' ? "3. Zodiac Outlook" : "3. 生肖解析";
-      document.getElementById('title-wishes').textContent = currentLang === 'en' ? "4. Wish Guidance" : "4. 祈愿指导";
-      document.getElementById('title-blessing').textContent = currentLang === 'en' ? "Master's Blessing" : "大师祝语";
-
-      document.getElementById('nuance-summary').textContent = text.label_master_nuance;
-
-      document.getElementById('disclaimer-text').textContent = currentLang === 'en' 
-        ? "Chinese metaphysical interpretations are based on traditional cultural systems and are intended for entertainment and personal reflection. They should not be treated as guaranteed predictions or professional medical, financial, or legal advice."
-        : "中华传统命理与生肖解析源于传统文化体系，仅供娱乐与个人参考启发，不构成任何确定性预言，亦不可替代专业医疗、财务或法律建议。";
-
       const offlineText = document.getElementById('offline-text');
       if (offlineText) offlineText.textContent = lang === 'en' ? "Offline Ready" : "已支持离线使用";
 
@@ -339,10 +435,9 @@
       if (cityInput && window.CITIES_DATA) {
         const currentText = cityInput.value;
         const matchedCity = CITIES_DATA.find(c => currentText.includes(c.name_en) || currentText.includes(c.name_zh));
-        if (matchedCity) cityInput.value = currentLang === 'en' ? matchedCity.name_en : matchedCity.name_zh;
+        if (matchedCity) cityInput.value = lang === 'en' ? matchedCity.name_en : matchedCity.name_zh;
       }
-      
-      // Rebuild date dropdowns to reflect language (for lunar months)
+
       populateDates();
     }
 
@@ -369,33 +464,28 @@
       }
       yearSelect.value = prevYear;
 
-      if (currentCalendarMode === 'gregorian') {
-        monthSelect.innerHTML = '';
-        for (let m = 1; m <= 12; m++) {
-          const opt = document.createElement('option');
-          opt.value = m;
+      const LUNAR_MONTH_EN = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'];
+      const LUNAR_MONTH_ZH = ['', '正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+      
+      monthSelect.innerHTML = '';
+      for (let m = 1; m <= 12; m++) {
+        const opt = document.createElement('option');
+        opt.value = m;
+        if (currentCalendarMode === 'gregorian') {
           opt.textContent = m < 10 ? '0' + m : m;
-          monthSelect.appendChild(opt);
-        }
-        monthSelect.value = prevMonth;
-      } else {
-        monthSelect.innerHTML = '';
-        for (let m = 1; m <= 12; m++) {
-          const opt = document.createElement('option');
-          opt.value = m;
+        } else {
           opt.textContent = currentLang === 'en' ? LUNAR_MONTH_EN[m] + ' Month' : '农历 ' + LUNAR_MONTH_ZH[m] + '月';
-          monthSelect.appendChild(opt);
         }
-        monthSelect.value = prevMonth;
+        monthSelect.appendChild(opt);
       }
+      monthSelect.value = prevMonth;
 
       updateDays(prevDay);
+      checkLeapMonth();
 
-      yearSelect.onchange = () => updateDays();
-      monthSelect.onchange = () => {
-        updateDays();
-        checkLeapMonth();
-      };
+      yearSelect.onchange = () => { updateDays(); checkLeapMonth(); saveSession(); };
+      monthSelect.onchange = () => { updateDays(); checkLeapMonth(); saveSession(); };
+      daySelect.onchange = () => saveSession();
     }
 
     function updateDays(prevDay) {
@@ -413,9 +503,7 @@
         try {
           const lunarMonth = LunarYear.fromYear(y).getMonth(m);
           if (lunarMonth) maxDays = lunarMonth.getDayCount();
-        } catch (e) {
-          maxDays = 30;
-        }
+        } catch (e) { maxDays = 30; }
       }
 
       const prev = prevDay || daySelect.value;
@@ -431,30 +519,20 @@
 
     function checkLeapMonth() {
       const wrapper = document.getElementById('leap-month-wrapper');
-      if (currentCalendarMode !== 'lunar') {
-        wrapper.style.display = 'none';
-        return;
-      }
+      if (currentCalendarMode !== 'lunar') { wrapper.style.display = 'none'; return; }
       const y = parseInt(document.getElementById('input-year').value);
       const m = parseInt(document.getElementById('input-month').value);
       try {
         const leapMonth = LunarYear.fromYear(y).getLeapMonth();
-        if (leapMonth === m) {
-          wrapper.style.display = 'flex';
-        } else {
-          wrapper.style.display = 'none';
-        }
-      } catch (e) {
-        wrapper.style.display = 'none';
-      }
+        wrapper.style.display = (leapMonth === m) ? 'flex' : 'none';
+      } catch (e) { wrapper.style.display = 'none'; }
     }
 
     function populateTime() {
       const hourSelect = document.getElementById('input-hour');
       const minuteSelect = document.getElementById('input-minute');
-      const unknownCheckbox = document.getElementById('input-unknown-time');
-      const timeInputs = document.getElementById('time-inputs');
-
+      if (hourSelect.options.length > 0) return;
+      
       for (let h = 1; h <= 12; h++) {
         const opt = document.createElement('option');
         opt.value = h;
@@ -471,8 +549,13 @@
       hourSelect.value = "12";
       minuteSelect.value = "00";
       document.getElementById('input-ampm').value = "PM";
-
-      unknownCheckbox.addEventListener('change', (e) => {
+      
+      [hourSelect, minuteSelect, document.getElementById('input-ampm'), document.getElementById('input-unknown-time'), document.getElementById('input-gender')].forEach(el => {
+        el.addEventListener('change', saveSession);
+      });
+      
+      document.getElementById('input-unknown-time').addEventListener('change', (e) => {
+        const timeInputs = document.getElementById('time-inputs');
         timeInputs.style.opacity = e.target.checked ? '0.3' : '1';
         timeInputs.style.pointerEvents = e.target.checked ? 'none' : 'auto';
       });
@@ -512,6 +595,7 @@
           div.addEventListener('click', () => {
             input.value = currentLang === 'en' ? city.name_en : city.name_zh;
             dropdown.style.display = 'none';
+            saveSession();
           });
           dropdown.appendChild(div);
         });
@@ -523,6 +607,8 @@
       document.addEventListener('click', (e) => {
         if (e.target !== input && e.target !== dropdown) dropdown.style.display = 'none';
       });
+      
+      document.querySelectorAll('.wish-checkbox').forEach(cb => cb.addEventListener('change', saveSession));
     }
 
     const StrengthScorer = (() => {
@@ -560,13 +646,13 @@
       }
       function classify(norm, hasHour) {
         if (hasHour) {
-          if (norm >= 55) return 'Strong (身强)';
-          if (norm >= 40) return 'Balanced/Inconclusive (中和)';
-          return 'Weak (身弱)';
+          if (norm >= 55) return 'Strong';
+          if (norm >= 40) return 'Balanced';
+          return 'Weak';
         }
-        if (norm >= 61.2) return 'Strong (身强)';
-        if (norm > 33.8) return 'Balanced/Inconclusive (中和)';
-        return 'Weak (身弱)';
+        if (norm >= 61.2) return 'Strong';
+        if (norm > 33.8) return 'Balanced';
+        return 'Weak';
       }
       return { score, classify };
     })();
@@ -575,7 +661,6 @@
       const text = UI_TEXT[currentLang];
       const isUnknownTime = document.getElementById('input-unknown-time').checked;
       
-      // Get date — convert from lunar if needed
       const year = parseInt(document.getElementById('input-year').value);
       const month = parseInt(document.getElementById('input-month').value);
       const day = parseInt(document.getElementById('input-day').value);
@@ -589,7 +674,6 @@
       
       let solar;
       if (currentCalendarMode === 'lunar') {
-        // Convert lunar → solar
         const lunar = Lunar.fromYmdHms(year, isLeap ? -month : month, day, h, m, 0);
         solar = lunar.getSolar();
       } else {
@@ -599,23 +683,23 @@
       const lunar = solar.getLunar();
       const ec = lunar.getEightChar();
 
-      // Build chart string
       const yStr = translatePillar(ec.getYear(), currentLang);
       const mStr = translatePillar(ec.getMonth(), currentLang);
       const dStr = translatePillar(ec.getDay(), currentLang);
       const hStr = isUnknownTime ? text.unknown : translatePillar(ec.getTime(), currentLang);
       const chartStr = `${text.chart_year}: ${yStr} | ${text.chart_month}: ${mStr} | ${text.chart_day}: ${dStr} | ${text.chart_hour}: ${hStr}`;
 
-      // Strength
       const pillars = { year: ec.getYear(), month: ec.getMonth(), day: ec.getDay(), hour: isUnknownTime ? null : ec.getTime() };
       const scoreResult = StrengthScorer.score(pillars, ec.getDay()[0]);
       const classification = StrengthScorer.classify(scoreResult.norm, !isUnknownTime);
       
       const dayStemZh = ec.getDay()[0];
       const dayStemEn = STEM_EN[dayStemZh].split(' ')[1].toLowerCase();
+      const dayElement = ELEMENT_KEY[dayStemZh];
+      
       let state = "bal";
-      if (classification.includes('Strong')) state = "strong";
-      else if (classification.includes('Weak')) state = "weak";
+      if (classification === 'Strong') state = "strong";
+      else if (classification === 'Weak') state = "weak";
       
       const profileKey = `${dayStemEn}_${state}`;
       const profileData = BAZI_PROFILES[currentLang][profileKey] || { title: "", description: "" };
@@ -625,7 +709,7 @@
       let luckProfile = { title: "", description: "" };
       if (gender === 'skip') {
         luckProfile.title = currentLang === 'en' ? "Luck Pillar Calculation Omitted" : "已跳过排大运";
-        luckProfile.description = currentLang === 'en' ? "You chose not to provide gender, so 10-Year Luck Pillar calculations are omitted." : "您选择不提供性别，因此省略十年大运排盘。";
+        luckProfile.description = currentLang === 'en' ? "You chose not to provide gender." : "您选择不提供性别。";
       } else {
         const isYangYear = ['甲','丙','戊','庚','壬'].includes(ec.getYear()[0]);
         let direction = isYangYear ? ((gender === 'male') ? 1 : -1) : ((gender === 'male') ? -1 : 1);
@@ -648,7 +732,6 @@
       // Wishes
       const selectedWishes = Array.from(document.querySelectorAll('.wish-checkbox:checked')).map(cb => cb.value);
       let wishText = "";
-      const dayElement = STEM_EN[ec.getDay()[0]].split(' ')[1].toLowerCase();
       if (selectedWishes.length > 0) {
         selectedWishes.forEach(w => {
           if (WISH_GUIDANCE[currentLang][w]) {
@@ -663,22 +746,43 @@
       document.getElementById('result-strength-desc').textContent = `${profileData.description} ${luckProfile.title}: ${luckProfile.description}`;
       document.getElementById('result-zodiac').textContent = zodiacDesc;
 
-      // Master's Nuance (unknown time only)
+      // He Tu table — only when Strong or Weak
+      const hetuSection = document.getElementById('hetu-section');
+      if (classification === 'Balanced') {
+        hetuSection.style.display = 'block';
+        document.getElementById('title-hetu').textContent = text.hetu_balanced_title;
+        document.getElementById('hetu-numbers').textContent = text.hetu_balanced_desc;
+        document.querySelector('.hetu-table').style.display = 'none';
+      } else {
+        // Suggest balancing: for Strong, use moderating element (opposite polarity); for Weak, use supportive
+        let balancingElement = dayElement;
+        if (classification === 'Strong') {
+          // Output element (e.g., Wood DM → Fire is output)
+          const produces = { wood: 'fire', fire: 'earth', earth: 'metal', metal: 'water', water: 'wood' };
+          balancingElement = produces[dayElement];
+        }
+        const hetuData = HETU_MAP[currentLang][balancingElement];
+        hetuSection.style.display = 'block';
+        document.getElementById('title-hetu').textContent = text.label_hetu_title + ` (${balancingElement})`;
+        document.querySelector('.hetu-table').style.display = 'table';
+        document.getElementById('hetu-numbers').textContent = hetuData.numbers;
+        document.getElementById('hetu-colors').textContent = hetuData.colors;
+        document.getElementById('hetu-direction').textContent = hetuData.direction;
+      }
+
+      // Master's Nuance
       const nuance = document.getElementById('nuance-accordion');
       if (isUnknownTime) {
-        const p1 = lunar.getEightChar();
-        // Test 22:59 (same day)
-        const solarPreRollover = Solar.fromYmdHms(solar.getYear(), solar.getMonth(), solar.getDay(), 22, 59, 0);
-        const ecPre = solarPreRollover.getLunar().getEightChar();
-        // Test 23:01 (rolls over to next day)
-        const solarPostRollover = Solar.fromYmdHms(solar.getYear(), solar.getMonth(), solar.getDay(), 23, 1, 0);
-        const ecPost = solarPostRollover.getLunar().getEightChar();
+        const solarPre = Solar.fromYmdHms(solar.getYear(), solar.getMonth(), solar.getDay(), 22, 59, 0);
+        const ecPre = solarPre.getLunar().getEightChar();
+        const solarPost = Solar.fromYmdHms(solar.getYear(), solar.getMonth(), solar.getDay(), 23, 1, 0);
+        const ecPost = solarPost.getLunar().getEightChar();
         
         const beforeStr = `${text.chart_year}: ${translatePillar(ecPre.getYear(), currentLang)} | ${text.chart_month}: ${translatePillar(ecPre.getMonth(), currentLang)} | ${text.chart_day}: ${translatePillar(ecPre.getDay(), currentLang)} (00:00–22:59)`;
         const afterStr = `${text.chart_year}: ${translatePillar(ecPost.getYear(), currentLang)} | ${text.chart_month}: ${translatePillar(ecPost.getMonth(), currentLang)} | ${text.chart_day}: ${translatePillar(ecPost.getDay(), currentLang)} (23:00–23:59)`;
         
         document.getElementById('nuance-content').textContent = 
-          currentLang === 'en' 
+          currentLang === 'en'
             ? `If born before 23:00 → ${beforeStr}\nIf born after 23:00 → ${afterStr}`
             : `若出生于 23:00 前 → ${beforeStr}\n若出生于 23:00 后 → ${afterStr}`;
         nuance.style.display = 'block';
@@ -695,31 +799,39 @@
         wishSection.style.display = 'none';
       }
 
-      // Annual Influence
+      // Annual
       const annualInfluence = ANNUAL_2027[currentLang][dayStemEn] || "";
       let transitionStr = "";
-      if (classification.includes('Balanced')) {
+      if (classification === 'Balanced') {
         transitionStr = currentLang === 'en' 
           ? "While your core chart favours steady pacing, 2027's branch dynamics invite adaptability... " 
           : "虽然您的命局偏好稳健步伐，但2027年的地支动态邀请您灵活应变... ";
       }
       document.getElementById('result-annual').textContent = `${text.annual_prefix} ${transitionStr} ${annualInfluence}`;
 
-      const blessing = currentLang === 'en' ? MASTERS_BLESSINGS.en.ding_wei : MASTERS_BLESSINGS.zh.ding_wei;
+      const blessing = MASTERS_BLESSINGS[currentLang].ding_wei;
       document.getElementById('result-blessing').textContent = blessing;
 
       window._lastFortune = {
         chartStr, strength: profileData.title, luck: luckProfile.title,
-        zodiac: zodiacDesc, blessing, wishes: wishText
+        zodiac: zodiacDesc, blessing, wishes: wishText,
+        classification, dayElement
       };
       
-      // Show ceremony
-      goToScreen('screen-ceremony');
-      setTimeout(() => {
-        if (document.getElementById('screen-ceremony').classList.contains('active')) {
-          goToScreen('screen-result');
-        }
-      }, 3500);
+      // Ceremony — respect prefers-reduced-motion
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        goToScreen('screen-result');
+      } else {
+        goToScreen('screen-ceremony');
+        setTimeout(() => {
+          if (document.getElementById('screen-ceremony').classList.contains('active')) {
+            goToScreen('screen-result');
+          }
+        }, 3500);
+      }
+      
+      saveSession();
     }
 
     function copyWhatsAppText() {
@@ -737,9 +849,54 @@
       text += `Master's Blessing: ${f.blessing}`;
       navigator.clipboard.writeText(text).then(() => {
         alert(currentLang === 'en' ? "Copied to clipboard!" : "已复制到剪贴板！");
-      }).catch(() => {
-        alert("Failed to copy text.");
-      });
+      }).catch(() => alert("Failed to copy text."));
+    }
+
+    async function saveFortuneAsPNG() {
+      const target = document.getElementById('fortune-card-body');
+      if (!target) return;
+      
+      // Privacy redaction: strip personal detail text nodes before capture
+      const isPrivacy = document.getElementById('privacy-toggle').checked;
+      const originalChartText = document.getElementById('result-chart').textContent;
+      if (isPrivacy) {
+        document.getElementById('result-chart').textContent = "█████ | █████ | █████ | █████";
+      }
+      
+      try {
+        const canvas = await html2canvas(target, { backgroundColor: '#450a0a', scale: 2, useCORS: true });
+        canvas.toBlob((blob) => {
+          if (!blob) { alert("Failed to create image."); return; }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `2027-fortune-${Date.now()}.png`;
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+      } catch (err) {
+        console.error(err);
+        alert(currentLang === 'en' ? "Could not save image. Please try copying the text instead." : "无法保存图片。请尝试复制文字。");
+      } finally {
+        if (isPrivacy) document.getElementById('result-chart').textContent = originalChartText;
+      }
+    }
+
+    async function shareFortune() {
+      if (!window._lastFortune) return;
+      const f = window._lastFortune;
+      const isPrivacy = document.getElementById('privacy-toggle').checked;
+      let text = `🐐🔥 2027 Fire Goat Fortune Pavilion\n\n`;
+      if (!isPrivacy) text += `BaZi Chart: ${f.chartStr}\nStrength: ${f.strength}\n`;
+      text += `Zodiac: ${f.zodiac}\nMaster's Blessing: ${f.blessing}`;
+      
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: '2027 Fire Goat Fortune Pavilion', text });
+        } catch (e) { /* user cancelled */ }
+      } else {
+        alert(currentLang === 'en' ? "Share not supported on this browser. Try copying the text instead." : "此浏览器不支持分享。请尝试复制文字。");
+      }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -748,16 +905,17 @@
       setupCitySearch();
       setLanguage('en');
       
-      // Handle calendar mode toggle
       document.getElementById('input-calendar').addEventListener('change', (e) => {
         currentCalendarMode = e.target.value;
         document.getElementById('input-leap-month').checked = false;
         populateDates();
         checkLeapMonth();
+        saveSession();
       });
       
-      // Check leap month when year changes
-      document.getElementById('input-year').addEventListener('change', checkLeapMonth);
+      document.getElementById('input-year').addEventListener('change', () => { checkLeapMonth(); saveSession(); });
+      
+      restoreSession();
     });
   </script>
   
@@ -766,7 +924,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v10').then((cache) => {
+          caches.open('cny2027-bazi-cache-v11').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
