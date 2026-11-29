@@ -28,14 +28,20 @@ const UI_TEXT = {
     btn_reveal: "Reveal 2027 Fortune",
     btn_back: "Back",
     btn_copy: "Copy Text for WhatsApp",
+    btn_save_png: "Save Image",
+    btn_share: "Share",
+    btn_restart: "Restart",
     label_privacy: "Hide Personal Details Before Sharing",
     label_master_nuance: "Master's Nuance: What if my birth hour was different?",
+    label_hetu_title: "Suggested Balancing Elements",
+    label_lucky_numbers: "Lucky Numbers",
+    label_lucky_colors: "Lucky Colors",
+    label_lucky_direction: "Direction",
+    hetu_balanced_title: "Five-Element Harmony Overview",
+    hetu_balanced_desc: "Your chart is beautifully balanced. All five elements circulate harmoniously in 2027, so no specific element is forced.",
     strong_label: "Vibrant & Self-Directed",
     weak_label: "Receptive & Adaptable",
     balanced_label: "Harmonious & Fluid",
-    strong_balancing: "Suggested balancing elements: Metal / Water",
-    weak_balancing: "Suggested balancing elements: Wood / Fire",
-    balanced_desc: "Your chart is beautifully balanced. No specific element is forced.",
     score_desc: "support score.",
     chart_year: "Year",
     chart_month: "Month",
@@ -75,14 +81,20 @@ const UI_TEXT = {
     btn_reveal: "揭秘 2027 运程",
     btn_back: "返回",
     btn_copy: "复制文字 (WhatsApp)",
+    btn_save_png: "保存图片",
+    btn_share: "分享",
+    btn_restart: "重新开始",
     label_privacy: "分享前隐藏出生信息",
     label_master_nuance: "大师补充：若出生时辰不同有何变化？",
+    label_hetu_title: "参考调和五行",
+    label_lucky_numbers: "幸运数字",
+    label_lucky_colors: "幸运颜色",
+    label_lucky_direction: "方位",
+    hetu_balanced_title: "五行平和参考",
+    hetu_balanced_desc: "您的命盘五行平和，2027年五行流通顺畅，无需强行补充特定元素。",
     strong_label: "身强·蓄势待发",
     weak_label: "身弱·借势纳福",
     balanced_label: "中和·圆融通达",
-    strong_balancing: "参考调和五行：金 / 水",
-    weak_balancing: "参考调和五行：木 / 火",
-    balanced_desc: "您的命盘五行平和，无需强行补充特定元素。",
     score_desc: "支持分数。",
     chart_year: "年柱",
     chart_month: "月柱",
@@ -95,6 +107,24 @@ const UI_TEXT = {
     zodiac_rat: "生肖鼠：子未六害。易有细微摩擦，需耐心沟通，保持清晰。",
     zodiac_dog: "生肖狗：未戌相刑。温和提醒您保持耐心与谦虚，避免过度思虑。",
     annual_prefix: "2027年是丁未火羊年。"
+  }
+};
+
+// PDD Section 12: He Tu Five-Element mapping
+const HETU_MAP = {
+  en: {
+    water: { numbers: "1, 6", colors: "Blue, Navy, Black", direction: "North" },
+    fire:  { numbers: "2, 7", colors: "Red, Coral, Purple", direction: "South" },
+    wood:  { numbers: "3, 8", colors: "Green, Teal, Emerald", direction: "East" },
+    metal: { numbers: "4, 9", colors: "White, Gold, Silver", direction: "West" },
+    earth: { numbers: "5, 10", colors: "Yellow, Ochre, Warm Beige", direction: "Center, Southwest, Northeast" }
+  },
+  zh: {
+    water: { numbers: "1、6", colors: "蓝色、深蓝、玄黑", direction: "正北" },
+    fire:  { numbers: "2、7", colors: "红色、珊瑚红、紫色", direction: "正南" },
+    wood:  { numbers: "3、8", colors: "绿色、青色、翠绿", direction: "正东" },
+    metal: { numbers: "4、9", colors: "白色、金色、银色", direction: "正西" },
+    earth: { numbers: "5、10", colors: "黄色、赭石、暖米色", direction: "中央、西南、东北" }
   }
 };
 
