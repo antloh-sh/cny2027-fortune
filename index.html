@@ -102,12 +102,37 @@
   </div>
 
   <!-- SCREEN 2: Input Form -->
+  <!-- SCREEN 2: Input Form -->
   <div id="screen-input" class="screen">
     <h2 id="input-title">Enter Your Birth Details</h2>
     
-    <!-- Placeholder for form fields -->
-    <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 100%; margin-bottom: 20px;">
-      <p>Form fields will go here (Date, Time, City)</p>
+    <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 100%; margin-bottom: 20px; text-align: left;">
+      
+      <!-- Date -->
+      <div style="margin-bottom: 15px;">
+        <label id="label-date" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth Date</label>
+        <input type="date" id="input-date" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
+      </div>
+
+      <!-- Time -->
+      <div style="margin-bottom: 15px;">
+        <label id="label-time" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth Time</label>
+        <input type="time" id="input-time" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
+        <div style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
+          <input type="checkbox" id="input-unknown-time" style="width: 20px; height: 20px;">
+          <label id="label-unknown-time" for="input-unknown-time" style="color: var(--ivory); cursor: pointer;">Unknown birth time</label>
+        </div>
+      </div>
+
+      <!-- City -->
+      <div style="margin-bottom: 15px;">
+        <label id="label-city" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth City</label>
+        <input type="text" id="input-city" list="city-list" placeholder="Search city..." style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
+        <datalist id="city-list">
+          <!-- Populated by JS -->
+        </datalist>
+      </div>
+
     </div>
 
     <button onclick="goToScreen('screen-result')" id="btn-reveal">Reveal 2027 Fortune</button>
