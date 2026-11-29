@@ -4,6 +4,7 @@
 const UI_TEXT = {
   en: {
     welcome_title: "2027 Fire Goat Fortune Pavilion",
+    welcome_subtitle: "A culturally respectful, festive, mobile-first bilingual web application for your 2027 annual forecast.",
     btn_start: "Begin Your Reading",
     input_birth_date: "Birth Date",
     input_unknown_time: "Unknown birth time",
@@ -11,6 +12,7 @@ const UI_TEXT = {
   },
   zh: {
     welcome_title: "2027 丁未火羊年八字生肖运程馆",
+    welcome_subtitle: "一个充满文化敬意、喜庆、移动优先的双语网页应用，为您呈献2027年运程解析。",
     btn_start: "开始排盘",
     input_birth_date: "出生日期",
     input_unknown_time: "未知出生时辰",
