@@ -725,7 +725,7 @@
           console.log('Service Worker registered!', reg);
           
           // Check if all assets are cached
-          caches.open('cny2027-bazi-cache-v2').then((cache) => {
+          caches.open('cny2027-bazi-cache-v3').then((cache) => {
             cache.keys().then((keys) => {
               // If we have cached files, show the badge
               if (keys.length > 0) {
