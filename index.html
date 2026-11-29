@@ -124,7 +124,6 @@
 </head>
 <body>
 
-  <!-- SCREEN 1: Welcome -->
   <div id="screen-welcome" class="screen active">
     <div class="lang-toggle">
       <button id="btn-lang-en" class="active" onclick="setLanguage('en')">English</button>
@@ -154,13 +153,11 @@
     <button onclick="goToScreen('screen-input')" id="btn-start">Begin Your Reading</button>
   </div>
 
-  <!-- SCREEN 2: Input Form -->
   <div id="screen-input" class="screen" style="position: relative; z-index: 10;">
     <h2 id="input-title">Enter Your Birth Details</h2>
     
     <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 100%; margin-bottom: 20px; text-align: left;">
       
-      <!-- Date -->
       <div style="margin-bottom: 15px;">
         <label id="label-date" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth Date</label>
         <div style="display: flex; gap: 10px;">
@@ -175,7 +172,6 @@
         </div>
       </div>
 
-      <!-- Time -->
       <div style="margin-bottom: 15px;">
         <label id="label-time" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth Time</label>
         <div id="time-inputs" style="display: flex; gap: 10px;">
@@ -192,7 +188,6 @@
         </div>
       </div>
 
-      <!-- Gender -->
       <div style="margin-bottom: 15px;">
         <label id="label-gender" style="display: block; margin-bottom: 5px; color: var(--gold);">Gender (For Luck Pillars)</label>
         <select id="input-gender" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
@@ -202,14 +197,12 @@
         </select>
       </div>
 
-      <!-- City -->
       <div style="margin-bottom: 15px; position: relative; z-index: 100;">
         <label id="label-city" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth City</label>
         <input type="text" id="input-city" placeholder="Search city..." autocomplete="off" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem; box-sizing: border-box;">
         <div id="city-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: #f5e6c8; border: 2px solid var(--gold); border-top: none; border-radius: 0 0 4px 4px; max-height: 200px; overflow-y: auto; z-index: 9999; box-shadow: 0 4px 6px rgba(0,0,0,0.5);"></div>
       </div>
 
-      <!-- Wishes -->
       <div style="margin-bottom: 15px; text-align: left;">
         <label id="label-wishes" style="display: block; margin-bottom: 5px; color: var(--gold);">2027 Intentions (Select all that apply)</label>
         <div style="display: flex; flex-direction: column; gap: 8px;">
@@ -242,7 +235,6 @@
     <button onclick="goToScreen('screen-welcome')" style="background: transparent; color: var(--ivory); border: 1px solid var(--ivory);" id="btn-back">Back</button>
   </div>
 
-  <!-- SCREEN 2.5: Ceremonial Animation -->
   <div id="screen-ceremony" class="screen">
     <div class="character-container">
       <svg class="character-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -261,13 +253,11 @@
     <button onclick="goToScreen('screen-result')" style="margin-top: 30px; background: transparent; color: var(--ivory); border: 1px solid var(--ivory);" id="btn-skip">Skip Animation</button>
   </div>
   
-  <!-- SCREEN 3: Fortune Card (Result) -->
   <div id="screen-result" class="screen">
     <h2 id="result-title">Your 2027 Fortune Card</h2>
     
     <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 100%; margin-bottom: 20px; text-align: left;">
       
-      <!-- Section 1: BaZi Foundation -->
       <div style="margin-bottom: 20px; border-bottom: 1px solid var(--gold); padding-bottom: 15px;">
         <h3 id="title-bazi" style="color: var(--gold); margin-top: 0;">1. Natal BaZi Foundation</h3>
         <p id="result-chart" style="font-size: 1.2rem; font-weight: bold; color: #fff; letter-spacing: 2px;">(Chart)</p>
@@ -275,31 +265,26 @@
         <p id="result-strength-desc" style="font-size: 1rem; color: var(--ivory); opacity: 0.9; white-space: pre-line;">(Description)</p>
       </div>
 
-      <!-- Section 2: 2027 Annual Influence -->
       <div style="margin-bottom: 20px; border-bottom: 1px solid var(--gold); padding-bottom: 15px;">
         <h3 id="title-annual" style="color: var(--gold); margin-top: 0;">2. 2027 Annual Influence</h3>
         <p id="result-annual" style="font-size: 1rem;">(Annual influence description)</p>
       </div>
 
-      <!-- Section 3: Zodiac Outlook -->
       <div style="margin-bottom: 20px; border-bottom: 1px solid var(--gold); padding-bottom: 15px;">
         <h3 id="title-zodiac" style="color: var(--gold); margin-top: 0;">3. Zodiac Outlook</h3>
         <p id="result-zodiac" style="font-size: 1rem;">(Zodiac description)</p>
       </div>
 
-      <!-- Section 4: Wishes (Dynamic) -->
       <div id="result-wishes-section" style="display: none; margin-bottom: 20px; border-bottom: 1px solid var(--gold); padding-bottom: 15px;">
         <h3 id="title-wishes" style="color: var(--gold); margin-top: 0;">4. Wish Guidance</h3>
         <p id="result-wishes" style="font-size: 1rem; white-space: pre-line;">(Wish guidance)</p>
       </div>
 
-      <!-- Section 5: Master's Blessing -->
       <div style="text-align: center; margin-top: 10px;">
         <h3 id="title-blessing" style="color: var(--gold); margin-bottom: 5px;">Master's Blessing</h3>
         <p id="result-blessing" style="font-size: 1.5rem; font-weight: bold; color: var(--gold); letter-spacing: 4px;">(Blessing)</p>
       </div>
 
-      <!-- Disclaimer -->
       <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed rgba(232, 192, 122, 0.5);">
         <p id="disclaimer-text" style="font-size: 0.8rem; color: var(--ivory); opacity: 0.7; line-height: 1.4;">
           Chinese metaphysical interpretations are based on traditional cultural systems and are intended for entertainment and personal reflection. They should not be treated as guaranteed predictions or professional medical, financial, or legal advice.
@@ -318,7 +303,6 @@
     </div>
   </div>
 
-  <!-- Scripts -->
   <script src="./lib/lunar.min.js"></script>
   <script src="./data/cities.js"></script>
   <script src="./data/forecasts.js"></script>
@@ -360,13 +344,11 @@
       document.getElementById('btn-reveal').textContent = text.btn_reveal;
       document.getElementById('btn-back').textContent = text.btn_back;
 
-      // Gender
       document.getElementById('label-gender').textContent = text.label_gender;
       document.getElementById('opt-male').textContent = text.opt_male;
       document.getElementById('opt-female').textContent = text.opt_female;
       document.getElementById('opt-skip').textContent = text.opt_skip;
 
-      // Wishes
       document.getElementById('label-wishes').textContent = text.label_wishes;
       document.getElementById('wish-career').textContent = text.wish_career;
       document.getElementById('wish-wealth').textContent = text.wish_wealth;
@@ -683,7 +665,6 @@
       const profileKey = `${dayStemEn}_${state}`;
       const profileData = BAZI_PROFILES[currentLang][profileKey] || { title: strengthLabel, description: "" };
 
-      // Luck Pillar
       const gender = document.getElementById('input-gender').value;
       let luckProfile = { title: "", description: "" };
       
@@ -718,13 +699,16 @@
       if (zodiacBranch === '子') zodiacDesc = text.zodiac_rat;
       if (zodiacBranch === '戌') zodiacDesc = text.zodiac_dog;
 
-      // Wishes
+      // Dynamic Wishes
       const selectedWishes = Array.from(document.querySelectorAll('.wish-checkbox:checked')).map(cb => cb.value);
       let wishText = "";
+      const dayElement = STEM_EN[ec.getDay()[0]].split(' ')[1].toLowerCase();
+
       if (selectedWishes.length > 0) {
         selectedWishes.forEach(w => {
           if (WISH_GUIDANCE[currentLang][w]) {
-            wishText += `${WISH_GUIDANCE[currentLang][w].title}: ${WISH_GUIDANCE[currentLang][w].guidance}\n`;
+            const dynamicText = getDynamicWish(dayElement, w, currentLang);
+            wishText += `${WISH_GUIDANCE[currentLang][w].title}: ${dynamicText}\n\n`;
           }
         });
       }
@@ -734,7 +718,6 @@
       document.getElementById('result-strength-desc').textContent = profileData.description + `\n\n${luckProfile.title}: ${luckProfile.description}`;
       document.getElementById('result-zodiac').textContent = zodiacDesc;
       
-      // Wishes section
       const wishSection = document.getElementById('result-wishes-section');
       if (wishText) {
         wishSection.style.display = 'block';
@@ -759,7 +742,6 @@
       const blessing = currentLang === 'en' ? MASTERS_BLESSINGS.en.ding_wei : MASTERS_BLESSINGS.zh.ding_wei;
       document.getElementById('result-blessing').textContent = blessing;
 
-      // Save state for copy
       window._lastFortune = {
         chartStr: chartStr,
         strength: profileData.title,
@@ -812,7 +794,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v4').then((cache) => {
+          caches.open('cny2027-bazi-cache-v6').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
