@@ -32,7 +32,7 @@ const UI_TEXT = {
     zodiac_ox: "Ox: Six Clash (丑未六冲). Dynamic movement and proactive adaptation.",
     zodiac_rat: "Rat: Six Harm (子未六害). Subtle friction requiring patience and clarity.",
     zodiac_dog: "Dog: Partial Punishment (未戌相刑). A gentle reminder for patience and humility.",
-    annual_prefix: "2027 is the Ding-Wei (丁未) Fire Goat year. "
+    annual_prefix: "2027 is the Ding-Wei (Yin Fire Goat) year. "
   },
   zh: {
     welcome_title: "2027 丁未火羊年八字生肖运程馆",
