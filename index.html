@@ -87,6 +87,41 @@
       background-color: var(--gold);
       color: var(--crimson);
     }
+    /* Character Animation */
+    .character-container {
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .character-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid var(--gold);
+      box-shadow: 0 0 20px rgba(232, 192, 122, 0.4);
+      animation: float 3s ease-in-out infinite;
+      object-fit: cover;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    
+    /* Ceremonial Screen */
+    #screen-ceremony {
+      background-color: var(--crimson);
+    }
+    .ceremony-text {
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-top: 20px;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.5; }
+      50% { opacity: 1; }
+      100% { opacity: 0.5; }
+    }
   </style>
 </head>
 <body>
@@ -98,6 +133,9 @@
       <button id="btn-lang-zh" onclick="setLanguage('zh')">中文 (简体)</button>
     </div>
     <h1 id="welcome-title">2027 Fire Goat Fortune Pavilion</h1>
+    <div class="character-container">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Confucius_Tang_Dynasty.jpg/400px-Confucius_Tang_Dynasty.jpg" alt="Fortune Master" class="character-img">
+    </div>
     <p id="welcome-subtitle">A culturally respectful and festive web application for your 2027 annual forecast.</p>
     <button onclick="goToScreen('screen-input')" id="btn-start">Begin Your Reading</button>
   </div>
@@ -175,6 +213,16 @@
     <button onclick="goToScreen('screen-welcome')" style="background: transparent; color: var(--ivory); border: 1px solid var(--ivory);" id="btn-back">Back</button>
   </div>
 
+  <!-- SCREEN 2.5: Ceremonial Animation -->
+  <div id="screen-ceremony" class="screen">
+    <div class="character-container">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Confucius_Tang_Dynasty.jpg/400px-Confucius_Tang_Dynasty.jpg" alt="Fortune Master Divining" class="character-img">
+    </div>
+    <h2 id="ceremony-title">Preparing your 2027 Fortune Card...</h2>
+    <p class="ceremony-text" id="ceremony-subtitle">Aligning the stars and elements...</p>
+    <button onclick="goToScreen('screen-result')" style="margin-top: 30px; background: transparent; color: var(--ivory); border: 1px solid var(--ivory);" id="btn-skip">Skip Animation</button>
+  </div>
+  
   <!-- SCREEN 3: Fortune Card (Result) -->
   <div id="screen-result" class="screen">
     <h2 id="result-title">Your 2027 Fortune Card</h2>
@@ -247,6 +295,18 @@
           cityInput.value = currentLang === 'en' ? matchedCity.name_en : matchedCity.name_zh;
         }
       }
+
+      // Translate Fortune Card Headers
+      document.getElementById('title-bazi').textContent = currentLang === 'en' ? "1. Natal BaZi Foundation" : "1. 先天八字根基";
+      document.getElementById('title-annual').textContent = currentLang === 'en' ? "2. 2027 Annual Influence" : "2. 2027 流年运势";
+      document.getElementById('title-zodiac').textContent = currentLang === 'en' ? "3. Zodiac Outlook" : "3. 生肖解析";
+      document.getElementById('title-blessing').textContent = currentLang === 'en' ? "Master's Blessing" : "大师祝语";
+
+      // Translate Ceremony Screen
+      document.getElementById('ceremony-title').textContent = currentLang === 'en' ? "Preparing your 2027 Fortune Card..." : "正在为您呈献 2027 运程卡...";
+      document.getElementById('ceremony-subtitle').textContent = currentLang === 'en' ? "Aligning the stars and elements..." : "正在推演星辰与五行...";
+      document.getElementById('btn-skip').textContent = currentLang === 'en' ? "Skip Animation" : "跳过";
+    }
 
       // Translate Fortune Card Headers
       document.getElementById('title-bazi').textContent = currentLang === 'en' ? "1. Natal BaZi Foundation" : "1. 先天八字根基";
@@ -589,7 +649,16 @@
       const blessing = currentLang === 'en' ? MASTERS_BLESSINGS.en.ding_wei : MASTERS_BLESSINGS.zh.ding_wei;
       document.getElementById('result-blessing').textContent = blessing;
       
-      goToScreen('screen-result');
+      // Show Ceremony Screen
+      goToScreen('screen-ceremony');
+      
+      // Wait 3.5 seconds, then show result
+      setTimeout(() => {
+        // Check if user hasn't already skipped
+        if (document.getElementById('screen-ceremony').classList.contains('active')) {
+          goToScreen('screen-result');
+        }
+      }, 3500);
     }
     
     // Initialize everything when the page loads
