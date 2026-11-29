@@ -103,7 +103,7 @@
 
   <!-- SCREEN 2: Input Form -->
   <!-- SCREEN 2: Input Form -->
-  <div id="screen-input" class="screen">
+  <div id="screen-input" class="screen" style="position: relative; z-index: 10;">
     <h2 id="input-title">Enter Your Birth Details</h2>
     
     <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 100%; margin-bottom: 20px; text-align: left;">
@@ -146,12 +146,12 @@
       </div>
 
       <!-- City -->
-      <div style="margin-bottom: 15px; position: relative;">
+      <div style="margin-bottom: 15px; position: relative; z-index: 100;">
         <label id="label-city" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth City</label>
         <input type="text" id="input-city" placeholder="Search city..." autocomplete="off" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem; box-sizing: border-box;">
         
         <!-- Custom Dropdown -->
-        <div id="city-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--ivory); border: 1px solid var(--gold); border-top: none; border-radius: 0 0 4px 4px; max-height: 200px; overflow-y: auto; z-index: 9999; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+        <div id="city-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: #f5e6c8; border: 2px solid var(--gold); border-top: none; border-radius: 0 0 4px 4px; max-height: 200px; overflow-y: auto; z-index: 9999; box-shadow: 0 4px 6px rgba(0,0,0,0.5);">
           <!-- Items populated by JS -->
         </div>
       </div>
@@ -295,6 +295,8 @@
         });
 
         dropdown.style.display = 'block';
+        dropdown.style.backgroundColor = '#f5e6c8';
+        dropdown.style.zIndex = '9999';
       }
 
       input.addEventListener('input', (e) => {
