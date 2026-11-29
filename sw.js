@@ -1,10 +1,8 @@
-const CACHE_NAME = 'cny2027-bazi-cache-v2';
+const CACHE_NAME = 'cny2027-bazi-cache-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './styles.css', // (We will create this later)
-  './app.js',     // (We will create this later)
   './lib/lunar.min.js',
   './data/forecasts.js',
   './data/cities.js',
@@ -33,11 +31,21 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Fetch Event: Serve from cache first, fallback to network
+// Fetch Event: Network-First, falling back to Cache
 self.addEventListener('fetch', (e) => {
   e.respondWith(
-    caches.match(e.request).then((response) => {
-      return response || fetch(e.request);
-    })
+    fetch(e.request)
+      .then((response) => {
+        // If network is successful, clone the response and update the cache
+        const responseClone = response.clone();
+        caches.open(CACHE_NAME).then((cache) => {
+          cache.put(e.request, responseClone);
+        });
+        return response;
+      })
+      .catch(() => {
+        // If network fails (offline), serve from cache
+        return caches.match(e.request);
+      })
   );
 });
