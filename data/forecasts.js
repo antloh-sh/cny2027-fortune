@@ -14,8 +14,25 @@ const UI_TEXT = {
     label_time_unknown: "Unknown birth time",
     label_city: "Birth City",
     btn_reveal: "Reveal 2027 Fortune",
-    btn_back: "Back"
-
+    btn_back: "Back",
+    strong_label: "Vibrant & Self-Directed",
+    weak_label: "Receptive & Adaptable",
+    balanced_label: "Harmonious & Fluid",
+    strong_balancing: "Suggested balancing elements: Metal / Water",
+    weak_balancing: "Suggested balancing elements: Wood / Fire",
+    balanced_desc: "Your chart is beautifully balanced. No specific element is forced.",
+    score_desc: "support score.",
+    chart_year: "Year",
+    chart_month: "Month",
+    chart_day: "Day",
+    chart_hour: "Hour",
+    unknown: "Unknown",
+    zodiac_std: "Standard year. Focus on your personal BaZi dynamics.",
+    zodiac_horse: "Horse: Six Harmony (午未六合). Supportive partnerships and smoother collaboration.",
+    zodiac_ox: "Ox: Six Clash (丑未六冲). Dynamic movement and proactive adaptation.",
+    zodiac_rat: "Rat: Six Harm (子未六害). Subtle friction requiring patience and clarity.",
+    zodiac_dog: "Dog: Partial Punishment (未戌相刑). A gentle reminder for patience and humility.",
+    annual_prefix: "2027 is the Ding-Wei (丁未) Fire Goat year. "
   },
   zh: {
     welcome_title: "2027 丁未火羊年八字生肖运程馆",
@@ -29,7 +46,25 @@ const UI_TEXT = {
     label_time_unknown: "未知出生时辰",
     label_city: "出生城市",
     btn_reveal: "揭秘 2027 运程",
-    btn_back: "返回"
+    btn_back: "返回",
+    strong_label: "身强·蓄势待发",
+    weak_label: "身弱·借势纳福",
+    balanced_label: "中和·圆融通达",
+    strong_balancing: "参考调和五行：金 / 水",
+    weak_balancing: "参考调和五行：木 / 火",
+    balanced_desc: "您的命盘五行平和，无需强行补充特定元素。",
+    score_desc: "支持分数。",
+    chart_year: "年柱",
+    chart_month: "月柱",
+    chart_day: "日柱",
+    chart_hour: "时柱",
+    unknown: "未知",
+    zodiac_std: "平和流年。请专注于个人八字动态。",
+    zodiac_horse: "生肖马：午未六合。利于合作与互助，人际关系顺遂。",
+    zodiac_ox: "生肖牛：丑未六冲。流年多变动，宜主动适应，除旧布新。",
+    zodiac_rat: "生肖鼠：子未六害。易有细微摩擦，需耐心沟通，保持清晰。",
+    zodiac_dog: "生肖狗：未戌相刑。温和提醒您保持耐心与谦虚，避免过度思虑。",
+    annual_prefix: "2027年是丁未火羊年。"
   }
 };
 
