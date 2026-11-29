@@ -12,6 +12,8 @@
 
 <!-- Pinned library — DO NOT CHANGE VERSION -->
 <script src="./lib/lunar.min.js"></script>
+<script src="./data/cities.js"></script>
+<script src="./data/forecasts.js"></script>
 
 <script>
 /* ============================================================
@@ -364,6 +366,16 @@ const TestRunner = (() => {
     assert('T11d: Balanced chart suppresses forcing element', balMap.balancingElement === null);
     assert('T11e: Balanced chart suppresses He Tu numbers', balMap.hetuNumbers.length === 0);
     assert('T11f: Balanced chart inserts bridging transition', balMap.transitionClause !== "");
+
+    // TEST 12 — Data Integrity & Bilingual Parity
+    assert('T12a: CITIES_DATA loads correctly', CITIES_DATA.length > 0);
+    assert('T12b: Singapore is present in cities', CITIES_DATA.some(c => c.name_en === 'Singapore'));
+    
+    assert('T12c: UI_TEXT has both en and zh', !!UI_TEXT.en && !!UI_TEXT.zh);
+    assert('T12d: BAZI_PROFILES has both en and zh', !!BAZI_PROFILES.en && !!BAZI_PROFILES.zh);
+    assert('T12e: ZODIAC_PROFILES has both en and zh', !!ZODIAC_PROFILES.en && !!ZODIAC_PROFILES.zh);
+    assert('T12f: WISH_GUIDANCE has both en and zh', !!WISH_GUIDANCE.en && !!WISH_GUIDANCE.zh);
+    assert('T12g: MASTERS_BLESSINGS has both en and zh', !!MASTERS_BLESSINGS.en && !!MASTERS_BLESSINGS.zh);
      
     // Summary
     const passed = results.filter(r => r.pass).length;
