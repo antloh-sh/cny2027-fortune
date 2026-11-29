@@ -167,6 +167,12 @@
       const text = UI_TEXT[lang];
       document.getElementById('welcome-title').textContent = text.welcome_title;
       document.getElementById('welcome-subtitle').textContent = text.welcome_subtitle;
+      document.getElementById('label-date').textContent = text.label_date;
+      document.getElementById('label-time').textContent = text.label_time;
+      document.getElementById('label-unknown-time').textContent = text.label_time_unknown;
+      document.getElementById('label-city').textContent = text.label_city;
+      document.getElementById('btn-reveal').textContent = text.btn_reveal;
+      document.getElementById('btn-back').textContent = text.btn_back;
       document.getElementById('btn-start').textContent = text.btn_start;
     }
 
@@ -176,6 +182,21 @@
       // Show target screen
       document.getElementById(screenId).classList.add('active');
     }
+    
+    // Populate City Dropdown on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      const cityList = document.getElementById('city-list');
+      if (window.CITIES_DATA) {
+        CITIES_DATA.forEach(city => {
+          const option = document.createElement('option');
+          option.value = `${city.name_en} / ${city.name_zh}`;
+          cityList.appendChild(option);
+        });
+      }
+      // Default the city to Singapore
+      document.getElementById('input-city').value = "Singapore / 新加坡";
+    });
+    
   </script>
 </body>
 </html>
