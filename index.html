@@ -494,6 +494,23 @@
       }
       return { assemble };
     })();    
+
+    // Translation maps for BaZi pillars
+    const STEM_EN = {
+      '甲': 'Yang Wood', '乙': 'Yin Wood', '丙': 'Yang Fire', '丁': 'Yin Fire', '戊': 'Yang Earth',
+      '己': 'Yin Earth', '庚': 'Yang Metal', '辛': 'Yin Metal', '壬': 'Yang Water', '癸': 'Yin Water'
+    };
+    const BRANCH_EN = {
+      '子': 'Rat', '丑': 'Ox', '寅': 'Tiger', '卯': 'Rabbit', '辰': 'Dragon', '巳': 'Snake',
+      '午': 'Horse', '未': 'Goat', '申': 'Monkey', '酉': 'Rooster', '戌': 'Dog', '亥': 'Pig'
+    };
+
+    function translatePillar(pillarStr, lang) {
+      if (lang === 'zh' || !pillarStr || pillarStr === '未知' || pillarStr === 'Unknown') return pillarStr;
+      const stem = pillarStr[0];
+      const branch = pillarStr[1];
+      return `${STEM_EN[stem] || stem} ${BRANCH_EN[branch] || branch}`;
+    }
     
     // Generate the Fortune Card
     function generateFortune() {
@@ -518,12 +535,12 @@
       const ec = lunar.getEightChar();
 
       // 3. Build the chart string
-      let chartStr = "";
-      if (isUnknownTime) {
-        chartStr = `${text.chart_year}: ${ec.getYear()} | ${text.chart_month}: ${ec.getMonth()} | ${text.chart_day}: ${ec.getDay()} | ${text.chart_hour}: ${text.unknown}`;
-      } else {
-        chartStr = `${text.chart_year}: ${ec.getYear()} | ${text.chart_month}: ${ec.getMonth()} | ${text.chart_day}: ${ec.getDay()} | ${text.chart_hour}: ${ec.getTime()}`;
-      }
+      const yStr = translatePillar(ec.getYear(), currentLang);
+      const mStr = translatePillar(ec.getMonth(), currentLang);
+      const dStr = translatePillar(ec.getDay(), currentLang);
+      const hStr = isUnknownTime ? text.unknown : translatePillar(ec.getTime(), currentLang);
+
+      const chartStr = `${text.chart_year}: ${yStr} | ${text.chart_month}: ${mStr} | ${text.chart_day}: ${dStr} | ${text.chart_hour}: ${hStr}`;
 
       // 4. Simple strength check
       const pillars = { year: ec.getYear(), month: ec.getMonth(), day: ec.getDay(), hour: isUnknownTime ? null : ec.getTime() };
