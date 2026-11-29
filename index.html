@@ -792,7 +792,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v8').then((cache) => {
+          caches.open('cny2027-bazi-cache-v9').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
