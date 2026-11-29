@@ -240,6 +240,43 @@ const StrengthScorer = (() => {
 })();
 
 /* ============================================================
+   MODULE 6 — InterpretationAssembler (PDD Section 12 & 16)
+   ============================================================ */
+const InterpretationAssembler = (() => {
+  function assemble(classification) {
+    const result = {
+      strengthLabel: classification,
+      balancingElement: null,
+      hetuNumbers: [],
+      hetuColors: [],
+      transitionClause: ""
+    };
+
+    if (classification.includes('Strong')) {
+      result.strengthLabel = "Vibrant & Self-Directed (身强·蓄势待发)";
+      result.balancingElement = "Metal / Water (moderating)";
+      result.hetuNumbers = ["4, 9", "1, 6"];
+      result.hetuColors = ["White/Gold", "Blue/Black"];
+    } else if (classification.includes('Weak')) {
+      result.strengthLabel = "Receptive & Adaptable (身弱·借势纳福)";
+      result.balancingElement = "Wood / Fire (supportive)";
+      result.hetuNumbers = ["3, 8", "2, 7"];
+      result.hetuColors = ["Green/Teal", "Red/Purple"];
+    } else {
+      // Balanced / Inconclusive (中和)
+      result.strengthLabel = "Harmonious & Fluid (中和·圆融通达)";
+      result.balancingElement = null; // Suppress forced recommendation
+      result.hetuNumbers = [];        // Suppress lucky numbers
+      result.hetuColors = [];         // Suppress lucky colors
+      result.transitionClause = "While your core chart favours steady pacing, 2027's branch dynamics invite adaptability...";
+    }
+
+    return result;
+  }
+  return { assemble };
+})();
+   
+/* ============================================================
    MODULE 5 — TestRunner  (PDD 22.1 Tests 1–10)
    ============================================================ */
 const TestRunner = (() => {
@@ -315,6 +352,19 @@ const TestRunner = (() => {
     assert('T10a: Singapore 1980 = 450 min (+7:30)', pre === 450, `got ${pre}`);
     assert('T10b: Singapore 1990 = 480 min (+8:00)', post === 480, `got ${post}`);
 
+    // TEST 11 — Interpretation Mapping & Conflict Resolution
+    const strongMap = InterpretationAssembler.assemble('Strong (身强)');
+    assert('T11a: Strong chart gets balancing element', strongMap.balancingElement !== null);
+    assert('T11b: Strong chart gets He Tu numbers', strongMap.hetuNumbers.length > 0);
+
+    const weakMap = InterpretationAssembler.assemble('Weak (身弱)');
+    assert('T11c: Weak chart gets supportive element', weakMap.balancingElement !== null);
+
+    const balMap = InterpretationAssembler.assemble('Balanced/Inconclusive (中和)');
+    assert('T11d: Balanced chart suppresses forcing element', balMap.balancingElement === null);
+    assert('T11e: Balanced chart suppresses He Tu numbers', balMap.hetuNumbers.length === 0);
+    assert('T11f: Balanced chart inserts bridging transition', balMap.transitionClause !== "");
+     
     // Summary
     const passed = results.filter(r => r.pass).length;
     const total = results.length;
