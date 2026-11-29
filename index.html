@@ -114,7 +114,7 @@
           <select id="input-month" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;"></select>
           <select id="input-day" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;"></select>
         </div>
-        <div id="leap-month-wrapper" style="display:none; margin-top: 10px; display: flex; align-items: center; gap: 8px;">
+        <div id="leap-month-wrapper" style="display: none; margin-top: 10px; align-items: center; gap: 8px;">
           <input type="checkbox" id="input-leap-month" style="width: 18px; height: 18px;">
           <label for="input-leap-month" id="label-leap-month" style="color: var(--ivory); cursor: pointer; font-size: 0.9rem;">Is this a Leap Month (闰月)?</label>
         </div>
@@ -430,17 +430,22 @@
     }
 
     function checkLeapMonth() {
+      const wrapper = document.getElementById('leap-month-wrapper');
       if (currentCalendarMode !== 'lunar') {
-        document.getElementById('leap-month-wrapper').style.display = 'none';
+        wrapper.style.display = 'none';
         return;
       }
       const y = parseInt(document.getElementById('input-year').value);
       const m = parseInt(document.getElementById('input-month').value);
       try {
         const leapMonth = LunarYear.fromYear(y).getLeapMonth();
-        document.getElementById('leap-month-wrapper').style.display = (leapMonth === m) ? 'flex' : 'none';
+        if (leapMonth === m) {
+          wrapper.style.display = 'flex';
+        } else {
+          wrapper.style.display = 'none';
+        }
       } catch (e) {
-        document.getElementById('leap-month-wrapper').style.display = 'none';
+        wrapper.style.display = 'none';
       }
     }
 
