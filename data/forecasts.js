@@ -185,6 +185,33 @@ const LUCK_PILLAR_PROFILES = {
   }
 };
 
+const ANNUAL_2027 = {
+  en: {
+    jia: "The Ding Fire (Yin Fire) interacts with your Jia Wood as the 'Eating God' (食神). This is a fantastic year for creative expression, enjoying life, and fruitful output.",
+    yi: "The Ding Fire interacts with your Yi Wood as the 'Hurting Officer' (伤官). Expect a year of sharp insights, dynamic changes, and the urge to break free from routine.",
+    bing: "The Ding Fire interacts with your Bing Fire as a 'Rob Wealth' (劫财) influence. Watch your finances, but you will find immense support from peers and siblings.",
+    ding: "The Ding Fire interacts with your Ding Fire as a 'Friend' (比肩). A year of self-discovery, self-reliance, and standing your ground alongside supportive friends.",
+    wu: "The Ding Fire interacts with your Wu Earth as an 'Indirect Resource' (偏印). Unconventional wisdom, sudden flashes of insight, and deep spiritual or academic focus are highlighted.",
+    ji: "The Ding Fire interacts with your Ji Earth as a 'Direct Resource' (正印). A supportive year for learning, receiving mentorship, and building strong documentation or credentials.",
+    geng: "The Ding Fire interacts with your Geng Metal as a 'Direct Officer' (正官). This is a year of career advancement, taking on responsibility, and structured authority.",
+    xin: "The Ding Fire interacts with your Xin Metal as a 'Seven Killings' (七杀). Expect pressure, dynamic challenges, and the opportunity to prove your immense resilience.",
+    ren: "The Ding Fire interacts with your Ren Water as 'Direct Wealth' (正财). Focus on steady income, practical results, and making long-term financial plans.",
+    gui: "The Ding Fire interacts with your Gui Water as 'Indirect Wealth' (偏财). Opportunities for unexpected gains, business ventures, or windfalls may appear."
+  },
+  zh: {
+    jia: "丁火对于甲木日主是「食神」。这是极佳的年份，适合发挥创造力、享受生活并取得丰硕成果。",
+    yi: "丁火对于乙木日主是「伤官」。期待充满敏锐洞察、动态变化以及渴望打破常规的一年。",
+    bing: "丁火对于丙火日主是「劫财」。需注意财务，但您会得到同辈及兄弟姐妹的巨大支持。",
+    ding: "丁火对于丁火日主是「比肩」。适合自我发现、自立自强，并与支持您的朋友并肩前行。",
+    wu: "丁火对于戊土日主是「偏印」。非传统的智慧、突如其来的灵感，以及深层的精神或学术专注将大放异彩。",
+    ji: "丁火对于己土日主是「正印」。这是适合学习、接受指导，以及建立强大证明或资历的支持性年份。",
+    geng: "丁火对于庚金日主是「正官」。这是职业晋升、承担责任和建立结构化权威的一年。",
+    xin: "丁火对于辛金日主是「七杀」。期待压力、动态的挑战，以及证明您强大韧性的机会。",
+    ren: "丁火对于壬水日主是「正财」。专注于稳定收入、实际结果以及制定长期财务计划。",
+    gui: "丁火对于癸水日主是「偏财」。可能会出现意外收益、商业投资或意外之财的机会。"
+  }
+};
+
 const WISH_GUIDANCE = {
   en: {
     career: { title: "Career & Work", guidance: "Focus on steady progress and collaboration. The Fire Goat year rewards adaptability." },
@@ -217,36 +244,8 @@ const MASTERS_BLESSINGS = {
   }
 };
 
-// Dynamic Wish Generator (combines Wish + Day Master Element)
 function getDynamicWish(dayElement, wishKey, lang) {
   const wishes = WISH_GUIDANCE[lang][wishKey];
   if (!wishes) return "";
-
-  const elementMap = {
-    en: { wood: "Wood", fire: "Fire", earth: "Earth", metal: "Metal", water: "Water" },
-    zh: { wood: "木", fire: "火", earth: "土", metal: "金", water: "水" }
-  };
-
-  const elName = elementMap[lang][dayElement.toLowerCase()] || "";
-
-  const elementAdvice = {
-    en: {
-      wood: "Focus on planting seeds for the future.",
-      fire: "Shine brightly but avoid burnout.",
-      earth: "Ground yourself in stability and patience.",
-      metal: "Cut through the noise with clarity and purpose.",
-      water: "Flow with the changes and trust your intuition."
-    },
-    zh: {
-      wood: "专注于播种未来的种子。",
-      fire: "绽放光芒，但避免过度消耗。",
-      earth: "保持稳定与耐心，扎根前行。",
-      metal: "以清晰与目标斩断杂音。",
-      water: "顺应变化，相信你的直觉。"
-    }
-  };
-
-  const advice = elementAdvice[lang][dayElement.toLowerCase()] || "";
-
-  return `${wishes.guidance} (${lang === 'en' ? 'Day Master ' + elName : '日主 ' + elName}): ${advice}`;
+  return wishes.guidance;
 }
