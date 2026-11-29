@@ -1,21 +1,155 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2027 Fire Goat Fortune Pavilion — Under Construction</title>
-<style>
-  body { background: #450a0a; color: #f5e6c8; font-family: system-ui, sans-serif;
-         min-height: 100vh; margin: 0; display: grid; place-items: center; text-align: center; padding: 2rem; }
-  h1 { color: #e8c07a; font-size: 1.5rem; }
-  code { background: #00000055; padding: .2em .4em; border-radius: 4px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 Fire Goat Fortune Pavilion</title>
+  
+  <!-- Critical CSS (inlined for instant first paint) -->
+  <style>
+    :root {
+      --crimson: #450a0a;
+      --gold: #e8c07a;
+      --ivory: #f5e6c8;
+    }
+    body {
+      background-color: var(--crimson);
+      color: var(--ivory);
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 600px;
+      padding: 20px;
+      box-sizing: border-box;
+      flex-direction: column;
+      align-items: center;
+    }
+    .screen.active {
+      display: flex;
+    }
+    h1 {
+      color: var(--gold);
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    h2 {
+      color: var(--gold);
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    button {
+      background-color: var(--gold);
+      color: var(--crimson);
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+      width: 100%;
+      max-width: 300px;
+      transition: transform 0.1s;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    .lang-toggle {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .lang-toggle button {
+      background-color: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 20px;
+      font-size: 1rem;
+      width: auto;
+    }
+    .lang-toggle button.active {
+      background-color: var(--gold);
+      color: var(--crimson);
+    }
+  </style>
 </head>
 <body>
-  <main>
-    <h1>2027 丁未火羊年八字生肖运程馆</h1>
-    <p>Under construction — Phase 1 validation in progress.</p>
-    <p>Test harness: <a href="./phase1-test-harness.html" style="color:#e8c07a">phase1-test-harness.html</a></p>
-  </main>
+
+  <!-- SCREEN 1: Welcome -->
+  <div id="screen-welcome" class="screen active">
+    <div class="lang-toggle">
+      <button id="btn-lang-en" class="active" onclick="setLanguage('en')">English</button>
+      <button id="btn-lang-zh" onclick="setLanguage('zh')">中文 (简体)</button>
+    </div>
+    <h1 id="welcome-title">2027 Fire Goat Fortune Pavilion</h1>
+    <p id="welcome-subtitle">A culturally respectful, festive, mobile-first bilingual web application for your 2027 annual forecast.</p>
+    <button onclick="goToScreen('screen-input')" id="btn-start">Begin Your Reading</button>
+  </div>
+
+  <!-- SCREEN 2: Input Form -->
+  <div id="screen-input" class="screen">
+    <h2 id="input-title">Enter Your Birth Details</h2>
+    
+    <!-- Placeholder for form fields -->
+    <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 100%; margin-bottom: 20px;">
+      <p>Form fields will go here (Date, Time, City)</p>
+    </div>
+
+    <button onclick="goToScreen('screen-result')" id="btn-reveal">Reveal 2027 Fortune</button>
+    <button onclick="goToScreen('screen-welcome')" style="background: transparent; color: var(--ivory); border: 1px solid var(--ivory);" id="btn-back">Back</button>
+  </div>
+
+  <!-- SCREEN 3: Fortune Card (Result) -->
+  <div id="screen-result" class="screen">
+    <h2 id="result-title">Your 2027 Fortune Card</h2>
+    
+    <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 100%; margin-bottom: 20px;">
+      <p>The personalized BaZi reading, Zodiac outlook, and Master's Blessing will appear here.</p>
+    </div>
+
+    <button onclick="goToScreen('screen-input')" id="btn-edit">Edit Details</button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./data/cities.js"></script>
+  <script src="./data/forecasts.js"></script>
+  <script>
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      
+      // Update toggle buttons
+      document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-lang-zh').classList.toggle('active', lang === 'zh');
+
+      // Update text
+      const text = UI_TEXT[lang];
+      document.getElementById('welcome-title').textContent = text.welcome_title;
+      document.getElementById('btn-start').textContent = text.btn_start;
+    }
+
+    function goToScreen(screenId) {
+      // Hide all screens
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      // Show target screen
+      document.getElementById(screenId).classList.add('active');
+    }
+  </script>
 </body>
 </html>
