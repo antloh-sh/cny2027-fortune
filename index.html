@@ -648,16 +648,24 @@
       const scoreResult = StrengthScorer.score(pillars, ec.getDay()[0]);
       const classification = StrengthScorer.classify(scoreResult.norm, !isUnknownTime);
       
+      // Determine Day Master (Stem of the Day Pillar) and translate to English key
+      const dayStemZh = ec.getDay()[0];
+      const dayStemEn = STEM_EN[dayStemZh].split(' ')[1].toLowerCase(); // e.g., "jia", "yi", "bing"
+      
+      let state = "bal";
       let strengthLabel = text.balanced_label;
-      let strengthDesc = text.balanced_desc;
       
       if (classification.includes('Strong')) {
+        state = "strong";
         strengthLabel = text.strong_label;
-        strengthDesc = text.strong_balancing;
       } else if (classification.includes('Weak')) {
+        state = "weak";
         strengthLabel = text.weak_label;
-        strengthDesc = text.weak_balancing;
       }
+
+      // Look up the specific profile
+      const profileKey = `${dayStemEn}_${state}`;
+      const profileData = BAZI_PROFILES[currentLang][profileKey] || { title: strengthLabel, description: "" };
 
       // 5. Zodiac logic
       const zodiacBranch = ec.getYear()[1];
@@ -669,8 +677,8 @@
 
       // 6. Populate DOM
       document.getElementById('result-chart').textContent = chartStr;
-      document.getElementById('result-strength').textContent = strengthLabel;
-      document.getElementById('result-strength-desc').textContent = `${scoreResult.norm.toFixed(1)}% ${text.score_desc} ${strengthDesc}`;
+      document.getElementById('result-strength').textContent = profileData.title;
+      document.getElementById('result-strength-desc').textContent = profileData.description;
       document.getElementById('result-zodiac').textContent = zodiacDesc;
       
       let transitionStr = "";
