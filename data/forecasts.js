@@ -191,3 +191,20 @@ const MASTERS_BLESSINGS = {
     he_qi: "和气致祥"
   }
 };
+
+const LUCK_PILLAR_PROFILES = {
+  en: {
+    wood: { title: "Wood Luck Pillar", description: "A cycle of growth, expansion, and new beginnings. Your energy is directed toward creativity and establishing roots." },
+    fire: { title: "Fire Luck Pillar", description: "A cycle of visibility, passion, and recognition. Your energy is directed toward expression, leadership, and shining brightly." },
+    earth: { title: "Earth Luck Pillar", description: "A cycle of stability, grounding, and consolidation. Your energy is directed toward building solid foundations and nurturing relationships." },
+    metal: { title: "Metal Luck Pillar", description: "A cycle of refinement, discipline, and decisive action. Your energy is directed toward cutting away the unnecessary and achieving clarity." },
+    water: { title: "Water Luck Pillar", description: "A cycle of wisdom, flow, and deep reflection. Your energy is directed toward adaptability, intuition, and inner growth." }
+  },
+  zh: {
+    wood: { title: "木运", description: "成长、扩张与新开始的周期。您的能量将导向创造力与根基的建立。" },
+    fire: { title: "火运", description: "展现、热情与认可的周期。您的能量将导向表达、领导力与光芒四射。" },
+    earth: { title: "土运", description: "稳定、扎根与巩固的周期。您的能量将导向建立坚实基础与滋养关系。" },
+    metal: { title: "金运", description: "精炼、自律与果断行动的周期。您的能量将导向摒弃多余，追求清晰。" },
+    water: { title: "水运", description: "智慧、流动与深度反思的周期。您的能量将导向适应力、直觉与内在成长。" }
+  }
+};
