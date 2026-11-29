@@ -1,1 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Phase 1 — BaZi Engine Validation Harness</title>
+<!-- Zero styling by design (PDD Step 1 deliverable 1) -->
+</head>
+<body>
+<h1>Phase 1 — BaZi Engine Validation Harness</h1>
+<p>Open the browser console (F12) to see detailed results. <strong>Do not proceed to Phase 4 until all tests PASS and Section 10.5 is populated.</strong></p>
+<pre id="out" style="white-space:pre-wrap;font-family:monospace;padding:20px;background:#f4f4f4;border:1px solid #ccc;"></pre>
 
+<!-- Pinned library — DO NOT CHANGE VERSION -->
+<script src="./lib/lunar.min.js"></script>
+
+<script>
+/* ============================================================
+   MODULE 1 — TimezoneResolver
+   Hybrid resolver: top-50 Asian override table (stub here — real
+   table lives in cities.js Phase 3) + two-pass Intl.DateTimeFormat.
+   ============================================================ */
+const TimezoneResolver = (() => {
+  const OVERRIDES = {
+    'Asia/Singapore': [
+      { until: '1982-01-01T00:00:00Z', offsetMinutes: 450 }, // +7:30
+      { until: null, offsetMinutes: 480 }                    // +8:00
+    ]
+  };
+
+  function getOffsetMinutes(ianaTz, utcDate) {
+    const table = OVERRIDES[ianaTz];
+    if (table) {
+      for (const row of table) {
+        if (row.until === null || utcDate < new Date(row.until)) return row.offsetMinutes;
+      }
+    }
+    return intlTwoPass(ianaTz, utcDate);
+  }
+
+  function intlTwoPass(ianaTz, utcDate) {
+    const fmt = new Intl.DateTimeFormat('en-CA', {
+      timeZone: ianaTz, year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+    });
+    const parts = fmt.formatToParts(utcDate);
+    const w = {};
+    for (const p of parts) if (p.type !== 'literal') w[p.type] = parseInt(p.value, 10);
+    const wallAsUtc = Date.UTC(w.year, w.month - 1, w.day, w.hour, w.minute, w.second);
+    const offsetMin = Math.round((wallAsUtc - utcDate.getTime()) / 60000);
+    if (offsetMin < -720 || offsetMin > 840) {
+      throw new RangeError(`Offset ${offsetMin} out of bounds for ${ianaTz}`);
+    }
+    return offsetMin;
+  }
+
+  return { getOffsetMinutes };
+})();
+
+/* ============================================================
+   MODULE 2 — BaZiIntervalEngine
+   ============================================================ */
+const BaZiIntervalEngine = (() => {
+  const { Solar } = window;
+  const JIE_NAMES = new Set([
+    '立春','惊蛰','清明','立夏','芒种','小暑','立秋','白露','寒露','立冬','大雪','小寒'
+  ]);
+
+  function getJieTimestampsOnDate(year, month, day) {
+    const solar = Solar.fromYmd(year, month, day);
+    const table = solar.getLunar().getJieQiTable();
+    const out = [];
+    for (const [name, s] of Object.entries(table)) {
+      if (!JIE_NAMES.has(name)) continue;
+      if (s.getYear() === year && s.getMonth() === month && s.getDay() === day) {
+        out.push({ name, hour: s.getHour(), minute: s.getMinute(), second: s.getSecond() });
+      }
+    }
+    return out;
+  }
+
+  function segmentDate(year, month, day) {
+    const jie = getJieTimestampsOnDate(year, month, day);
+    const bounds = [
+      { label: '00:00', min: 0 },
+      ...jie.map(j => ({ label: j.name, min: j.hour * 60 + j.minute })),
+      { label: '23:00', min: 23 * 60 },
+      { label: '23:59:59', min: 24 * 60 - 1 }
+    ].sort((a, b) => a.min - b.min);
+    const uniq = [];
+    for (const b of bounds) {
+      if (!uniq.length || uniq[uniq.length - 1].min !== b.min) uniq.push(b);
+    }
+    const intervals = [];
+    for (let i = 0; i < uniq.length - 1; i++) {
+      intervals.push({ startMin: uniq[i].min, endMin: uniq[i + 1].min,
+                       startLabel: uniq[i].label, endLabel: uniq[i + 1].label });
+    }
+    return intervals;
+  }
+
+  function pillarsForSegment(year, month, day, startMin) {
+    const h = Math.floor(startMin / 60), m = startMin % 60;
+    const solar = Solar.fromYmdHms(year, month, day, h, m, 0);
+    const ec = solar.getLunar().getEightChar();
+    return { year: ec.getYear(), month: ec.getMonth(), day: ec.getDay(), hour: ec.getHour() };
+  }
+
+  return { segmentDate, pillarsForSegment, getJieTimestampsOnDate };
+})();
+
+/* ============================================================
+   MODULE 3 — LuckPillarEngine
+   ============================================================ */
+const LuckPillarEngine = (() => {
+  const { Solar } = window;
+  const YANG_STEMS = new Set(['甲','丙','戊','庚','壬']);
+  const JIE = new Set(['立春','惊蛰','清明','立夏','芒种','小暑','立秋','白露','寒露','立冬','大雪','小寒']);
+
+  function direction(yearStem, gender) {
+    const isYang = YANG_STEMS.has(yearStem);
+    if (gender === 'male') return isYang ? 'forward' : 'reverse';
+    return isYang ? 'reverse' : 'forward';
+  }
+
+  function nearestJie(solar, dir) {
+    let probe = new Date(solar.getYear(), solar.getMonth() - 1, solar.getDay(),
+                         solar.getHour(), solar.getMinute(), solar.getSecond());
+    const step = dir === 'forward' ? 1 : -1;
+    for (let i = 0; i < 60 * 24 * 40; i++) {
+      probe = new Date(probe.getTime() + step * 60000);
+      const s = Solar.fromDate(probe);
+      const table = s.getLunar().getJieQiTable();
+      for (const [name, js] of Object.entries(table)) {
+        if (!JIE.has(name)) continue;
+        if (js.getYear() === s.getYear() && js.getMonth() === s.getMonth() &&
+            js.getDay() === s.getDay() && js.getHour() === s.getHour() &&
+            js.getMinute() === s.getMinute()) {
+          return { name, solar: js, ms: probe.getTime() };
+        }
+      }
+    }
+    return null;
+  }
+
+  function startingAgeOffset(birthMs, jieMs) {
+    const days = Math.abs(jieMs - birthMs) / 86400000;
+    return days / 3;
+  }
+
+  return { direction, nearestJie, startingAgeOffset };
+})();
+
+/* ============================================================
+   MODULE 4 — StrengthScorer  (PDD 11.2)
+   ============================================================ */
+const StrengthScorer = (() => {
+  const HIDDEN = {
+    '子':['癸'], '丑':['己','癸','辛'], '寅':['甲','丙','戊'], '卯':['乙'],
+    '辰':['戊','乙','癸'], '巳':['丙','庚','戊'], '午':['丁','己'], '未':['己','丁','乙'],
+    '申':['庚','壬','戊'], '酉':['辛'], '戌':['戊','辛','丁'], '亥':['壬','甲']
+  };
+  const STEM_EL = {
+    '甲':'木','乙':'木','丙':'火','丁':'火','戊':'土','己':'土','庚':'金','辛':'金','壬':'水','癸':'水'
+  };
+  const CLASH = { '子':'午','午':'子','丑':'未','未':'丑','寅':'申','申':'寅',
+                  '卯':'酉','酉':'卯','辰':'戌','戌':'辰','巳':'亥','亥':'巳' };
+  const PRODUCES = { '木':'火','火':'土','土':'金','金':'水','水':'木' };
+
+  function isSupport(dmEl, el) {
+    return el === dmEl || PRODUCES[el] === dmEl;
+  }
+
+  function score(pillars, dayMasterStem) {
+    const dmEl = STEM_EL[dayMasterStem];
+    const hasHour = !!pillars.hour;
+    const max = hasHour ? 100 : 81;
+    let earned = 0;
+    const breakdown = [];
+
+    const monthBranch = pillars.month[1];
+    const monthPrimaryEl = STEM_EL[HIDDEN[monthBranch][0]];
+    let monthScore = 0;
+    if (isSupport(dmEl, monthPrimaryEl)) monthScore = 40;
+    else if (PRODUCES[dmEl] === monthPrimaryEl) monthScore = 12;
+
+    const dayBranch = pillars.day[1];
+    const yearBranch = pillars.year[1];
+    if (CLASH[monthBranch] === dayBranch || CLASH[monthBranch] === yearBranch) {
+      monthScore = Math.max(0, monthScore - 12);
+      breakdown.push('Month-branch clash penalty −12');
+    }
+    earned += monthScore;
+    breakdown.push(`Month branch ${monthBranch}: +${monthScore}`);
+
+    const nonMonth = [dayBranch, yearBranch];
+    if (hasHour) nonMonth.push(pillars.hour[1]);
+    for (const br of nonMonth) {
+      let bs = 0;
+      (HIDDEN[br] || []).forEach((stem, i) => {
+        if (isSupport(dmEl, STEM_EL[stem])) bs += [8, 3, 1][i] || 0;
+      });
+      earned += bs;
+      breakdown.push(`Branch ${br}: +${bs}`);
+    }
+
+    const stemScores = [
+      { pos: 'month', stem: pillars.month[0], pts: 10 },
+      { pos: 'year',  stem: pillars.year[0],  pts: 7  }
+    ];
+    if (hasHour) stemScores.push({ pos: 'hour', stem: pillars.hour[0], pts: 7 });
+    for (const s of stemScores) {
+      if (isSupport(dmEl, STEM_EL[s.stem])) {
+        earned += s.pts;
+        breakdown.push(`${s.pos} stem ${s.stem}: +${s.pts}`);
+      }
+    }
+
+    const norm = (earned / max) * 100;
+    return { earned, max, norm, breakdown };
+  }
+
+  function classify(norm, hasHour) {
+    if (hasHour) {
+      if (norm >= 55) return 'Strong (身强)';
+      if (norm >= 40) return 'Balanced/Inconclusive (中和)';
+      return 'Weak (身弱)';
+    }
+    if (norm >= 61.2) return 'Strong (身强)';
+    if (norm > 33.8) return 'Balanced/Inconclusive (中和)';
+    return 'Weak (身弱)';
+  }
+
+  return { score, classify };
+})();
+
+/* ============================================================
+   MODULE 5 — TestRunner  (PDD 22.1 Tests 1–10)
+   ============================================================ */
+const TestRunner = (() => {
+  const results = [];
+  function assert(name, cond, detail) {
+    results.push({ name, pass: !!cond, detail });
+    console.log(`[${cond ? 'PASS' : 'FAIL'}] ${name}${detail ? ' — ' + detail : ''}`);
+  }
+
+  function runAll() {
+    console.log('\n===== PHASE 1 VALIDATION =====\n');
+    const { Solar } = window;
+
+    // TEST 1 — 2027 Li Chun
+    const liChun = Solar.fromYmd(2027, 2, 4).getLunar().getJieQiTable()['立春'];
+    const liChunStr = liChun
+      ? `${liChun.getYear()}-${String(liChun.getMonth()).padStart(2,'0')}-${String(liChun.getDay()).padStart(2,'0')} ` +
+        `${String(liChun.getHour()).padStart(2,'0')}:${String(liChun.getMinute()).padStart(2,'0')}:${String(liChun.getSecond()).padStart(2,'0')}`
+      : 'NOT FOUND';
+    console.log(`\n>>> 2027 Li Chun (Asia/Singapore UTC+8) computed by lunar-javascript v1.6.12: ${liChunStr}`);
+    console.log('>>> CROSS-CHECK against HKO/PMO ephemeris and record in PDD Section 10.5 <<<\n');
+
+    if (liChun) {
+      const before = Solar.fromYmdHms(2027, 2, 4, liChun.getHour(), liChun.getMinute() - 1, 0).getLunar().getEightChar();
+      const after  = Solar.fromYmdHms(2027, 2, 4, liChun.getHour(), liChun.getMinute() + 1, 0).getLunar().getEightChar();
+      assert('T1a: Year pillar 1 min before Li Chun is 丙午', before.getYear() === '丙午', before.getYear());
+      assert('T1b: Year pillar 1 min after Li Chun is 丁未',  after.getYear()  === '丁未', after.getYear());
+    }
+
+    // TEST 2 — Late-night traps
+    const t2a = Solar.fromYmdHms(2027, 2, 3, 23, 30, 0).getLunar().getEightChar();
+    assert('T2a: 2027-02-03 23:30 Year pillar still 丙午', t2a.getYear() === '丙午', t2a.getYear());
+    const t2b = Solar.fromYmdHms(2027, 2, 5, 23, 30, 0).getLunar().getEightChar();
+    assert('T2b: 2027-02-05 23:30 Year pillar is 丁未', t2b.getYear() === '丁未', t2b.getYear());
+
+    // TEST 3 — Month transition at Jing Zhe 2027
+    const jz = Solar.fromYmd(2027, 3, 5).getLunar().getJieQiTable()['惊蛰'];
+    if (jz) {
+      const b = Solar.fromYmdHms(2027, 3, jz.getDay(), jz.getHour(), jz.getMinute() - 5, 0).getLunar().getEightChar();
+      const a = Solar.fromYmdHms(2027, 3, jz.getDay(), jz.getHour(), jz.getMinute() + 5, 0).getLunar().getEightChar();
+      assert('T3: Month pillar changes at Jing Zhe 2027', b.getMonth() !== a.getMonth(), `${b.getMonth()} → ${a.getMonth()}`);
+    } else {
+      assert('T3: Jing Zhe 2027 found', false, 'not in table');
+    }
+
+    // TEST 4 — Unknown-time standard date
+    const segs = BaZiIntervalEngine.segmentDate(1990, 5, 15);
+    assert('T4a: 1990-05-15 → 2 segments', segs.length === 2, `got ${segs.length}`);
+    const p0 = BaZiIntervalEngine.pillarsForSegment(1990, 5, 15, 0);
+    const p1 = BaZiIntervalEngine.pillarsForSegment(1990, 5, 15, 23 * 60);
+    assert('T4b: Day pillar differs across 23:00 rollover', p0.day !== p1.day, `${p0.day} vs ${p1.day}`);
+
+    // TEST 5 — Unknown-time mid-day Jie
+    if (liChun) {
+      const segs2 = BaZiIntervalEngine.segmentDate(2027, 2, 4);
+      assert('T5: Li Chun date → 3 segments', segs2.length === 3, `got ${segs2.length}`);
+    }
+
+    // TEST 6 — Luck direction
+    assert('T6a: 甲 + male = forward', LuckPillarEngine.direction('甲', 'male') === 'forward');
+    assert('T6b: 甲 + female = reverse', LuckPillarEngine.direction('甲', 'female') === 'reverse');
+    assert('T6c: 乙 + male = reverse', LuckPillarEngine.direction('乙', 'male') === 'reverse');
+
+    // TEST 8 — Max score arithmetic
+    assert('T8a: 4-pillar max = 100',
+      StrengthScorer.score({year:'甲子',month:'甲子',day:'甲子',hour:'甲子'},'甲').max === 100);
+    assert('T8b: 3-pillar max = 81',
+      StrengthScorer.score({year:'甲子',month:'甲子',day:'甲子',hour:null},'甲').max === 81);
+
+    // TEST 10 — Singapore historical offset
+    const pre  = TimezoneResolver.getOffsetMinutes('Asia/Singapore', new Date('1980-01-01T00:00:00Z'));
+    const post = TimezoneResolver.getOffsetMinutes('Asia/Singapore', new Date('1990-01-01T00:00:00Z'));
+    assert('T10a: Singapore 1980 = 450 min (+7:30)', pre === 450, `got ${pre}`);
+    assert('T10b: Singapore 1990 = 480 min (+8:00)', post === 480, `got ${post}`);
+
+    // Summary
+    const passed = results.filter(r => r.pass).length;
+    const total = results.length;
+    console.log(`\n===== SUMMARY: ${passed}/${total} PASSED =====`);
+    document.getElementById('out').textContent =
+      results.map(r => `[${r.pass ? 'PASS' : 'FAIL'}] ${r.name}${r.detail ? ' — ' + r.detail : ''}`).join('\n') +
+      `\n\nSUMMARY: ${passed}/${total} PASSED` +
+      `\n\n>>> 2027 Li Chun computed: ${liChunStr}` +
+      `\n>>> Now cross-check against HKO/PMO and record in PDD Section 10.5.`;
+  }
+
+  return { runAll, results };
+})();
+
+window.addEventListener('load', () => TestRunner.runAll());
+</script>
+</body>
+</html>
