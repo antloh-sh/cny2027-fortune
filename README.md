@@ -1,5 +1,3 @@
-You're right. Here is the raw Markdown content only:
-
 # 2027 丁未火羊年八字生肖运程馆
 ## 2027 Fire Goat Fortune Pavilion
 
