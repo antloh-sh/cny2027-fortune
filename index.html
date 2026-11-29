@@ -146,12 +146,12 @@
       </div>
 
       <!-- City -->
-      <div style="margin-bottom: 15px; position: relative; z-index: 100;">
+      <div style="margin-bottom: 15px; position: relative;">
         <label id="label-city" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth City</label>
         <input type="text" id="input-city" placeholder="Search city..." autocomplete="off" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem; box-sizing: border-box;">
         
         <!-- Custom Dropdown -->
-        <div id="city-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: #f5e6c8; border: 2px solid var(--gold); border-top: none; border-radius: 0 0 4px 4px; max-height: 200px; overflow-y: auto; z-index: 9999; box-shadow: 0 4px 6px rgba(0,0,0,0.5);">
+        <div id="city-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: #f5e6c8; border: 2px solid var(--gold); border-top: none; border-radius: 0 0 4px 4px; max-height: 200px; overflow-y: auto; z-index: 99999; box-shadow: 0 10px 15px rgba(0,0,0,0.6);">
           <!-- Items populated by JS -->
         </div>
       </div>
@@ -261,7 +261,6 @@
 
         const search = filterText.toLowerCase();
         
-        // Filter logic
         const matches = CITIES_DATA.filter(c => {
           const enName = (c.name_en || '').toLowerCase();
           const zhName = c.name_zh || '';
@@ -279,13 +278,17 @@
 
         matches.forEach(city => {
           const div = document.createElement('div');
-          div.style.padding = '10px';
+          div.style.padding = '12px';
           div.style.cursor = 'pointer';
-          div.style.borderBottom = '1px solid #ccc';
-          div.style.color = 'var(--crimson)';
+          div.style.borderBottom = '1px solid #ddd';
+          div.style.color = '#450a0a'; /* Force crimson text */
           div.style.fontSize = '1rem';
           div.textContent = `${city.name_en} / ${city.name_zh}`;
           
+          // Hover effect
+          div.addEventListener('mouseover', () => { div.style.backgroundColor = '#e8c07a'; });
+          div.addEventListener('mouseout', () => { div.style.backgroundColor = 'transparent'; });
+
           div.addEventListener('click', () => {
             input.value = `${city.name_en} / ${city.name_zh}`;
             dropdown.style.display = 'none';
@@ -295,25 +298,7 @@
         });
 
         dropdown.style.display = 'block';
-        dropdown.style.backgroundColor = '#f5e6c8';
-        dropdown.style.zIndex = '9999';
       }
-
-      input.addEventListener('input', (e) => {
-        console.log("Typing:", e.target.value);
-        renderDropdown(e.target.value);
-      });
-
-      input.addEventListener('focus', (e) => {
-        renderDropdown(e.target.value);
-      });
-
-      document.addEventListener('click', (e) => {
-        if (e.target !== input && e.target !== dropdown) {
-          dropdown.style.display = 'none';
-        }
-      });
-    }
 
     // Initialize everything when the page loads
     window.addEventListener('DOMContentLoaded', () => {
