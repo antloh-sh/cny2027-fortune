@@ -163,3 +163,40 @@ window.CITIES_DATA = [
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { CITIES_DATA: window.CITIES_DATA };
 }
+
+// ===== PDD Section 8.1: Historical timezone overrides for top Asian cities =====
+// These override the modern IANA offset for pre-1982 (and other known transitions).
+window.HISTORICAL_OVERRIDES = {
+  'Asia/Singapore': [
+    { until: '1982-01-01T00:00:00Z', offsetMinutes: 450 }, // +7:30 pre-1982
+    { until: null, offsetMinutes: 480 }                    // +8:00 modern
+  ],
+  'Asia/Kuala_Lumpur': [
+    { until: '1982-01-01T00:00:00Z', offsetMinutes: 450 }, // +7:30 pre-1982
+    { until: null, offsetMinutes: 480 }                    // +8:00 modern
+  ],
+  'Asia/Hong_Kong': [
+    { until: '1904-10-30T00:00:00Z', offsetMinutes: 461 }, // +7:41 (LMT)
+    { until: '1941-12-25T00:00:00Z', offsetMinutes: 480 }, // +8:00 pre-occupation
+    { until: '1945-09-15T00:00:00Z', offsetMinutes: 540 }, // +9:00 Japanese occupation
+    { until: null, offsetMinutes: 480 }                    // +8:00 modern (DST applied separately)
+  ],
+  'Asia/Shanghai': [
+    { until: '1901-01-01T00:00:00Z', offsetMinutes: 481 },
+    { until: '1949-05-28T00:00:00Z', offsetMinutes: 480 }, // Republic era
+    { until: null, offsetMinutes: 480 }                    // PRC standard time
+  ],
+  'Asia/Taipei': [
+    { until: '1896-01-01T00:00:00Z', offsetMinutes: 480 },
+    { until: '1937-10-01T00:00:00Z', offsetMinutes: 480 },
+    { until: '1945-09-21T00:00:00Z', offsetMinutes: 540 }, // Japanese occupation
+    { until: null, offsetMinutes: 480 }                    // Modern
+  ],
+  'Asia/Tokyo': [
+    { until: null, offsetMinutes: 540 }                    // +9:00 (modern; Japan has no DST since 1951)
+  ],
+  'Asia/Seoul': [
+    { until: '1961-08-10T00:00:00Z', offsetMinutes: 510 }, // +8:30 briefly
+    { until: null, offsetMinutes: 540 }                    // +9:00 modern
+  ]
+};
