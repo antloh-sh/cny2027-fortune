@@ -424,9 +424,16 @@
           ? "Chinese metaphysical interpretations are based on traditional cultural systems and are intended for entertainment and personal reflection. They should not be treated as guaranteed predictions or professional medical, financial, or legal advice."
           : "中华传统命理与生肖解析源于传统文化体系，仅供娱乐与个人参考启发，不构成任何确定性预言，亦不可替代专业医疗、财务或法律建议。"
       };
+
       for (const [id, val] of Object.entries(ids)) {
         const el = document.getElementById(id);
-        if (el) el.textContent = val;
+        if (!el) continue;
+        if (id === 'label-time') {
+          // Preserve the ℹ️ tooltip span (textContent would wipe it)
+          el.innerHTML = `${val} <span id="solar-time-tip" style="cursor: pointer; font-size: 0.85rem; margin-left: 6px; opacity: 0.85;">ℹ️</span>`;
+        } else {
+          el.textContent = val;
+        }
       }
       
       const offlineText = document.getElementById('offline-text');
@@ -437,10 +444,13 @@
       if (tip && tooltip) {
         tip.title = text.solar_time_tooltip;
         tooltip.textContent = text.solar_time_tooltip;
+        tip.addEventListener('click', () => {
+          tooltip.style.display = tooltip.style.display === 'none' ? 'block' : 'none';
+        });
       }
       
       const installBtn = document.getElementById('btn-install-pwa');
-      if (installBtn) installBtn.textContent = text.btn_install_pwa;
+      if (installBtn) installBtn.textContent = text.btn_install_pwa;      
 
       const cityInput = document.getElementById('input-city');
       if (cityInput && window.CITIES_DATA) {
@@ -1011,7 +1021,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v12').then((cache) => {
+          caches.open('cny2027-bazi-cache-v13').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
