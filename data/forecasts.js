@@ -39,6 +39,11 @@ const UI_TEXT = {
     label_lucky_direction: "Direction",
     hetu_balanced_title: "Five-Element Harmony Overview",
     hetu_balanced_desc: "Your chart is beautifully balanced. All five elements circulate harmoniously in 2027, so no specific element is forced.",
+    label_solar_time_tip: "ℹ️ A Note on Solar Time",
+    solar_time_tooltip: "This app uses your birth city's standard local clock time for consistency across all guests. If you know your True Solar Time differs by more than 30 minutes (e.g., Singapore is 103.82°E vs. the 120°E standard meridian), you may manually adjust your birth hour above.",
+    btn_install_pwa: "Save App to Home Screen",
+    nuance_alt_no_jie: "On this date, the Sun does not cross a Solar Term, so the Year, Month, and Day pillars are identical before and after 23:00 except for the Day-pillar rollover at 23:00 itself.",
+    nuance_alt_with_jie: "On this date, a Solar Term occurs mid-day. Your pillars may differ depending on whether you were born before or after that moment.",
     strong_label: "Vibrant & Self-Directed",
     weak_label: "Receptive & Adaptable",
     balanced_label: "Harmonious & Fluid",
@@ -92,6 +97,11 @@ const UI_TEXT = {
     label_lucky_direction: "方位",
     hetu_balanced_title: "五行平和参考",
     hetu_balanced_desc: "您的命盘五行平和，2027年五行流通顺畅，无需强行补充特定元素。",
+    label_solar_time_tip: "ℹ️ 关于真太阳时",
+    solar_time_tooltip: "本应用统一使用出生城市的标准本地时钟时间，以保证所有宾客数据一致。如果您确知自己的真太阳时与标准本地时间相差超过 30 分钟（例如新加坡位于东经 103.82°，而标准经线为东经 120°），可手动调整上方的出生时辰。",
+    btn_install_pwa: "保存至手机主屏幕",
+    nuance_alt_no_jie: "此日期太阳未跨越节气，故 23:00 前后除日柱于 23:00 翻篇外，其余柱相同。",
+    nuance_alt_with_jie: "此日期有节气于白昼交节，出生时辰在节气前后可能导致四柱不同。",
     strong_label: "身强·蓄势待发",
     weak_label: "身弱·借势纳福",
     balanced_label: "中和·圆融通达",
@@ -110,7 +120,6 @@ const UI_TEXT = {
   }
 };
 
-// PDD Section 12: He Tu Five-Element mapping
 const HETU_MAP = {
   en: {
     water: { numbers: "1, 6", colors: "Blue, Navy, Black", direction: "North" },
