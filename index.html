@@ -729,13 +729,13 @@
 
       const yStr = translatePillar(ec.getYear(), currentLang);
       const mStr = translatePillar(ec.getMonth(), currentLang);
-      const dStr = translatePillar(ec.getDayExact(), currentLang);
+      const dStr = translatePillar(ec.getDay(), currentLang);
       const hStr = isUnknownTime ? text.unknown : translatePillar(ec.getTime(), currentLang);
       const chartStr = `${text.chart_year}: ${yStr} | ${text.chart_month}: ${mStr} | ${text.chart_day}: ${dStr} | ${text.chart_hour}: ${hStr}`;
       document.getElementById('result-chart').textContent = chartStr;
 
-      const pillars = { year: ec.getYear(), month: ec.getMonth(), day: ec.getDayExact(), hour: isUnknownTime ? null : ec.getTime() };
-      const scoreResult = BaziCore.StrengthScorer.score(pillars, ec.getDayExact()[0]);
+      const pillars = { year: ec.getYear(), month: ec.getMonth(), day: ec.getDay(), hour: isUnknownTime ? null : ec.getTime() };
+      const scoreResult = BaziCore.StrengthScorer.score(pillars, ec.getDay()[0]);
       const classification = BaziCore.StrengthScorer.classify(scoreResult.norm, !isUnknownTime);
       
       const yearBranch = ec.getYear()[1];
@@ -933,7 +933,6 @@
       else if (classification === 'weak') blessingKey = 'weak';
       else if (classification === 'uncertain' || classification === 'balanced') blessingKey = 'balanced';
       
-      const yearBranch = ec.getYear()[1];
       if (yearBranch === '丑') blessingKey = 'transitional';
       
       const blessing = MASTERS_BLESSINGS[currentLang][blessingKey];
@@ -1076,7 +1075,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v30').then((cache) => {
+          caches.open('cny2027-bazi-cache-v31').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
