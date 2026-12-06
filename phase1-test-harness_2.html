@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Phase 1 & Stage A1.1 — BaZi Engine Validation Harness</title>
+</head>
+<body>
+<h1>Phase 1 &amp; Stage A1.1 — BaZi Engine Validation Harness</h1>
+<p>This harness loads the production <code>lunar.min.js</code>, <code>bazi-core.js</code>, and <code>bazi-tests.js</code>. Open DevTools Console (F12) for full logs and regression details.</p>
+<div style="margin-bottom: 12px;">
+  <button id="btn-rerun" type="button" onclick="runHarness()">Re-run Tests</button>
+</div>
+<pre id="out" style="white-space:pre-wrap;font-family:monospace;padding:20px;background:#f4f4f4;border:1px solid #ccc;">Loading scripts and running tests...</pre>
+
+<!-- Pinned library & production BaziCore -->
+<script src="./lib/lunar.min.js"></script>
+<script src="./lib/bazi-core.js"></script>
+<script src="./data/cities.js"></script>
+<script src="./data/forecasts.js"></script>
+
+<script>
+/* ============================================================
+   HARNESS DIAGNOSTICS & RUNNER
+   (Duplicated LuckPillarEngine removed so BaziCore is tested directly.)
+   ============================================================ */
+function renderHarnessReport(testSummary, fatalError) {
+  const outEl = document.getElementById('out');
+  if (fatalError) {
+    outEl.textContent =
+      `[HARNESS / SETUP ERROR] ${fatalError.message}\n` +
+      `Check script paths (./lib/lunar.min.js, ./lib/bazi-core.js, ./lib/bazi-tests.js) and ensure you are serving over a local HTTP server.\n` +
+      (fatalError.stack || '');
+    return;
+  }
+
+  if (!testSummary || !Array.isArray(testSummary.results)) {
+    outEl.textContent =
+      `[HARNESS / TEST SETUP ISSUE] bazi-tests.js did not return a valid summary object.\n` +
+      `Verify ./lib/bazi-tests.js loaded without syntax or runtime errors.`;
+    return;
+  }
+
+  const lines = testSummary.results.map((r) => {
+    const tag = r.skipped ? 'OBSERVED/SKIPPED' : (r.pass ? 'PASS' : 'FAIL');
+    const sourceHint = r.skipped
+      ? ' [Library Date Behaviour Observation]'
+      : (!r.pass ? ' [Check Core Calculation / Assertion]' : '');
+    return `[${tag}]${sourceHint} ${r.name}${r.detail ? ' — ' + r.detail : ''}`;
+  });
+
+  const header =
+    `Environment Check: Solar=${typeof window.Solar}, Lunar=${typeof window.Lunar}, BaziCore=${typeof window.BaziCore}\n` +
+    `SUMMARY: ${testSummary.passed} PASSED, ${testSummary.failed} FAILED, ${testSummary.skipped || 0} OBSERVED/SKIPPED (Total entries: ${testSummary.total})\n` +
+    `------------------------------------------------------------\n`;
+
+  outEl.textContent = header + lines.join('\n');
+}
+
+function runHarness() {
+  try {
+    if (typeof window.Solar === 'undefined' || typeof window.Lunar === 'undefined') {
+      throw new Error('lunar.min.js did not expose global Solar/Lunar.');
+    }
+    if (typeof window.BaziCore === 'undefined' || typeof window.BaziCore.getLuckPillars !== 'function') {
+      throw new Error('bazi-core.js did not expose BaziCore.getLuckPillars.');
+    }
+
+    // Remove previous bazi-tests script if re-running so it executes cleanly
+    const prevScript = document.getElementById('bazi-tests-script');
+    if (prevScript) prevScript.remove();
+
+    const s = document.createElement('script');
+    s.id = 'bazi-tests-script';
+    s.src = './lib/bazi-tests.js?t=' + Date.now();
+    s.onload = () => {
+      renderHarnessReport(window.BaziTestResults, null);
+    };
+    s.onerror = () => {
+      renderHarnessReport(null, new Error('Failed to load ./lib/bazi-tests.js'));
+    };
+    document.body.appendChild(s);
+  } catch (err) {
+    renderHarnessReport(null, err);
+  }
+}
+
+window.addEventListener('load', runHarness);
+</script>
+</body>
+</html>
