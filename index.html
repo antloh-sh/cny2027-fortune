@@ -42,23 +42,74 @@
       padding: 10px 20px; font-size: 1rem; width: auto;
     }
     .lang-toggle button.active { background-color: var(--gold); color: var(--crimson); }
-    .character-container { margin-bottom: 20px; position: relative; }
-    .character-img {
-      width: 150px; height: 150px; border-radius: 50%;
-      border: 4px solid var(--gold); box-shadow: 0 0 20px rgba(232, 192, 122, 0.4);
-      animation: float 3s ease-in-out infinite; object-fit: cover;
+    
+    /* Character Animation */
+    .character-container {
+      margin-bottom: 20px;
+      position: relative;
+      width: 200px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+    
+    /* The glowing Bagua ring behind the character */
+    .bagua-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 3px dashed var(--gold);
+      opacity: 0.3;
+      animation: rotate 12s linear infinite;
+    }
+    
+    .character-img {
+      width: 160px; 
+      height: 160px; 
+      border-radius: 50%;
+      border: 3px solid var(--gold); 
+      box-shadow: 0 0 20px rgba(232, 192, 122, 0.5);
+      object-fit: cover;
+      z-index: 2;
+      animation: float 3s ease-in-out infinite;
+    }
+    
     @keyframes float {
       0% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+      50% { transform: translateY(-8px); }
       100% { transform: translateY(0px); }
     }
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Ceremony Screen */
+    #screen-ceremony {
+      background-color: var(--crimson);
+    }
     .ceremony-text {
-      font-size: 1.2rem; color: var(--gold); margin-top: 20px; animation: pulse 1.5s infinite;
+      font-size: 1.2rem; 
+      color: var(--gold); 
+      margin-top: 20px; 
+      animation: pulse 1.5s infinite;
+      font-style: italic;
+      min-height: 30px;
     }
     @keyframes pulse {
-      0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; }
+      0% { opacity: 0.5; }
+      50% { opacity: 1; }
+      100% { opacity: 0.5; }
     }
+    
+    /* Cross-fade classes for the ceremony */
+    .divining {
+      border-color: #ffd700; /* Brighter gold border during divining */
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+    }
+
     details { margin-top: 15px; margin-bottom: 15px; background: rgba(0,0,0,0.3); padding: 12px; border-radius: 6px; overflow: hidden; display: block; }
     details summary { cursor: pointer; color: var(--gold); font-weight: bold; }
     details p { font-size: 0.95rem; margin-top: 10px; white-space: pre-line; }
@@ -77,6 +128,7 @@
     
     @media (prefers-reduced-motion: reduce) {
       .character-img { animation: none; }
+      .bagua-ring { animation: none; }
       .ceremony-text { animation: none; }
     }
   </style>
@@ -93,14 +145,12 @@
       <span>✓</span> <span id="offline-text">Offline Ready</span>
     </div>
     <h1 id="welcome-title">2027 Fire Goat Fortune Pavilion</h1>
+    
     <div class="character-container">
-      <svg class="character-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="50" cy="50" r="48" fill="#450a0a" stroke="#e8c07a" stroke-width="2"/>
-        <path d="M 30 70 Q 50 90 70 70 L 70 50 Q 50 40 30 50 Z" fill="#e8c07a" opacity="0.8"/>
-        <circle cx="50" cy="35" r="15" fill="#e8c07a"/>
-        <path d="M 40 25 Q 50 15 60 25" stroke="#450a0a" stroke-width="2" fill="none"/>
-      </svg>
+      <div class="bagua-ring"></div>
+      <img src="./assets/master-idle.webp" alt="Fortune Master" class="character-img">
     </div>
+    
     <p id="welcome-subtitle">A culturally respectful and festive web application for your 2027 annual forecast.</p>
     <button onclick="goToScreen('screen-input')" id="btn-start">Begin Your Reading</button>
     <button id="btn-install-pwa" onclick="installPWA()" style="display:none; background: transparent; color: var(--gold); border: 1px solid var(--gold); margin-top: 10px; font-size: 0.95rem;">Save App to Home Screen</button>
@@ -175,19 +225,15 @@
     <button onclick="goToScreen('screen-welcome')" style="background: transparent; color: var(--ivory); border: 1px solid var(--ivory);" id="btn-back">Back</button>
   </div>
 
-  <!-- SCREEN 2.5: Ceremony -->
+  <!-- SCREEN 2.5: Ceremony (ANIMATED) -->
   <div id="screen-ceremony" class="screen">
     <div class="character-container">
-      <svg class="character-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="50" cy="50" r="48" fill="#450a0a" stroke="#e8c07a" stroke-width="2"/>
-        <path d="M 30 70 Q 50 90 70 70 L 70 50 Q 50 40 30 50 Z" fill="#e8c07a" opacity="0.8"/>
-        <circle cx="50" cy="35" r="15" fill="#e8c07a"/>
-        <path d="M 40 25 Q 50 15 60 25" stroke="#450a0a" stroke-width="2" fill="none"/>
-      </svg>
+      <div class="bagua-ring" style="animation-duration: 2s; border-width: 4px; opacity: 0.6;"></div>
+      <img id="ceremony-img" src="./assets/master-idle.webp" alt="Fortune Master Divining" class="character-img divining">
     </div>
     <h2 id="ceremony-title">Preparing your 2027 Fortune Card...</h2>
-    <p class="ceremony-text" id="ceremony-subtitle">Aligning the stars and elements...</p>
-    <button onclick="goToScreen('screen-result')" style="margin-top: 30px; background: transparent; color: var(--ivory); border: 1px solid var(--ivory);" id="btn-skip">Skip Animation</button>
+    <p class="ceremony-text" id="ceremony-subtitle">Aligning the stars...</p>
+    <button onclick="skipCeremony()" style="margin-top: 30px; background: transparent; color: var(--ivory); border: 1px solid var(--ivory);" id="btn-skip">Skip Animation</button>
   </div>
   
   <!-- SCREEN 3: Fortune Card -->
@@ -233,7 +279,6 @@
       <div class="section-block">
         <h3 id="title-annual" style="color: var(--gold); margin-top: 0;">2027 Annual Outlook</h3>
         
-        <!-- Branch Interaction Box -->
         <div id="result-branch-interaction" style="display: none; background: rgba(232,192,122,0.1); border-left: 3px solid var(--gold); padding: 10px; margin-bottom: 15px; border-radius: 4px;">
           <div id="branch-list"></div>
         </div>
@@ -356,6 +401,7 @@
     let currentLang = 'en';
     let currentCalendarMode = 'gregorian';
     let _deferredPrompt = null;
+    let _ceremonyTimeouts = [];
 
     const STEM_EN = {
       '甲': 'Yang Wood', '乙': 'Yin Wood', '丙': 'Yang Fire', '丁': 'Yin Fire', '戊': 'Yang Earth',
@@ -469,7 +515,7 @@
         'label-day-master-essence': text.label_day_master_essence,
         'title-annual': text.title_annual,
         'title-zodiac': text.title_zodiac,
-        'zodiac-broad-label': text.zodiac_broad_label,        
+        'zodiac-broad-label': text.zodiac_broad_label,
         'title-life-areas': lang === 'en' ? 'Your 2027 Life Areas' : '2027 年生活领域',
         'title-career': text.title_career,
         'title-wealth': text.title_wealth,
@@ -481,7 +527,6 @@
         'label-annual-guidance': text.label_guidance,
         'title-blessing': lang === 'en' ? "Master's Blessing" : "大师祝语",
         'ceremony-title': lang === 'en' ? "Preparing your 2027 Fortune Card..." : "正在为您呈献 2027 运程卡...",
-        'ceremony-subtitle': lang === 'en' ? "Aligning the stars and elements..." : "正在推演星辰与五行...",
         'btn-skip': lang === 'en' ? "Skip Animation" : "跳过",
         'disclaimer-text': lang === 'en' 
           ? "Chinese metaphysical interpretations are based on traditional cultural systems and are intended for entertainment and personal reflection. They should not be treated as guaranteed predictions or professional medical, financial, or legal advice."
@@ -738,7 +783,7 @@
       const scoreResult = BaziCore.StrengthScorer.score(pillars, ec.getDay()[0]);
       const classification = BaziCore.StrengthScorer.classify(scoreResult.norm, !isUnknownTime);
       
-      const yearBranch = ec.getYear()[1];
+      const dayStemZh = ec.getDay()[0];
       const dayElement = BaziCore.STEM_ELEMENT[dayStemZh];
       const STEM_TO_PINYIN = { '甲': 'jia', '乙': 'yi', '丙': 'bing', '丁': 'ding', '戊': 'wu', '己': 'ji', '庚': 'geng', '辛': 'xin', '壬': 'ren', '癸': 'gui' };
       const dayStemEn = STEM_TO_PINYIN[dayStemZh];
@@ -802,9 +847,7 @@
 
       const hetuSection = document.getElementById('hetu-section');
       const hetuTable = document.getElementById('hetu-table');
-      const existingDesc = document.getElementById('hetu-balanced-desc');
-      if (existingDesc) existingDesc.remove();
-
+      
       hetuSection.style.display = 'block';
       document.getElementById('title-hetu').textContent = text.label_hetu_title;
       hetuTable.style.display = 'table';
@@ -813,6 +856,8 @@
       document.getElementById('hetu-colors').textContent = hetuData.colors;
       document.getElementById('hetu-direction').textContent = hetuData.direction;
       
+      document.getElementById('hetu-cultural-note').textContent = text.hetu_cultural_note;
+
       const nuance = document.getElementById('nuance-accordion');
       if (isUnknownTime) {
         const s1 = Solar.fromYmdHms(solar.getYear(), solar.getMonth(), solar.getDay(), 0, 0, 0);
@@ -933,7 +978,7 @@
       else if (classification === 'weak') blessingKey = 'weak';
       else if (classification === 'uncertain' || classification === 'balanced') blessingKey = 'balanced';
       
-      if (yearBranch === '丑') blessingKey = 'transitional';
+      if (ec.getYear()[1] === '丑') blessingKey = 'transitional';
       
       const blessing = MASTERS_BLESSINGS[currentLang][blessingKey];
       document.getElementById('result-blessing').textContent = blessing;
@@ -948,19 +993,51 @@
         if (areaData) window._lastFortune.areas[area] = { title: text[`title_${area}`], ...areaData };
       });
 
+      startCeremony();
+    }
+
+    // ============================================================
+    // CEREMONY ANIMATION LOGIC
+    // ============================================================
+    function startCeremony() {
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (prefersReduced) {
         goToScreen('screen-result');
-      } else {
-        goToScreen('screen-ceremony');
-        setTimeout(() => {
-          if (document.getElementById('screen-ceremony').classList.contains('active')) {
-            goToScreen('screen-result');
-          }
-        }, 3500);
+        return;
       }
+
+      // Reset
+      _ceremonyTimeouts.forEach(clearTimeout);
+      _ceremonyTimeouts = [];
       
-      saveSession();
+      document.getElementById('ceremony-img').src = './assets/master-idle.webp';
+      document.getElementById('ceremony-img').classList.remove('divining');
+      document.getElementById('ceremony-subtitle').textContent = currentLang === 'en' ? "Aligning the stars..." : "正在推演星辰...";
+      goToScreen('screen-ceremony');
+
+      // Sequence
+      _ceremonyTimeouts.push(setTimeout(() => {
+        // 0.5s: Switch to divining pose and start the status line cycle
+        document.getElementById('ceremony-img').src = './assets/master-divining.webp';
+        document.getElementById('ceremony-img').classList.add('divining');
+        document.getElementById('ceremony-subtitle').textContent = currentLang === 'en' ? "Reading the Four Pillars..." : "正在解析四柱八字...";
+      }, 500));
+
+      _ceremonyTimeouts.push(setTimeout(() => {
+        // 2.0s: Third status line
+        document.getElementById('ceremony-subtitle').textContent = currentLang === 'en' ? "Channeling the 2027 Fire Goat energy..." : "正在汇聚 2027 火羊能量...";
+      }, 2000));
+
+      _ceremonyTimeouts.push(setTimeout(() => {
+        // 3.5s: Reveal result
+        goToScreen('screen-result');
+      }, 3500));
+    }
+
+    function skipCeremony() {
+      _ceremonyTimeouts.forEach(clearTimeout);
+      _ceremonyTimeouts = [];
+      goToScreen('screen-result');
     }
 
     function copyWhatsAppText() {
@@ -1075,7 +1152,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v32').then((cache) => {
+          caches.open('cny2027-bazi-cache-v33').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
