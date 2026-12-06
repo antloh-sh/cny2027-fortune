@@ -158,6 +158,37 @@ const UI_TEXT = {
   }
 };
 
+const BRANCH_INTERACTIONS = {
+  en: {
+    clash: {
+      title: "Dynamic Movement (Clash with 2027 Goat)",
+      text: "Your chart contains an Ox (丑), which forms a Clash (丑未冲) with the 2027 Goat. This emphasizes movement, change, and adaptation. It is a year for breaking old routines and proactively shifting direction, not a year for forcing things to stay the same."
+    },
+    harmony: {
+      title: "Supportive Partnerships (Harmony with 2027 Goat)",
+      text: "Your chart contains a Horse (午), which forms a Six Harmony (午未合) with the 2027 Goat. This brings favorable relationship energy, smooth collaboration, and mutual assistance. It is an excellent year for teamwork and strengthening bonds."
+    },
+    harm: {
+      title: "Mindful Communication (Harm with 2027 Goat)",
+      text: "Your chart contains a Rat (子), which forms a Six Harm (子未害) with the 2027 Goat. This can bring subtle friction or miscommunication. It is a year to be extra clear in your words, slow down before reacting, and avoid assumptions."
+    }
+  },
+  zh: {
+    clash: {
+      title: "动态与变动 (与流年羊相冲)",
+      text: "您的命局包含牛 (丑)，与2027年的羊形成丑未冲。这强调了变动、改变与适应。这是打破旧有常规、主动转变方向的一年，而不是强迫事物维持原状的一年。"
+    },
+    harmony: {
+      title: "和谐与互助 (与流年羊相合)",
+      text: "您的命局包含马 (午)，与2027年的羊形成午未六合。这带来了良好的人际能量、顺畅的合作与相互支持。这是利于团队协作与巩固人际关系的极佳年份。"
+    },
+    harm: {
+      title: "谨言慎行 (与流年羊相害)",
+      text: "您的命局包含鼠 (子)，与2027年的羊形成子未六害。这可能会带来细微的摩擦或沟通不畅。这一年您的言辞需要格外清晰，反应之前先慢下来，并避免做过多假设。"
+    }
+  }
+};
+
 // ============================================================
 // HETU_MAP — Traditional Five-Element cultural associations
 // ============================================================
