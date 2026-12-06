@@ -244,11 +244,9 @@
         <h3 id="title-annual" style="color: var(--gold); margin-top: 0;">2027 Annual Outlook</h3>
         <p id="result-annual-outlook" class="sub-text">(Outlook)</p>
         <div class="sub-label" id="label-annual-opportunities">Opportunities</div>
-        <p id="result-annual-opportunities" class="sub-text">(Opportunities)</p>
-        <div class="sub-label" id="label-annual-cautions">Things to watch</div>
-        <p id="result-annual-cautions" class="sub-text">(Cautions)</p>
-        <div class="sub-label" id="label-annual-guidance">Practical guidance</div>
-        <p id="result-annual-guidance" class="sub-text">(Guidance)</p>
+        <p id="result-annual-opportunities" class="sub-text" style="margin-top: 12px;"></p>
+        <p id="result-annual-cautions" class="sub-text"></p>
+        <p id="result-annual-guidance" class="sub-text"></p>
       </div>
 
       <!-- Section 3: Zodiac Outlook -->
@@ -1087,7 +1085,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v15').then((cache) => {
+          caches.open('cny2027-bazi-cache-v16').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
