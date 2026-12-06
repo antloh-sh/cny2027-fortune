@@ -619,16 +619,20 @@ const ANNUAL_2027 = {
 // ============================================================
 const MASTERS_BLESSINGS = {
   en: {
-    ding_wei: "Ding-Wei Auspiciousness",
-    shun_sui: "Smooth & Peaceful",
-    rui_qi: "Auspicious Energy Fills the Home",
-    he_qi: "Harmony Brings Blessings"
+    // For strong charts — confident, forward-moving
+    strong: "May the 2027 Fire Goat year empower your strength and light your path forward.",
+    // For weak charts — reassuring, steady
+    weak: "May the 2027 Fire Goat year bring you steady support and peaceful progress.",
+    // For balanced or uncertain charts — harmonious
+    balanced: "May the 2027 Fire Goat year flow with you in harmony and joyful balance.",
+    // For charts with branch clashes — protective
+    transitional: "May the 2027 Fire Goat year turn every change into a door to good fortune."
   },
   zh: {
-    ding_wei: "丁未吉庆",
-    shun_sui: "顺遂安康",
-    rui_qi: "瑞气盈门",
-    he_qi: "和气致祥"
+    strong: "愿丁未火羊年助您一展所长，前路光明。",
+    weak: "愿丁未火羊年为您带来稳健的支持与安宁的进展。",
+    balanced: "愿丁未火羊年与您和合相融，喜乐圆满。",
+    transitional: "愿丁未火羊年将每一次变动化为通往好运的门。"
   }
 };
 
