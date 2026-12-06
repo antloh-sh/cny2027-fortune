@@ -164,29 +164,61 @@ const BRANCH_INTERACTIONS = {
   en: {
     clash: {
       title: "Dynamic Movement (Clash with 2027 Goat)",
-      text: "Your chart contains an Ox (丑), which forms a Clash (丑未冲) with the 2027 Goat. This emphasizes movement, change, and adaptation. It is a year for breaking old routines and proactively shifting direction, not a year for forcing things to stay the same."
+      text: "Your chart contains an Ox, which forms a Clash with the 2027 Goat. This emphasizes movement, change, and adaptation. It is a year for breaking old routines and proactively shifting direction, not a year for forcing things to stay the same."
     },
     harmony: {
       title: "Supportive Partnerships (Harmony with 2027 Goat)",
-      text: "Your chart contains a Horse (午), which forms a Six Harmony (午未合) with the 2027 Goat. This brings favorable relationship energy, smooth collaboration, and mutual assistance. It is an excellent year for teamwork and strengthening bonds."
+      text: "Your chart contains a Horse, which forms a Six Harmony with the 2027 Goat. This brings favorable relationship energy, smooth collaboration, and mutual assistance. It is an excellent year for teamwork and strengthening bonds."
     },
     harm: {
       title: "Mindful Communication (Harm with 2027 Goat)",
-      text: "Your chart contains a Rat (子), which forms a Six Harm (子未害) with the 2027 Goat. This can bring subtle friction or miscommunication. It is a year to be extra clear in your words, slow down before reacting, and avoid assumptions."
+      text: "Your chart contains a Rat, which forms a Six Harm with the 2027 Goat. This can bring subtle friction or miscommunication. It is a year to be extra clear in your words, slow down before reacting, and avoid assumptions."
+    },
+    punishment: {
+      title: "Patience & Humility (Partial Punishment with 2027 Goat)",
+      text: "Your chart contains a Dog, which forms one component of the Earth Punishment with the 2027 Goat. This is traditionally a gentle reminder for patience, humility, and avoiding unnecessary overthinking. Approach complex situations with calm rather than over-analyzing."
+    },
+    partial_harmony: {
+      title: "Growth & Creativity (Partial Wood Harmony with 2027 Goat)",
+      text: "Your chart contains a Rabbit or Pig, which forms a partial Wood Harmony with the 2027 Goat. This is a supportive year for growth-oriented pursuits, learning, creativity, and relationships that nourish you."
+    },
+    same_year: {
+      title: "Ben Ming Nian (Same Year as 2027 Goat)",
+      text: "Your year of birth is the Goat, making 2027 your Ben Ming Nian. This is traditionally associated with heightened visibility, fresh starts, and the need for mindful self-care. Keep a steady pace, avoid overcommitting, and be kind to yourself during transitions."
+    },
+    neutral: {
+      title: "Steady & Independent (Neutral with 2027 Goat)",
+      text: "Your chart contains a Tiger, Dragon, Snake, Monkey, or Rooster. There is no major direct clash or harmony with the 2027 Goat. Your annual outlook depends primarily on your full BaZi chart rather than this branch alone. Focus on your personal dynamics."
     }
   },
   zh: {
     clash: {
       title: "动态与变动 (与流年羊相冲)",
-      text: "您的命局包含牛 (丑)，与2027年的羊形成丑未冲。这强调了变动、改变与适应。这是打破旧有常规、主动转变方向的一年，而不是强迫事物维持原状的一年。"
+      text: "您的命局包含牛，与2027年的羊形成丑未冲。这强调了变动、改变与适应。这是打破旧有常规、主动转变方向的一年，而不是强迫事物维持原状的一年。"
     },
     harmony: {
       title: "和谐与互助 (与流年羊相合)",
-      text: "您的命局包含马 (午)，与2027年的羊形成午未六合。这带来了良好的人际能量、顺畅的合作与相互支持。这是利于团队协作与巩固人际关系的极佳年份。"
+      text: "您的命局包含马，与2027年的羊形成午未六合。这带来了良好的人际能量、顺畅的合作与相互支持。这是利于团队协作与巩固人际关系的极佳年份。"
     },
     harm: {
       title: "谨言慎行 (与流年羊相害)",
-      text: "您的命局包含鼠 (子)，与2027年的羊形成子未六害。这可能会带来细微的摩擦或沟通不畅。这一年您的言辞需要格外清晰，反应之前先慢下来，并避免做过多假设。"
+      text: "您的命局包含鼠，与2027年的羊形成子未六害。这可能会带来细微的摩擦或沟通不畅。这一年您的言辞需要格外清晰，反应之前先慢下来，并避免做过多假设。"
+    },
+    punishment: {
+      title: "耐心与谦逊 (与流年羊相刑)",
+      text: "您的命局包含狗，与2027年的羊构成三刑的其中一个组成部分。传统上这是对耐心、谦逊和避免过度思虑的温和提醒。以平静的心态面对复杂的局面，避免过度分析。"
+    },
+    partial_harmony: {
+      title: "成长与创造力 (与流年羊半合)",
+      text: "您的命局包含兔或猪，与2027年的羊形成半合木局。这是支持成长、学习、创造力以及滋养您的人际关系的有利年份。"
+    },
+    same_year: {
+      title: "本命年 (与流年羊同岁)",
+      text: "您的出生年份为羊，这意味着2027年是您的本命年。传统上与关注度提升、新的开始以及需要自我关爱相关。保持稳定的步伐，避免过度承诺，并在过渡期善待自己。"
+    },
+    neutral: {
+      title: "平稳与独立 (与流年羊平和)",
+      text: "您的命局包含虎、龙、蛇、猴或鸡。与2027年的羊没有直接的冲合关系。您的年度运势主要取决于完整的八字命盘，而非单一的生肖。请专注于个人动态。"
     }
   }
 };
