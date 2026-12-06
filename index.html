@@ -68,8 +68,6 @@
     .hetu-table th { color: var(--gold); font-weight: bold; width: 35%; }
     .hetu-table td { color: var(--ivory); }
     #solar-time-tooltip { line-height: 1.5; }
-    
-    /* New structure for the Fortune Card */
     .section-block { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--gold); }
     .section-block:last-of-type { border-bottom: none; }
     .sub-label { color: var(--gold); font-weight: bold; font-size: 0.9rem; margin-top: 12px; margin-bottom: 4px; }
@@ -114,7 +112,6 @@
     
     <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 100%; margin-bottom: 20px; text-align: left;">
       
-      <!-- Calendar mode (small toggle, not a question) -->
       <div style="margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between;">
         <label id="label-calendar" style="color: var(--gold); font-size: 0.9rem;">Calendar</label>
         <select id="input-calendar" style="padding: 8px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 0.9rem;">
@@ -123,7 +120,6 @@
         </select>
       </div>
 
-      <!-- Q1: Birth Date -->
       <div style="margin-bottom: 15px;">
         <label id="label-date" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth Date</label>
         <div style="display: flex; gap: 10px;">
@@ -137,7 +133,6 @@
         </div>
       </div>
 
-      <!-- Q2: Birth Time -->
       <div style="margin-bottom: 15px;">
         <label id="label-time" style="display: block; margin-bottom: 5px; color: var(--gold);">
           Birth Time
@@ -158,7 +153,6 @@
         </div>
       </div>
 
-      <!-- Q3: Birth City -->
       <div style="margin-bottom: 15px; position: relative; z-index: 100;">
         <label id="label-city" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth City</label>
         <input type="text" id="input-city" placeholder="Search city..." autocomplete="off" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem; box-sizing: border-box;">
@@ -166,7 +160,6 @@
         <p class="hint" id="hint-pre1980"></p>
       </div>
 
-      <!-- Q4: Gender (optional) -->
       <div style="margin-bottom: 15px;">
         <label id="label-gender" style="display: block; margin-bottom: 5px; color: var(--gold);">Gender (For Luck Pillars)</label>
         <select id="input-gender" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
@@ -197,13 +190,12 @@
     <button onclick="goToScreen('screen-result')" style="margin-top: 30px; background: transparent; color: var(--ivory); border: 1px solid var(--ivory);" id="btn-skip">Skip Animation</button>
   </div>
   
-  <!-- SCREEN 3: Fortune Card (new structure) -->
+  <!-- SCREEN 3: Fortune Card -->
   <div id="screen-result" class="screen">
     <h2 id="result-title">Your 2027 Fortune Card</h2>
     
     <div id="fortune-card-body" style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 100%; margin-bottom: 20px; text-align: left;">
       
-      <!-- Section 1: Personal BaZi Overview -->
       <div class="section-block">
         <h3 id="title-overview" style="color: var(--gold); margin-top: 0;">Personal BaZi Overview</h3>
         <p id="result-chart" style="font-size: 1.05rem; font-weight: bold; color: #fff; letter-spacing: 1px; margin-bottom: 12px;">(Chart)</p>
@@ -218,12 +210,10 @@
         <p id="result-strength-note" style="font-size: 0.8rem; opacity: 0.7; font-style: italic; margin-bottom: 8px;"></p>
         <p id="result-uncertain-note" style="font-size: 0.85rem; opacity: 0.9; padding: 8px; background: rgba(232,192,122,0.15); border-radius: 4px; margin-bottom: 12px; display: none;"></p>
         
-        <!-- Luck Pillar -->
         <div class="sub-label">2027 Luck Pillar</div>
         <p id="result-luck" style="font-size: 0.95rem; color: var(--ivory); margin-bottom: 4px;">(Luck Pillar)</p>
         <p id="result-luck-note" style="font-size: 0.75rem; opacity: 0.6; font-style: italic; margin-bottom: 12px;"></p>
         
-        <!-- He Tu cultural associations (only when Strong or Weak) -->
         <div id="hetu-section" style="display: none;">
           <h4 id="title-hetu" style="color: var(--gold); margin: 15px 0 5px 0; font-size: 1rem;">Traditional Five-Element Associations</h4>
           <table class="hetu-table" id="hetu-table">
@@ -240,24 +230,23 @@
         </details>
       </div>
 
-      <!-- Section 2: 2027 Annual Outlook (4 paragraphs) -->
       <div class="section-block">
         <h3 id="title-annual" style="color: var(--gold); margin-top: 0;">2027 Annual Outlook</h3>
         <p id="result-annual-outlook" class="sub-text">(Outlook)</p>
         <div class="sub-label" id="label-annual-opportunities">Opportunities</div>
-        <p id="result-annual-opportunities" class="sub-text" style="margin-top: 12px;"></p>
-        <p id="result-annual-cautions" class="sub-text"></p>
-        <p id="result-annual-guidance" class="sub-text"></p>
+        <p id="result-annual-opportunities" class="sub-text">(Opportunities)</p>
+        <div class="sub-label" id="label-annual-cautions">Things to watch</div>
+        <p id="result-annual-cautions" class="sub-text">(Cautions)</p>
+        <div class="sub-label" id="label-annual-guidance">Practical guidance</div>
+        <p id="result-annual-guidance" class="sub-text">(Guidance)</p>
       </div>
 
-      <!-- Section 3: Zodiac Outlook -->
       <div class="section-block">
         <h3 id="title-zodiac" style="color: var(--gold); margin-top: 0;">Zodiac Outlook</h3>
         <p id="result-zodiac" class="sub-text">(Zodiac)</p>
         <p id="result-zodiac-disclaimer" style="font-size: 0.8rem; opacity: 0.7; font-style: italic; margin-top: 8px;"></p>
       </div>
 
-      <!-- Section 4: Five Life Areas (always all 5 shown) -->
       <div class="section-block">
         <h3 id="title-life-areas" style="color: var(--gold); margin-top: 0;">Your 2027 Life Areas</h3>
         
@@ -322,20 +311,17 @@
         </div>
       </div>
 
-      <!-- Master's Blessing -->
       <div style="text-align: center; margin-top: 20px;">
         <h3 id="title-blessing" style="color: var(--gold); margin-bottom: 5px;">Master's Blessing</h3>
         <p id="result-blessing" style="font-size: 1.5rem; font-weight: bold; color: var(--gold); letter-spacing: 4px;">(Blessing)</p>
       </div>
 
-      <!-- Disclaimer -->
       <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed rgba(232, 192, 122, 0.5);">
         <p id="disclaimer-text" style="font-size: 0.8rem; color: var(--ivory); opacity: 0.7; line-height: 1.4;"></p>
       </div>
 
     </div>
 
-    <!-- Action bar -->
     <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; margin-top: 20px;">
       <button onclick="goToScreen('screen-input')" id="btn-edit">Edit Details</button>
       <button onclick="saveFortuneAsPNG()" style="background: #1e88e5; color: white; border: none;" id="btn-save-png">Save Image</button>
@@ -351,7 +337,6 @@
     </div>
   </div>
 
-  <!-- Libraries -->
   <script src="./lib/lunar.min.js"></script>
   <script src="./lib/bazi-core.js"></script>
   <script src="./data/cities.js"></script>
@@ -375,7 +360,7 @@
     const LUNAR_MONTH_ZH = ['', '正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
 
     // ============================================================
-    // Session persistence (no wishes now)
+    // Session persistence
     // ============================================================
     function saveSession() {
       const data = {
@@ -509,7 +494,6 @@
         }
       }
 
-      // Per-life-area sub-labels
       ['career','wealth','health','relationship','growth'].forEach(area => {
         document.getElementById(`label-${area}-outlook`).textContent = lang === 'en' ? 'Outlook' : '概述';
         document.getElementById(`label-${area}-opp`).textContent = text.label_opportunities;
@@ -710,7 +694,7 @@
     }
 
     // ============================================================
-    // Generate Fortune (new structure — no wishes, real Luck Pillar)
+    // Generate Fortune (Corrected)
     // ============================================================
     function generateFortune() {
       const text = UI_TEXT[currentLang];
@@ -735,10 +719,14 @@
         solar = Solar.fromYmdHms(year, month, day, h, m, 0);
       }
       
+      // Fix #1: If unknown time, use 00:00 of the same date (longest-window start) instead of noon.
+      if (isUnknownTime) {
+        solar = Solar.fromYmdHms(year, month, day, 0, 0, 0);
+      }
+      
       const lunar = solar.getLunar();
       const ec = lunar.getEightChar();
 
-      // Chart display
       const yStr = translatePillar(ec.getYear(), currentLang);
       const mStr = translatePillar(ec.getMonth(), currentLang);
       const dStr = translatePillar(ec.getDay(), currentLang);
@@ -746,22 +734,15 @@
       const chartStr = `${text.chart_year}: ${yStr} | ${text.chart_month}: ${mStr} | ${text.chart_day}: ${dStr} | ${text.chart_hour}: ${hStr}`;
       document.getElementById('result-chart').textContent = chartStr;
 
-      // Strength classification (using shared BaziCore)
       const pillars = { year: ec.getYear(), month: ec.getMonth(), day: ec.getDay(), hour: isUnknownTime ? null : ec.getTime() };
       const scoreResult = BaziCore.StrengthScorer.score(pillars, ec.getDay()[0]);
       const classification = BaziCore.StrengthScorer.classify(scoreResult.norm, !isUnknownTime);
       
       const dayStemZh = ec.getDay()[0];
       const dayElement = BaziCore.STEM_ELEMENT[dayStemZh];
-      
-      // Map Chinese stem → pinyin used in BAZI_PROFILES keys
-      const STEM_TO_PINYIN = {
-        '甲': 'jia', '乙': 'yi', '丙': 'bing', '丁': 'ding', '戊': 'wu',
-        '己': 'ji', '庚': 'geng', '辛': 'xin', '壬': 'ren', '癸': 'gui'
-      };
+      const STEM_TO_PINYIN = { '甲': 'jia', '乙': 'yi', '丙': 'bing', '丁': 'ding', '戊': 'wu', '己': 'ji', '庚': 'geng', '辛': 'xin', '壬': 'ren', '癸': 'gui' };
       const dayStemEn = STEM_TO_PINYIN[dayStemZh];
       
-      // Map classification to profile key
       let stateKey = 'bal';
       if (classification === 'strong') stateKey = 'strong';
       else if (classification === 'weak') stateKey = 'weak';
@@ -772,17 +753,12 @@
       const profileData =
         BAZI_PROFILES[currentLang][profileKey] ||
         BAZI_PROFILES[currentLang][`${dayStemEn}_bal`] ||
-        BAZI_PROFILES[currentLang][`${dayStemEn}_weak`] ||
-        BAZI_PROFILES[currentLang][`${dayStemEn}_strong`] ||
-        { title: "Your Day Master", essence: "", description: "Your chart data is being calculated. Please try again." };
+        { title: "Your Day Master", essence: "", description: "" };
       
-      
-      // Populate Overview section
       document.getElementById('result-strength').textContent = profileData.title;
       document.getElementById('result-essence').textContent = profileData.essence || '';
       document.getElementById('result-strength-desc').textContent = profileData.description || '';
       
-      // Strength note (always visible) + uncertain note (only when uncertain)
       const strengthNoteEl = document.getElementById('result-strength-note');
       strengthNoteEl.textContent = text.label_strength_note || '';
       
@@ -794,9 +770,9 @@
         uncertainNoteEl.style.display = 'none';
       }
 
-      // Luck Pillar (real Da Yun via BaziCore)
+      // Luck Pillar
       const gender = document.getElementById('input-gender').value;
-      const luckData = BaziCore.getLuckPillars(solar, gender, { Solar, Lunar });
+      const luckData = BaziCore.getLuckPillars(solar, gender, { Solar, Lunar }, isUnknownTime);
       
       const luckEl = document.getElementById('result-luck');
       if (luckData.status === 'ok' && luckData.currentIn2027) {
@@ -815,95 +791,76 @@
           luckText += `. ${text.luck_transition} ${t.year}-${String(t.month).padStart(2,'0')}: ${fromStem} ${fromBranch} → ${toStem} ${toBranch}`;
         }
         luckEl.textContent = luckText;
+      } else if (luckData.status === 'unknown_time') {
+        luckEl.textContent = text.luck_unknown_time_note;
       } else {
         luckEl.textContent = text.luck_suppressed || luckData.message || '';
       }
-      document.getElementById('result-luck-note').textContent = currentLang === 'en'
-      ? 'The Luck Pillar reading is a traditional illustration based on the "3 days = 1 year" ratio. It is provisional and has not been independently verified against an external BaZi reference.'
-      : '大运解读基于「三日折一年」的传统比例，为暂定版本，尚未经过独立的外部八字参考验证。';
 
-      // He Tu table
+      document.getElementById('result-luck-note').textContent = currentLang === 'en'
+        ? 'The Luck Pillar reading is a traditional illustration. It has not been independently verified.'
+        : '大运解读为传统示意，尚未经过独立外部验证。';
+
+      // Fix #4: Remove personalised balancing element. Show Day Master element as cultural context.
       const hetuSection = document.getElementById('hetu-section');
       const hetuTable = document.getElementById('hetu-table');
       const existingDesc = document.getElementById('hetu-balanced-desc');
       if (existingDesc) existingDesc.remove();
-      
-      if (classification === 'balanced' || classification === 'uncertain') {
-        hetuSection.style.display = 'block';
-        document.getElementById('title-hetu').textContent = text.hetu_balanced_title;
-        hetuTable.style.display = 'none';
-        const desc = document.createElement('p');
-        desc.id = 'hetu-balanced-desc';
-        desc.style.fontSize = '0.9rem';
-        desc.style.marginTop = '8px';
-        desc.style.opacity = '0.95';
-        desc.textContent = text.hetu_balanced_desc;
-        hetuSection.appendChild(desc);
-      } else {
-        // Strong or Weak — show cultural associations
-        let suggestedElement = dayElement;
-        if (classification === 'strong') {
-          // Output element for strong DM
-          const produces = { wood: 'fire', fire: 'earth', earth: 'metal', metal: 'water', water: 'wood' };
-          suggestedElement = produces[dayElement];
-        } else if (classification === 'weak') {
-          // Companion element for weak DM
-          suggestedElement = dayElement;
-        }
-        const hetuData = HETU_MAP[currentLang][suggestedElement];
-        hetuSection.style.display = 'block';
-        document.getElementById('title-hetu').textContent = text.label_hetu_title;
-        hetuTable.style.display = 'table';
-        document.getElementById('hetu-numbers').textContent = hetuData.numbers;
-        document.getElementById('hetu-colors').textContent = hetuData.colors;
-        document.getElementById('hetu-direction').textContent = hetuData.direction;
-      }
 
-      // Master's Nuance
+      hetuSection.style.display = 'block';
+      document.getElementById('title-hetu').textContent = text.label_hetu_title;
+      hetuTable.style.display = 'table';
+      const hetuData = HETU_MAP[currentLang][dayElement];
+      document.getElementById('hetu-numbers').textContent = hetuData.numbers;
+      document.getElementById('hetu-colors').textContent = hetuData.colors;
+      document.getElementById('hetu-direction').textContent = hetuData.direction;
+      // Add context below
+      const contextDesc = document.createElement('p');
+      contextDesc.id = 'hetu-balanced-desc';
+      contextDesc.style.fontSize = '0.75rem';
+      contextDesc.style.opacity = '0.7';
+      contextDesc.style.marginTop = '8px';
+      contextDesc.style.fontStyle = 'italic';
+      contextDesc.textContent = text.hetu_cultural_note;
+      hetuSection.appendChild(contextDesc);
+
+      // Nuance
       const nuance = document.getElementById('nuance-accordion');
       if (isUnknownTime) {
+        const s1 = Solar.fromYmdHms(solar.getYear(), solar.getMonth(), solar.getDay(), 0, 0, 0);
+        const ec1 = s1.getLunar().getEightChar();
+        const s2 = Solar.fromYmdHms(solar.getYear(), solar.getMonth(), solar.getDay(), 23, 1, 0);
+        const ec2 = s2.getLunar().getEightChar();
+        const fmt = (ec) => `${text.chart_year}: ${translatePillar(ec.getYear(), currentLang)} | ${text.chart_month}: ${translatePillar(ec.getMonth(), currentLang)} | ${text.chart_day}: ${translatePillar(ec.getDay(), currentLang)}`;
+        
+        let nuanceText = currentLang === 'en'
+          ? `${text.nuance_alt_no_jie}\n\n00:00 – 22:59: ${fmt(ec1)}\n23:00 – 23:59: ${fmt(ec2)}`
+          : `${text.nuance_alt_no_jie}\n\n00:00 – 22:59: ${fmt(ec1)}\n23:00 – 23:59: ${fmt(ec2)}`;
+        
+        // Also check for mid-day Jie (if the Jie is on this date, there may be 3 segments)
         const JIE = new Set(['立春','惊蛰','清明','立夏','芒种','小暑','立秋','白露','寒露','立冬','大雪','小寒']);
         const jqTable = lunar.getJieQiTable();
-        let jieOnDate = null;
         for (const [name, s] of Object.entries(jqTable)) {
           if (!JIE.has(name)) continue;
           if (s.getYear() === solar.getYear() && s.getMonth() === solar.getMonth() && s.getDay() === solar.getDay()) {
-            jieOnDate = { name, hour: s.getHour(), minute: s.getMinute() };
+            const hh = String(s.getHour()).padStart(2, '0');
+            const mm = String(s.getMinute()).padStart(2, '0');
+            const s2b = Solar.fromYmdHms(solar.getYear(), solar.getMonth(), solar.getDay(), s.getHour(), s.getMinute() + 1, 0);
+            const ec2b = s2b.getLunar().getEightChar();
+            nuanceText = currentLang === 'en'
+              ? `${text.nuance_alt_with_jie}\n\n00:00 – ${hh}:${mm} (before ${name}): ${fmt(ec1)}\n${hh}:${mm} – 22:59 (after ${name}): ${fmt(ec2b)}\n23:00 – 23:59: ${fmt(ec2)}`
+              : `${text.nuance_alt_with_jie}\n\n00:00 – ${hh}:${mm}（${name}前）: ${fmt(ec1)}\n${hh}:${mm} – 22:59（${name}后）: ${fmt(ec2b)}\n23:00 – 23:59: ${fmt(ec2)}`;
             break;
           }
         }
-
-        let nuanceText = "";
-        if (jieOnDate) {
-          const hh = String(jieOnDate.hour).padStart(2, '0');
-          const mm = String(jieOnDate.minute).padStart(2, '0');
-          const s1 = Solar.fromYmdHms(solar.getYear(), solar.getMonth(), solar.getDay(), 0, 0, 0);
-          const ec1 = s1.getLunar().getEightChar();
-          const s2 = Solar.fromYmdHms(solar.getYear(), solar.getMonth(), solar.getDay(), jieOnDate.hour, jieOnDate.minute + 1, 0);
-          const ec2 = s2.getLunar().getEightChar();
-          const s3 = Solar.fromYmdHms(solar.getYear(), solar.getMonth(), solar.getDay(), 23, 1, 0);
-          const ec3 = s3.getLunar().getEightChar();
-          const fmt = (ec) => `${text.chart_year}: ${translatePillar(ec.getYear(), currentLang)} | ${text.chart_month}: ${translatePillar(ec.getMonth(), currentLang)} | ${text.chart_day}: ${translatePillar(ec.getDay(), currentLang)}`;
-          nuanceText = currentLang === 'en'
-            ? `${text.nuance_alt_with_jie}\n\n00:00 – ${hh}:${mm} (before ${jieOnDate.name}): ${fmt(ec1)}\n${hh}:${mm} – 22:59 (after ${jieOnDate.name}): ${fmt(ec2)}\n23:00 – 23:59 (Zi Hour rollover): ${fmt(ec3)}`
-            : `${text.nuance_alt_with_jie}\n\n00:00 – ${hh}:${mm}（${jieOnDate.name}前）: ${fmt(ec1)}\n${hh}:${mm} – 22:59（${jieOnDate.name}后）: ${fmt(ec2)}\n23:00 – 23:59（子时翻篇）: ${fmt(ec3)}`;
-        } else {
-          const s1 = Solar.fromYmdHms(solar.getYear(), solar.getMonth(), solar.getDay(), 22, 59, 0);
-          const ec1 = s1.getLunar().getEightChar();
-          const s2 = Solar.fromYmdHms(solar.getYear(), solar.getMonth(), solar.getDay(), 23, 1, 0);
-          const ec2 = s2.getLunar().getEightChar();
-          const fmt = (ec) => `${text.chart_year}: ${translatePillar(ec.getYear(), currentLang)} | ${text.chart_month}: ${translatePillar(ec.getMonth(), currentLang)} | ${text.chart_day}: ${translatePillar(ec.getDay(), currentLang)}`;
-          nuanceText = currentLang === 'en'
-            ? `${text.nuance_alt_no_jie}\n\n00:00 – 22:59: ${fmt(ec1)}\n23:00 – 23:59: ${fmt(ec2)}`
-            : `${text.nuance_alt_no_jie}\n\n00:00 – 22:59: ${fmt(ec1)}\n23:00 – 23:59: ${fmt(ec2)}`;
-        }
+        
         document.getElementById('nuance-content').textContent = nuanceText;
         nuance.style.display = 'block';
       } else {
         nuance.style.display = 'none';
       }
 
-      // ANNUAL_2027 (new structure)
+      // Annual
       const annualData = ANNUAL_2027[currentLang][dayStemEn];
       if (annualData) {
         document.getElementById('result-annual-outlook').textContent = annualData.outlook;
@@ -912,20 +869,20 @@
         document.getElementById('result-annual-guidance').textContent = annualData.guidance;
       }
 
-      // Zodiac (all 12 now covered in data)
-      const zodiacBranch = ec.getYear()[1];
+      // Fix #2: Zodiac uses Lunar New Year, not Li Chun
+      const zodiacData = BaziCore.getZodiacYearBranch(solar, { Solar, Lunar });
       const ZODIAC_KEYS = {
         '子':'rat','丑':'ox','寅':'tiger','卯':'rabbit','辰':'dragon','巳':'snake',
         '午':'horse','未':'goat','申':'monkey','酉':'rooster','戌':'dog','亥':'pig'
       };
-      const zodiacKey = ZODIAC_KEYS[zodiacBranch];
-      const zodiacData = ZODIAC_PROFILES[currentLang][zodiacKey];
-      if (zodiacData) {
-        document.getElementById('result-zodiac').textContent = `${zodiacData.title} — ${zodiacData.relationship}. ${zodiacData.description}`;
+      const zodiacKey = ZODIAC_KEYS[zodiacData.branch];
+      const zodiacProfile = ZODIAC_PROFILES[currentLang][zodiacKey];
+      if (zodiacProfile) {
+        document.getElementById('result-zodiac').textContent = `${zodiacProfile.title} — ${zodiacProfile.relationship}. ${zodiacProfile.description}`;
       }
       document.getElementById('result-zodiac-disclaimer').textContent = text.zodiac_disclaimer || '';
 
-      // Five Life Areas (always all 5)
+      // Five Life Areas
       ['career','wealth','health','relationship','growth'].forEach(area => {
         const areaData = WISH_GUIDANCE[currentLang][area][dayStemEn];
         if (areaData) {
@@ -936,43 +893,28 @@
         }
       });
 
-      // Pick the blessing based on strength classification AND branch clashes
+      // Blessing
       let blessingKey = 'balanced';
-      if (classification === 'strong') {
-        blessingKey = 'strong';
-      } else if (classification === 'weak') {
-        blessingKey = 'weak';
-      } else if (classification === 'uncertain' || classification === 'balanced') {
-        blessingKey = 'balanced';
-      }
+      if (classification === 'strong') blessingKey = 'strong';
+      else if (classification === 'weak') blessingKey = 'weak';
+      else if (classification === 'uncertain' || classification === 'balanced') blessingKey = 'balanced';
       
-      // Override: if there's a branch clash with the year (Goat 未), use the transitional blessing
-      // The 2027 Goat clashes with Ox (丑). If the user's year branch is Ox, this is a clash year.
       const yearBranch = ec.getYear()[1];
-      const hasClashWithYear = (yearBranch === '丑'); // Ox clashes with Goat 2027
-      if (hasClashWithYear) {
-        blessingKey = 'transitional';
-      }
+      if (yearBranch === '丑') blessingKey = 'transitional';
       
       const blessing = MASTERS_BLESSINGS[currentLang][blessingKey];
       document.getElementById('result-blessing').textContent = blessing;
 
-      // Save state for copy/share
       window._lastFortune = {
-        chartStr,
-        dayMaster: profileData.title,
-        luck: document.getElementById('result-luck').textContent,
-        zodiac: zodiacData ? `${zodiacData.title} — ${zodiacData.relationship}` : '',
-        blessing,
-        annual: annualData,
-        areas: {}
+        chartStr, dayMaster: profileData.title, luck: document.getElementById('result-luck').textContent,
+        zodiac: zodiacProfile ? `${zodiacProfile.title} — ${zodiacProfile.relationship}` : '',
+        blessing, annual: annualData, areas: {}
       };
       ['career','wealth','health','relationship','growth'].forEach(area => {
         const areaData = WISH_GUIDANCE[currentLang][area][dayStemEn];
         if (areaData) window._lastFortune.areas[area] = { title: text[`title_${area}`], ...areaData };
       });
 
-      // Ceremony
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (prefersReduced) {
         goToScreen('screen-result');
@@ -988,9 +930,6 @@
       saveSession();
     }
 
-    // ============================================================
-    // Copy / Share / Save PNG — updated for new structure
-    // ============================================================
     function copyWhatsAppText() {
       if (!window._lastFortune) return;
       const f = window._lastFortune;
@@ -1005,7 +944,6 @@
       if (f.annual) {
         text += `\n2027 Annual Outlook:\n${f.annual.outlook}\n`;
       }
-      // Include the 5 life areas (summarized)
       if (f.areas) {
         Object.keys(f.areas).forEach(area => {
           text += `\n${f.areas[area].title}:\n${f.areas[area].outlook}\n`;
@@ -1060,7 +998,6 @@
       }
     }
 
-    // PWA
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       _deferredPrompt = e;
@@ -1080,7 +1017,6 @@
       });
     }
 
-    // Init
     window.addEventListener('DOMContentLoaded', () => {
       populateDates();
       populateTime();
@@ -1106,7 +1042,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v19').then((cache) => {
+          caches.open('cny2027-bazi-cache-v22').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
