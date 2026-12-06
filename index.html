@@ -220,7 +220,8 @@
         
         <!-- Luck Pillar -->
         <div class="sub-label">2027 Luck Pillar</div>
-        <p id="result-luck" style="font-size: 0.95rem; color: var(--ivory); margin-bottom: 12px;">(Luck Pillar)</p>
+        <p id="result-luck" style="font-size: 0.95rem; color: var(--ivory); margin-bottom: 4px;">(Luck Pillar)</p>
+        <p id="result-luck-note" style="font-size: 0.75rem; opacity: 0.6; font-style: italic; margin-bottom: 12px;"></p>
         
         <!-- He Tu cultural associations (only when Strong or Weak) -->
         <div id="hetu-section" style="display: none;">
@@ -817,6 +818,9 @@
       } else {
         luckEl.textContent = text.luck_suppressed || luckData.message || '';
       }
+      document.getElementById('result-luck-note').textContent = currentLang === 'en'
+      ? 'The Luck Pillar reading is a traditional illustration based on the "3 days = 1 year" ratio. It is provisional and has not been independently verified against an external BaZi reference.'
+      : '大运解读基于「三日折一年」的传统比例，为暂定版本，尚未经过独立的外部八字参考验证。';
 
       // He Tu table
       const hetuSection = document.getElementById('hetu-section');
@@ -1102,7 +1106,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v18').then((cache) => {
+          caches.open('cny2027-bazi-cache-v19').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
