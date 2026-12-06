@@ -79,6 +79,7 @@ const UI_TEXT = {
     luck_ok: "Your current 2027 Luck Pillar is",
     luck_transition: "A Luck Pillar transition occurs in",
     luck_suppressed: "Luck Pillar forecast is provisional and will be enhanced in a future version.",
+    luck_unknown_time_note: "Birth time unknown — Luck Pillar is a range and cannot be calculated reliably.",
     // Zodiac disclaimer
     zodiac_disclaimer: "The Zodiac forecast is a broad annual overview based on your birth-year branch. Your full BaZi chart provides additional context."
   },
@@ -152,6 +153,7 @@ const UI_TEXT = {
     luck_ok: "您 2027 年的大运为",
     luck_transition: "大运交接发生于",
     luck_suppressed: "大运预测为暂定版本，未来版本将进一步优化。",
+    luck_unknown_time_note: "出生时辰未知 — 大运为一个区间，无法可靠计算。",    
     zodiac_disclaimer: "生肖运势为基于出生年地支的年度概览。完整八字命盘提供更多背景信息。"
   }
 };
