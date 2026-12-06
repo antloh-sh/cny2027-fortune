@@ -538,70 +538,70 @@ const ANNUAL_2027 = {
   en: {
     jia: {
       tenGod: "Hurting Officer",
-      outlook: "The 2027 Ding Fire meets your Jia Wood Day Master as the Hurting Officer. This is a year when your ideas want to be voiced — and heard. Expect a stronger pull toward independence, originality, and questioning the way things have always been done.",
+      outlook: "In traditional BaZi, the 2027 Ding Fire meets a Jia Wood Day Master as the Hurting Officer — an influence associated with independent thinking, creative self-expression, and a willingness to challenge existing structures. You may find yourself more inclined to voice opinions and pursue work on your own terms. Whether this feels liberating or friction-prone depends on the rest of your chart.",
       opportunities: "Creative expression and independent thinking are highlighted.",
       cautions: "The urge to reform can ruffle feathers.",
       guidance: "Express ideas clearly and listen as much as you speak."
     },
     yi: {
       tenGod: "Eating God",
-      outlook: "The 2027 Ding Fire meets your Yi Wood Day Master as the Eating God. This is a warm, supportive year — one where you can enjoy what you do without needing to fight for it. Steady output tends to be rewarded.",
+      outlook: "In traditional BaZi, the 2027 Ding Fire meets a Yi Wood Day Master as the Eating God — an influence associated with creativity, ease, and steady output. Some Yi Wood charts experience this as a supportive, pleasant year; others may find it tempts complacency. Balance depends on the full chart.",
       opportunities: "Skills deepen naturally; effort feels lighter.",
       cautions: "Comfort can slip into complacency.",
       guidance: "Take on one challenge beyond your current comfort zone."
     },
     bing: {
       tenGod: "Rob Wealth",
-      outlook: "The 2027 Ding Fire meets your Bing Fire Day Master as Rob Wealth. Peer relationships and shared resources take center stage this year — sometimes fruitfully, sometimes competitively. Collaboration is powerful, but terms must be clear.",
+      outlook: "In traditional BaZi, the 2027 Ding Fire meets a Bing Fire Day Master as Rob Wealth — an influence associated with peer dynamics, shared resources, and energetic competition. This can be collaborative or financially challenging depending on how the chart handles shared energy.",
       opportunities: "Team-based work and joint ventures are energized.",
       cautions: "Financial competition is a real theme.",
       guidance: "Formalize shared arrangements in writing before starting."
     },
     ding: {
       tenGod: "Friend",
-      outlook: "The 2027 Ding Fire meets your Ding Fire Day Master as a Friend. This is a year of self-reliance and personal initiative — you can make meaningful progress on your own terms, without heavy external friction.",
+      outlook: "In traditional BaZi, the 2027 Ding Fire meets a Ding Fire Day Master as a Friend — an influence associated with self-reliance, personal initiative, and standing your ground alongside supportive equals. Charts that benefit from independence tend to find this year constructive.",
       opportunities: "Independent projects move forward.",
       cautions: "Independence can slide into isolation.",
       guidance: "Own your direction while inviting trusted input."
     },
     wu: {
       tenGod: "Direct Resource",
-      outlook: "The 2027 Ding Fire meets your Wu Earth Day Master as Direct Resource. This is one of the most supportive annual influences in traditional BaZi — a year of steady learning, growth, and reliable backing from mentors, institutions, or inner resilience.",
+      outlook: "In traditional BaZi, the 2027 Ding Fire meets a Wu Earth Day Master as Direct Resource — one of the more supportive annual influences, associated with learning, mentorship, and building strong foundations. Strong charts may find it too comfortable; weak charts may benefit enormously.",
       opportunities: "Formal study, credentials, and mentorship are favored.",
       cautions: "Over-focus on preparation can delay action.",
       guidance: "Apply what you learn as you learn it."
     },
     ji: {
       tenGod: "Indirect Resource",
-      outlook: "The 2027 Ding Fire meets your Ji Earth Day Master as Indirect Resource. This is a quieter, more intuitive year — one where insights arrive unexpectedly and self-directed learning outweighs formal instruction.",
+      outlook: "In traditional BaZi, the 2027 Ding Fire meets a Ji Earth Day Master as Indirect Resource — an influence associated with unconventional wisdom, sudden insight, and self-directed learning. This tends to be a quieter, more intuitive year than Direct Resource.",
       opportunities: "Exploration and introspection deepen.",
       cautions: "Scattered curiosity can become unfocused.",
       guidance: "Commit to one unconventional path for at least six months."
     },
     geng: {
       tenGod: "Direct Officer",
-      outlook: "The 2027 Ding Fire meets your Geng Metal Day Master as Direct Officer. This is a career-forward year — one where responsibility, recognition, and legitimate authority are all highlighted. Your competence is more likely to be seen and rewarded.",
+      outlook: "In traditional BaZi, the 2027 Ding Fire meets a Geng Metal Day Master as Direct Officer — an influence associated with career advancement, legitimate authority, and structured responsibility. Strong charts may find this year rewarding; weaker charts may find it demanding.",
       opportunities: "Career advancement and formal recognition are favored.",
       cautions: "Pressure and perfectionism are real risks.",
       guidance: "Accept one stretch responsibility while protecting your recovery."
     },
     xin: {
       tenGod: "Seven Killings",
-      outlook: "The 2027 Ding Fire meets your Xin Metal Day Master as Seven Killings. This is an intense, high-stakes year — one where challenges come quickly and resilience is tested. It's not a gentle year, but it can be a defining one.",
+      outlook: "In traditional BaZi, the 2027 Ding Fire meets a Xin Metal Day Master as Seven Killings — an influence associated with pressure, challenges, and the opportunity to prove resilience. Some charts channel this into breakthrough; others may find it genuinely taxing. Context matters.",
       opportunities: "Breakthroughs are possible under pressure.",
       cautions: "Burnout is a real risk if battles multiply.",
       guidance: "Choose two hard things, not ten. Delegate the rest."
     },
     ren: {
       tenGod: "Direct Wealth",
-      outlook: "The 2027 Ding Fire meets your Ren Water Day Master as Direct Wealth. This is traditionally one of the most wealth-supportive annual influences — a year when steady effort, fair dealing, and long-term planning pay off.",
+      outlook: "In traditional BaZi, the 2027 Ding Fire meets a Ren Water Day Master as Direct Wealth — an influence traditionally associated with steady income, practical results, and long-term financial planning. Whether this manifests as financial gain depends on whether the chart can comfortably manage Wealth.",
       opportunities: "Stable income and financial planning are favored.",
       cautions: "Over-attachment to money can strain what matters more.",
       guidance: "Set one clear financial goal and automate its progress."
     },
     gui: {
       tenGod: "Indirect Wealth",
-      outlook: "The 2027 Ding Fire meets your Gui Water Day Master as Indirect Wealth. This is a dynamic year — one where opportunities appear unexpectedly and both gains and losses can arrive with little warning. Flexibility matters more than fixed plans.",
+      outlook: "In traditional BaZi, the 2027 Ding Fire meets a Gui Water Day Master as Indirect Wealth — an influence associated with business ventures, opportunities, and unexpected financial openings. This tends to be more volatile than Direct Wealth — more dynamic, less guaranteed.",
       opportunities: "Entrepreneurial and opportunistic openings appear.",
       cautions: "Volatility is the price of opportunity.",
       guidance: "Invest with a fixed risk budget; bank wins before reinvesting."
@@ -610,70 +610,70 @@ const ANNUAL_2027 = {
   zh: {
     jia: {
       tenGod: "伤官",
-      outlook: "2027 年丁火与您的甲木日主相会，为「伤官」。这一年您的想法渴望被表达、被听见。您会感到更强烈的独立倾向、原创冲动，以及质疑既有做法的愿望。",
+      outlook: "传统八字中，2027 年丁火与您的甲木日主相会，为「伤官」。这通常与独立思考、创造性自我表达，以及挑战既有结构的愿望相关。您可能会发现自己更倾向于表达观点，按自己的方式工作。这究竟带来解放感还是摩擦，取决于您命局的其他因素。",
       opportunities: "创意表达与独立思考受到突出。",
       cautions: "渴望改革容易引起摩擦。",
       guidance: "清晰表达想法，同时倾听不少于表达。"
     },
     yi: {
       tenGod: "食神",
-      outlook: "2027 年丁火与您的乙木日主相会，为「食神」。这是温和、支持性的一年——您可以享受所做之事，而无需过度挣扎。稳定的产出通常能获得回报。",
+      outlook: "传统八字中，2027 年丁火与您的乙木日主相会，为「食神」。这通常与创造力、轻松与稳定的产出相关。有些乙木命局会体验到这是支持性与愉悦的一年；有些则可能感到容易陷入自满。平衡取决于完整命局。",
       opportunities: "技能自然深化，努力感觉更轻松。",
       cautions: "舒适容易滑向自满。",
       guidance: "主动接受一个超出舒适区的挑战。"
     },
     bing: {
       tenGod: "劫财",
-      outlook: "2027 年丁火与您的丙火日主相会，为「劫财」。同辈关系与共享资源成为本年度焦点——有时丰硕，有时竞争。协作力量强大，但条款必须清晰。",
+      outlook: "传统八字中，2027 年丁火与您的丙火日主相会，为「劫财」。这通常与同辈动态、共享资源与充满活力的竞争相关。这究竟是协作性还是财务压力，取决于命局如何处理共享的能量。",
       opportunities: "团队工作与合资项目被激活。",
       cautions: "财务竞争是本年度的真实主题。",
       guidance: "启动任何共享安排前，务必书面明确条款。"
     },
     ding: {
       tenGod: "比肩",
-      outlook: "2027 年丁火与您的丁火日主相会，为「比肩」。这是自立与个人主动性的一年——您可以在较少外部摩擦的情况下，按自己的方式取得有意义的进展。",
+      outlook: "传统八字中，2027 年丁火与您的丁火日主相会，为「比肩」。这通常与自立、个人主动性与与同辈并肩而立相关。从独立中受益的命局往往觉得这一年富有建设性。",
       opportunities: "独立项目得以推进。",
       cautions: "独立可能滑入孤立。",
       guidance: "拥有您的方向，同时邀请值得信赖的意见。"
     },
     wu: {
       tenGod: "正印",
-      outlook: "2027 年丁火与您的戊土日主相会，为「正印」。这是传统八字中最具支持性的年度影响之一——学习、成长与来自导师、机构或内在韧性的可靠支撑的一年。",
+      outlook: "传统八字中，2027 年丁火与您的戊土日主相会，为「正印」。这是较具支持性的年度影响之一，与学习、导师指导与建立坚实基础相关。身强的命局可能觉得太舒适，身弱的命局则可能受益极大。",
       opportunities: "正式学习、资格认证与导师指导被青睐。",
       cautions: "过度专注于准备可能延迟行动。",
       guidance: "边学边用，学习的同时付诸实践。"
     },
     ji: {
       tenGod: "偏印",
-      outlook: "2027 年丁火与您的己土日主相会，为「偏印」。这是更安静、更凭直觉的一年——洞见会在不经意间出现，自我导向的学习胜过正式指导。",
+      outlook: "传统八字中，2027 年丁火与您的己土日主相会，为「偏印」。这通常与非传统的智慧、突如其来的灵感与自主学习相关。这往往比正印更安静、更凭直觉。",
       opportunities: "探索与内省加深。",
       cautions: "分散的好奇心可能变得不专注。",
       guidance: "承诺一条非传统路径，至少坚持六个月。"
     },
     geng: {
       tenGod: "正官",
-      outlook: "2027 年丁火与您的庚金日主相会，为「正官」。这是事业为先的一年——责任、认可与正当权威都受到突出。您的能力更有可能被看见并得到回报。",
+      outlook: "传统八字中，2027 年丁火与您的庚金日主相会，为「正官」。这通常与事业晋升、正当权威与结构化的责任相关。身强的命局可能觉得这一年收获颇丰；身弱的命局则可能感到压力较大。",
       opportunities: "事业晋升与正式认可被青睐。",
       cautions: "压力与完美主义是真实风险。",
       guidance: "接受一个拓展性的责任，同时保护您的恢复时间。"
     },
     xin: {
       tenGod: "七杀",
-      outlook: "2027 年丁火与您的辛金日主相会，为「七杀」。这是紧张、高风险的一年——挑战来得迅速，韧性受到考验。这不是温和之年，但可能成为定义性的一年。",
+      outlook: "传统八字中，2027 年丁火与您的辛金日主相会，为「七杀」。这通常与压力、挑战及证明韧性的机会相关。有些命局会将其转化为突破；有些则可能感到相当吃力。背景很重要。",
       opportunities: "压力之下也可能出现突破。",
       cautions: "若战斗不断累积，疲劳过度是真实风险。",
       guidance: "选择两件难事，而非十件。其余交托他人。"
     },
     ren: {
       tenGod: "正财",
-      outlook: "2027 年丁火与您的壬水日主相会，为「正财」。这是传统上最具财富支持性的年度影响之一——稳定努力、公平交易与长期规划在这一年会有所回报。",
+      outlook: "传统八字中，2027 年丁火与您的壬水日主相会，为「正财」。传统上与稳定收入、实际成果与长期财务规划相关。这是否会表现为财务收益，取决于命局是否能舒适地驾驭财星。",
       opportunities: "稳定收入与财务规划被青睐。",
       cautions: "对财富的过度执着可能伤害更重要之事。",
       guidance: "设定一个明确的财务目标，并使其进展自动化。"
     },
     gui: {
       tenGod: "偏财",
-      outlook: "2027 年丁火与您的癸水日主相会，为「偏财」。这是动态的一年——机遇不期而至，得失皆可能在毫无预警的情况下到来。灵活性比固定计划更重要。",
+      outlook: "传统八字中，2027 年丁火与您的癸水日主相会，为「偏财」。这通常与商业投资、机遇与意外的财务开端相关。这往往比正财更具波动性——更动态，更少保证。",
       opportunities: "创业与机会性的开端出现。",
       cautions: "波动性是机遇的代价。",
       guidance: "以固定风险预算进行投资；所得先入袋，再考虑再投。"
