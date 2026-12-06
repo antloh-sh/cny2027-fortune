@@ -729,16 +729,16 @@
 
       const yStr = translatePillar(ec.getYear(), currentLang);
       const mStr = translatePillar(ec.getMonth(), currentLang);
-      const dStr = translatePillar(ec.getDay(), currentLang);
+      const dStr = translatePillar(ec.getDayExact(), currentLang);
       const hStr = isUnknownTime ? text.unknown : translatePillar(ec.getTime(), currentLang);
       const chartStr = `${text.chart_year}: ${yStr} | ${text.chart_month}: ${mStr} | ${text.chart_day}: ${dStr} | ${text.chart_hour}: ${hStr}`;
       document.getElementById('result-chart').textContent = chartStr;
 
-      const pillars = { year: ec.getYear(), month: ec.getMonth(), day: ec.getDay(), hour: isUnknownTime ? null : ec.getTime() };
-      const scoreResult = BaziCore.StrengthScorer.score(pillars, ec.getDay()[0]);
+      const pillars = { year: ec.getYear(), month: ec.getMonth(), day: ec.getDayExact(), hour: isUnknownTime ? null : ec.getTime() };
+      const scoreResult = BaziCore.StrengthScorer.score(pillars, ec.getDayExact()[0]);
       const classification = BaziCore.StrengthScorer.classify(scoreResult.norm, !isUnknownTime);
       
-      const dayStemZh = ec.getDay()[0];
+      const yearBranch = ec.getYear()[1];
       const dayElement = BaziCore.STEM_ELEMENT[dayStemZh];
       const STEM_TO_PINYIN = { '甲': 'jia', '乙': 'yi', '丙': 'bing', '丁': 'ding', '戊': 'wu', '己': 'ji', '庚': 'geng', '辛': 'xin', '壬': 'ren', '癸': 'gui' };
       const dayStemEn = STEM_TO_PINYIN[dayStemZh];
@@ -1076,7 +1076,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v29').then((cache) => {
+          caches.open('cny2027-bazi-cache-v30').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
