@@ -932,8 +932,25 @@
         }
       });
 
-      // Blessing
-      const blessing = MASTERS_BLESSINGS[currentLang].ding_wei;
+      // Pick the blessing based on strength classification AND branch clashes
+      let blessingKey = 'balanced';
+      if (classification === 'strong') {
+        blessingKey = 'strong';
+      } else if (classification === 'weak') {
+        blessingKey = 'weak';
+      } else if (classification === 'uncertain' || classification === 'balanced') {
+        blessingKey = 'balanced';
+      }
+      
+      // Override: if there's a branch clash with the year (Goat 未), use the transitional blessing
+      // The 2027 Goat clashes with Ox (丑). If the user's year branch is Ox, this is a clash year.
+      const yearBranch = ec.getYear()[1];
+      const hasClashWithYear = (yearBranch === '丑'); // Ox clashes with Goat 2027
+      if (hasClashWithYear) {
+        blessingKey = 'transitional';
+      }
+      
+      const blessing = MASTERS_BLESSINGS[currentLang][blessingKey];
       document.getElementById('result-blessing').textContent = blessing;
 
       // Save state for copy/share
@@ -1085,7 +1102,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v17').then((cache) => {
+          caches.open('cny2027-bazi-cache-v18').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
