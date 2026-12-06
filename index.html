@@ -106,7 +106,7 @@
     <button id="btn-install-pwa" onclick="installPWA()" style="display:none; background: transparent; color: var(--gold); border: 1px solid var(--gold); margin-top: 10px; font-size: 0.95rem;">Save App to Home Screen</button>
   </div>
 
-  <!-- SCREEN 2: Input Form (4 questions only) -->
+  <!-- SCREEN 2: Input Form -->
   <div id="screen-input" class="screen" style="position: relative; z-index: 10;">
     <h2 id="input-title">Enter Your Birth Details</h2>
     
@@ -232,6 +232,12 @@
 
       <div class="section-block">
         <h3 id="title-annual" style="color: var(--gold); margin-top: 0;">2027 Annual Outlook</h3>
+        
+        <!-- Branch Interaction Box -->
+        <div id="result-branch-interaction" style="display: none; background: rgba(232,192,122,0.1); border-left: 3px solid var(--gold); padding: 10px; margin-bottom: 15px; border-radius: 4px;">
+          <div id="branch-list"></div>
+        </div>
+
         <p id="result-annual-outlook" class="sub-text">(Outlook)</p>
         <div class="sub-label" id="label-annual-opportunities">Opportunities</div>
         <p id="result-annual-opportunities" class="sub-text">(Opportunities)</p>
@@ -359,9 +365,6 @@
     const LUNAR_MONTH_EN = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'];
     const LUNAR_MONTH_ZH = ['', '正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
 
-    // ============================================================
-    // Session persistence
-    // ============================================================
     function saveSession() {
       const data = {
         year: document.getElementById('input-year').value,
@@ -423,9 +426,6 @@
       return `${STEM_EN[pillarStr[0]] || pillarStr[0]} ${BRANCH_EN[pillarStr[1]] || pillarStr[1]}`;
     }
 
-    // ============================================================
-    // Language
-    // ============================================================
     function setLanguage(lang) {
       currentLang = lang;
       document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
@@ -693,9 +693,6 @@
       });
     }
 
-    // ============================================================
-    // Generate Fortune (Corrected)
-    // ============================================================
     function generateFortune() {
       const text = UI_TEXT[currentLang];
       const isUnknownTime = document.getElementById('input-unknown-time').checked;
@@ -719,7 +716,6 @@
         solar = Solar.fromYmdHms(year, month, day, h, m, 0);
       }
       
-      // Fix #1: If unknown time, use 00:00 of the same date (longest-window start) instead of noon.
       if (isUnknownTime) {
         solar = Solar.fromYmdHms(year, month, day, 0, 0, 0);
       }
@@ -770,7 +766,6 @@
         uncertainNoteEl.style.display = 'none';
       }
 
-      // Luck Pillar
       const gender = document.getElementById('input-gender').value;
       const luckData = BaziCore.getLuckPillars(solar, gender, { Solar, Lunar }, isUnknownTime);
       
@@ -801,7 +796,6 @@
         ? 'The Luck Pillar reading is a traditional illustration. It has not been independently verified.'
         : '大运解读为传统示意，尚未经过独立外部验证。';
 
-      // Fix #4: Remove personalised balancing element. Show Day Master element as cultural context.
       const hetuSection = document.getElementById('hetu-section');
       const hetuTable = document.getElementById('hetu-table');
       const existingDesc = document.getElementById('hetu-balanced-desc');
@@ -814,7 +808,7 @@
       document.getElementById('hetu-numbers').textContent = hetuData.numbers;
       document.getElementById('hetu-colors').textContent = hetuData.colors;
       document.getElementById('hetu-direction').textContent = hetuData.direction;
-      // Add context below
+      
       const contextDesc = document.createElement('p');
       contextDesc.id = 'hetu-balanced-desc';
       contextDesc.style.fontSize = '0.75rem';
@@ -824,7 +818,6 @@
       contextDesc.textContent = text.hetu_cultural_note;
       hetuSection.appendChild(contextDesc);
 
-      // Nuance
       const nuance = document.getElementById('nuance-accordion');
       if (isUnknownTime) {
         const s1 = Solar.fromYmdHms(solar.getYear(), solar.getMonth(), solar.getDay(), 0, 0, 0);
@@ -837,7 +830,6 @@
           ? `${text.nuance_alt_no_jie}\n\n00:00 – 22:59: ${fmt(ec1)}\n23:00 – 23:59: ${fmt(ec2)}`
           : `${text.nuance_alt_no_jie}\n\n00:00 – 22:59: ${fmt(ec1)}\n23:00 – 23:59: ${fmt(ec2)}`;
         
-        // Also check for mid-day Jie (if the Jie is on this date, there may be 3 segments)
         const JIE = new Set(['立春','惊蛰','清明','立夏','芒种','小暑','立秋','白露','寒露','立冬','大雪','小寒']);
         const jqTable = lunar.getJieQiTable();
         for (const [name, s] of Object.entries(jqTable)) {
@@ -860,7 +852,57 @@
         nuance.style.display = 'none';
       }
 
-      // Annual
+      const interactions = [];
+      if (ec.getYear()[1] === '未') {
+        interactions.push('same_year');
+      }
+
+      const foundInteractions = new Set();
+      const branchesToCheck = [ec.getDay()[1], ec.getMonth()[1], ec.getYear()[1]];
+      let hasSpecialInteraction = false;
+      
+      for (const branch of branchesToCheck) {
+        if (branch === '丑') { foundInteractions.add('clash'); hasSpecialInteraction = true; }
+        if (branch === '午') { foundInteractions.add('harmony'); hasSpecialInteraction = true; }
+        if (branch === '子') { foundInteractions.add('harm'); hasSpecialInteraction = true; }
+        if (branch === '戌') { foundInteractions.add('punishment'); hasSpecialInteraction = true; }
+        if (branch === '卯' || branch === '亥') { foundInteractions.add('partial_harmony'); hasSpecialInteraction = true; }
+      }
+
+      foundInteractions.forEach(key => interactions.push(key));
+
+      if (!hasSpecialInteraction && !interactions.includes('same_year')) {
+        interactions.push('neutral');
+      }
+
+      const branchBox = document.getElementById('result-branch-interaction');
+      const branchList = document.getElementById('branch-list');
+      
+      if (interactions.length > 0) {
+        branchList.innerHTML = '';
+        interactions.forEach(key => {
+          const data = BRANCH_INTERACTIONS[currentLang][key];
+          if (data) {
+            const h4 = document.createElement('h4');
+            h4.style.color = 'var(--gold)';
+            h4.style.margin = '10px 0 5px 0';
+            h4.style.fontSize = '0.95rem';
+            h4.textContent = data.title;
+            
+            const p = document.createElement('p');
+            p.style.fontSize = '0.9rem';
+            p.style.margin = '0 0 10px 0';
+            p.textContent = data.text;
+            
+            branchList.appendChild(h4);
+            branchList.appendChild(p);
+          }
+        });
+        branchBox.style.display = 'block';
+      } else {
+        branchBox.style.display = 'none';
+      }
+
       const annualData = ANNUAL_2027[currentLang][dayStemEn];
       if (annualData) {
         document.getElementById('result-annual-outlook').textContent = annualData.outlook;
@@ -869,7 +911,6 @@
         document.getElementById('result-annual-guidance').textContent = annualData.guidance;
       }
 
-      // Fix #2: Zodiac uses Lunar New Year, not Li Chun
       const zodiacData = BaziCore.getZodiacYearBranch(solar, { Solar, Lunar });
       const ZODIAC_KEYS = {
         '子':'rat','丑':'ox','寅':'tiger','卯':'rabbit','辰':'dragon','巳':'snake',
@@ -882,7 +923,6 @@
       }
       document.getElementById('result-zodiac-disclaimer').textContent = text.zodiac_disclaimer || '';
 
-      // Five Life Areas
       ['career','wealth','health','relationship','growth'].forEach(area => {
         const areaData = WISH_GUIDANCE[currentLang][area][dayStemEn];
         if (areaData) {
@@ -893,7 +933,6 @@
         }
       });
 
-      // Blessing
       let blessingKey = 'balanced';
       if (classification === 'strong') blessingKey = 'strong';
       else if (classification === 'weak') blessingKey = 'weak';
@@ -1042,7 +1081,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v22').then((cache) => {
+          caches.open('cny2027-bazi-cache-v24').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
