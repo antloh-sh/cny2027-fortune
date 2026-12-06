@@ -753,8 +753,14 @@
       const classification = BaziCore.StrengthScorer.classify(scoreResult.norm, !isUnknownTime);
       
       const dayStemZh = ec.getDay()[0];
-      const dayStemEn = STEM_EN[dayStemZh].split(' ')[1].toLowerCase();
       const dayElement = BaziCore.STEM_ELEMENT[dayStemZh];
+      
+      // Map Chinese stem → pinyin used in BAZI_PROFILES keys
+      const STEM_TO_PINYIN = {
+        '甲': 'jia', '乙': 'yi', '丙': 'bing', '丁': 'ding', '戊': 'wu',
+        '己': 'ji', '庚': 'geng', '辛': 'xin', '壬': 'ren', '癸': 'gui'
+      };
+      const dayStemEn = STEM_TO_PINYIN[dayStemZh];
       
       // Map classification to profile key
       let stateKey = 'bal';
@@ -764,7 +770,13 @@
       else stateKey = 'bal';
       
       const profileKey = `${dayStemEn}_${stateKey}`;
-      const profileData = BAZI_PROFILES[currentLang][profileKey] || BAZI_PROFILES[currentLang][`${dayStemEn}_bal`];
+      const profileData =
+        BAZI_PROFILES[currentLang][profileKey] ||
+        BAZI_PROFILES[currentLang][`${dayStemEn}_bal`] ||
+        BAZI_PROFILES[currentLang][`${dayStemEn}_weak`] ||
+        BAZI_PROFILES[currentLang][`${dayStemEn}_strong`] ||
+        { title: "Your Day Master", essence: "", description: "Your chart data is being calculated. Please try again." };
+      
       
       // Populate Overview section
       document.getElementById('result-strength').textContent = profileData.title;
@@ -1075,7 +1087,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v14').then((cache) => {
+          caches.open('cny2027-bazi-cache-v15').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
