@@ -247,10 +247,13 @@
         <p id="result-annual-guidance" class="sub-text">(Guidance)</p>
       </div>
 
-      <div class="section-block">
+      <div class="section-block" style="background: rgba(0,0,0,0.15); padding: 15px; border-radius: 6px; border-left: 3px solid rgba(232,192,122,0.5);">
         <h3 id="title-zodiac" style="color: var(--gold); margin-top: 0;">Zodiac Outlook</h3>
+        <p style="font-size: 0.8rem; opacity: 0.7; font-style: italic; margin-bottom: 12px;">
+          <span id="zodiac-broad-label">Broad annual overview based on your birth-year animal — not a personalized BaZi reading.</span>
+        </p>
         <p id="result-zodiac" class="sub-text">(Zodiac)</p>
-        <p id="result-zodiac-disclaimer" style="font-size: 0.8rem; opacity: 0.7; font-style: italic; margin-top: 8px;"></p>
+        <p id="result-zodiac-disclaimer" style="font-size: 0.75rem; opacity: 0.6; font-style: italic; margin-top: 8px;"></p>
       </div>
 
       <div class="section-block">
@@ -466,6 +469,7 @@
         'label-day-master-essence': text.label_day_master_essence,
         'title-annual': text.title_annual,
         'title-zodiac': text.title_zodiac,
+        'zodiac-broad-label': text.zodiac_broad_label,        
         'title-life-areas': lang === 'en' ? 'Your 2027 Life Areas' : '2027 年生活领域',
         'title-career': text.title_career,
         'title-wealth': text.title_wealth,
@@ -1072,7 +1076,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v25').then((cache) => {
+          caches.open('cny2027-bazi-cache-v26').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
