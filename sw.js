@@ -1,12 +1,15 @@
-const CACHE_NAME = 'cny2027-bazi-cache-v32';
+const CACHE_NAME = 'cny2027-bazi-cache-v33';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './lib/lunar.min.js',
+  './lib/bazi-core.js',
   './lib/html2canvas.min.js',
   './data/forecasts.js',
   './data/cities.js',
+  './assets/master-idle.webp',
+  './assets/master-divining.webp',
   './assets/icon.svg'
 ];
 
