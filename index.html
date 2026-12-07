@@ -135,6 +135,16 @@
       border-radius: 4px;
       margin-bottom: 10px;
     }
+    .interaction-scope-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--gold);
+      background: rgba(232,192,122,0.14);
+      border: 1px solid rgba(232,192,122,0.45);
+      border-radius: 4px;
+      padding: 2px 7px;
+      margin-bottom: 5px;
+    }
     
     @media (prefers-reduced-motion: reduce) {
       .character-img { animation: none; }
@@ -517,8 +527,6 @@
           ? chartList[0]._meta.tstOffsetSec
           : computeTstOffsetSecForDate(dateContextSolar, city, useTST, historicalOffsetMinutes);
 
-        // Convert the Li Chun instant into the same local clock-time seconds (0..86400) used by unknownCharts[].intervals.
-        // In getUnknownTimeCharts, a local second S maps to solar instant localStartMs + S*1000 + tstOffsetSec*1000.
         const liChunUtcMs = Date.UTC(
           liChunSolar.getYear(),
           liChunSolar.getMonth() - 1,
@@ -577,6 +585,30 @@
         classifications,
         classificationConsistent
       };
+    }
+
+    function evaluateChartBranchInteractions(chartBranches) {
+      const branches = Array.isArray(chartBranches) ? chartBranches.filter(Boolean) : [];
+      const keys = [];
+      if (branches.includes('未')) {
+        keys.push('same_year');
+      }
+
+      const special = new Set();
+      let hasSpecial = false;
+      for (const branch of branches) {
+        if (branch === '丑') { special.add('clash'); hasSpecial = true; }
+        if (branch === '午') { special.add('harmony'); hasSpecial = true; }
+        if (branch === '子') { special.add('harm'); hasSpecial = true; }
+        if (branch === '戌') { special.add('punishment'); hasSpecial = true; }
+        if (branch === '卯' || branch === '亥') { special.add('partial_harmony'); hasSpecial = true; }
+      }
+      special.forEach(k => keys.push(k));
+
+      if (!hasSpecial && !keys.includes('same_year')) {
+        keys.push('neutral');
+      }
+      return keys;
     }
 
     function saveSession() {
@@ -1270,36 +1302,55 @@
         nuance.style.display = 'none';
       }
 
-      const candidateBranches = (isUnknownTime && Array.isArray(chartList) && chartList.length > 0)
-        ? [...new Set(chartList.flatMap(c => [c.day[1], c.month[1], c.year[1]]).filter(Boolean))]
-        : [ec.getDay()[1], ec.getMonth()[1], ec.getYear()[1]];
+      // Evaluate branch interactions per complete candidate chart when time is unknown;
+      // never combine branches across mutually exclusive candidate charts.
+      const interactionItems = [];
+      if (!isUnknownTime) {
+        const knownBranches = [ec.getDay()[1], ec.getMonth()[1], ec.getYear()[1]].filter(Boolean);
+        evaluateChartBranchInteractions(knownBranches).forEach(key => {
+          interactionItems.push({ key, scopeBadge: null });
+        });
+      } else {
+        const perChartKeySets = chartList.map(c =>
+          evaluateChartBranchInteractions([c.day[1], c.month[1], c.year[1]])
+        );
+        const totalCharts = perChartKeySets.length;
+        const orderedKeys = [];
+        const keyCounts = new Map();
 
-      const interactions = [];
-      if (candidateBranches.includes('未')) {
-        interactions.push('same_year');
-      }
+        perChartKeySets.forEach(keys => {
+          const uniqueInChart = [...new Set(keys)];
+          uniqueInChart.forEach(k => {
+            if (!orderedKeys.includes(k)) orderedKeys.push(k);
+            keyCounts.set(k, (keyCounts.get(k) || 0) + 1);
+          });
+        });
 
-      const foundInteractions = new Set();
-      let hasSpecialInteraction = false;
-      
-      for (const branch of candidateBranches) {
-        if (branch === '丑') { foundInteractions.add('clash'); hasSpecialInteraction = true; }
-        if (branch === '午') { foundInteractions.add('harmony'); hasSpecialInteraction = true; }
-        if (branch === '子') { foundInteractions.add('harm'); hasSpecialInteraction = true; }
-        if (branch === '戌') { foundInteractions.add('punishment'); hasSpecialInteraction = true; }
-        if (branch === '卯' || branch === '亥') { foundInteractions.add('partial_harmony'); hasSpecialInteraction = true; }
-      }
-
-      foundInteractions.forEach(key => interactions.push(key));
-
-      if (!hasSpecialInteraction && !interactions.includes('same_year')) {
-        interactions.push('neutral');
+        const meaningfulKeys = orderedKeys.filter(k => k !== 'neutral');
+        if (meaningfulKeys.length === 0) {
+          interactionItems.push({ key: 'neutral', scopeBadge: null });
+        } else {
+          meaningfulKeys.forEach(k => {
+            const count = keyCounts.get(k) || 0;
+            let scopeBadge = null;
+            if (totalCharts > 1 && count === totalCharts) {
+              scopeBadge = currentLang === 'en'
+                ? 'Consistent across all candidate charts'
+                : '所有候选排盘一致';
+            } else if (totalCharts > 1 && count < totalCharts) {
+              scopeBadge = currentLang === 'en'
+                ? `Possible interaction (occurs in ${count} of ${totalCharts} candidate charts)`
+                : `可能存在的作用（仅出现在 ${totalCharts} 个候选排盘中的 ${count} 个）`;
+            }
+            interactionItems.push({ key: k, scopeBadge });
+          });
+        }
       }
 
       const branchBox = document.getElementById('result-branch-interaction');
       const branchList = document.getElementById('branch-list');
       
-      if (interactions.length > 0) {
+      if (interactionItems.length > 0) {
         branchList.innerHTML = '';
         if (isUnknownTime && hasAnyVaryingPillar) {
           const provBranchNote = document.createElement('p');
@@ -1307,16 +1358,22 @@
           provBranchNote.style.color = 'var(--gold)';
           provBranchNote.style.margin = '0 0 8px 0';
           provBranchNote.textContent = currentLang === 'en'
-            ? 'Provisional note: because birth hour is unknown and pillars vary across the day, branch interactions reflect possible date/day branches rather than a confirmed chart.'
-            : '暂定说明：因出生时辰不详且日内柱位有变化，以下地支作用为可能涉及的柱位参考，非确认排盘。';
+            ? 'Provisional note: each candidate birth-time chart is evaluated separately without merging mutually exclusive intervals.'
+            : '暂定说明：各候选排盘分别独立评估，不会将互斥时辰区间的地支合并计算。';
           branchList.appendChild(provBranchNote);
         }
-        interactions.forEach(key => {
+        interactionItems.forEach(({ key, scopeBadge }) => {
           const data = BRANCH_INTERACTIONS[currentLang][key];
           if (data) {
+            if (scopeBadge) {
+              const badge = document.createElement('div');
+              badge.className = 'interaction-scope-badge';
+              badge.textContent = scopeBadge;
+              branchList.appendChild(badge);
+            }
             const h4 = document.createElement('h4');
             h4.style.color = 'var(--gold)';
-            h4.style.margin = '10px 0 5px 0';
+            h4.style.margin = '4px 0 5px 0';
             h4.style.fontSize = '0.95rem';
             h4.textContent = data.title;
             
