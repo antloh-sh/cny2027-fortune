@@ -248,6 +248,7 @@
         <p id="result-unknown-time-note" style="display: none; font-size: 0.85rem; color: var(--gold); background: rgba(232,192,122,0.12); padding: 8px 10px; border-radius: 4px; margin-bottom: 12px;"></p>
         
         <div class="sub-label" id="label-day-master-essence">Your Day Master</div>
+        <p id="result-provisional-note" style="display: none; font-size: 0.85rem; color: var(--gold); background: rgba(232,192,122,0.12); padding: 8px 10px; border-radius: 4px; margin-bottom: 10px;"></p>
         <p id="result-strength" style="font-size: 1.05rem; font-weight: bold; color: var(--gold); margin-bottom: 6px;">(Day Master)</p>
         <p id="result-essence" style="font-size: 0.95rem; opacity: 0.95; margin-bottom: 12px;">(Essence)</p>
         
@@ -454,6 +455,42 @@
         return city.baseline_utc_offset * 60;
       }
       return null;
+    }
+
+    function analyzeUnknownTimeBoundaries(dateContextSolar, unknownCharts) {
+      const targetYear = dateContextSolar.getYear();
+      const targetMonth = dateContextSolar.getMonth();
+      const targetDay = dateContextSolar.getDay();
+
+      const chartList = Array.isArray(unknownCharts) ? unknownCharts : [];
+      const allIntervals = chartList.flatMap(c => Array.isArray(c.intervals) ? c.intervals : []);
+      const hasSplitIntervals = chartList.length > 1 || allIntervals.length > 1;
+
+      const jieQiTable = dateContextSolar.getLunar().getJieQiTable() || {};
+      const liChunSolar = jieQiTable['立春'] || null;
+      const liChunOccursOnDate = !!(
+        liChunSolar &&
+        liChunSolar.getYear() === targetYear &&
+        liChunSolar.getMonth() === targetMonth &&
+        liChunSolar.getDay() === targetDay
+      );
+
+      let liChunAffectsIntervals = false;
+      if (liChunOccursOnDate && hasSplitIntervals) {
+        const liChunSec = liChunSolar.getHour() * 3600 + liChunSolar.getMinute() * 60 + liChunSolar.getSecond();
+        liChunAffectsIntervals = allIntervals.some(iv =>
+          Math.abs(iv.startSec - liChunSec) < 300 || Math.abs(iv.endSec - liChunSec) < 300
+        ) || chartList.length >= 2;
+      }
+
+      const distinctDays = [...new Set(chartList.map(c => c.day).filter(Boolean))];
+      const hasZiHourDayTransition = distinctDays.length > 1;
+
+      return {
+        hasSplitIntervals,
+        liChunOccursOnDate: liChunOccursOnDate && liChunAffectsIntervals,
+        hasZiHourDayTransition
+      };
     }
 
     function saveSession() {
@@ -839,17 +876,21 @@
       let lunar;
       let effectiveSolar;
       let unknownCharts = null;
-      let hasVaryingPillars = false;
+      let boundaryInfo = null;
+      let hasVaryingDayPillar = false;
       let yStr;
       let mStr;
       let dStr;
       const hStr = text.unknown;
 
       const unknownNoteEl = document.getElementById('result-unknown-time-note');
+      const provisionalNoteEl = document.getElementById('result-provisional-note');
 
       if (!isUnknownTime) {
         unknownNoteEl.style.display = 'none';
         unknownNoteEl.textContent = '';
+        provisionalNoteEl.style.display = 'none';
+        provisionalNoteEl.textContent = '';
 
         // TST is applied once inside calculateEightChar() when useTST is true, returning effectiveSolar
         const calcRes = BaziCore.calculateEightChar(rawSolar, sect, city, useTST, historicalOffsetMinutes);
@@ -862,7 +903,7 @@
         dStr = translatePillar(ec.getDay(), currentLang);
       } else {
         // Unknown birth time: never treat a concrete hour (such as 12:00) as actual or definitive birth time.
-        // Use a date-level context reference strictly for date-dependent profile/zodiac/interaction lookup.
+        // A noon context reference is used strictly to anchor date-level lookups and fallback profiles.
         const contextRes = BaziCore.calculateEightChar(dateContextSolar, sect, city, useTST, historicalOffsetMinutes);
         effectiveSolar = contextRes.effectiveSolar;
         lunar = contextRes.lunar;
@@ -886,24 +927,38 @@
         const monthVals = chartList.map(c => c.month);
         const dayVals = chartList.map(c => c.day);
 
-        hasVaryingPillars =
+        hasVaryingDayPillar = new Set(dayVals).size > 1;
+        const hasAnyVaryingPillar =
           new Set(yearVals).size > 1 ||
           new Set(monthVals).size > 1 ||
-          new Set(dayVals).size > 1;
+          hasVaryingDayPillar;
 
         yStr = formatVaryingPillar(yearVals, currentLang);
         mStr = formatVaryingPillar(monthVals, currentLang);
         dStr = formatVaryingPillar(dayVals, currentLang);
 
+        boundaryInfo = analyzeUnknownTimeBoundaries(dateContextSolar, chartList);
+
         unknownNoteEl.style.display = 'block';
-        if (hasVaryingPillars) {
+        if (hasAnyVaryingPillar) {
           unknownNoteEl.textContent = currentLang === 'en'
-            ? 'Birth hour is unknown: pillars that change across the day are shown as alternatives (not a single definitive birth chart). See Master’s Nuance for exact local clock intervals.'
-            : '出生时辰不详：当日内会变化的柱位以候选方案呈现（非单一确定排盘）。详见“大师补充”中的当地时间分段。';
+            ? 'Birth hour is unknown: pillars that vary across the day are shown as alternatives rather than a single fixed birth chart. See Master’s Nuance for exact local clock intervals.'
+            : '出生时辰不详：当日内会变化的柱位以候选方案呈现，而非单一固定排盘。详见“大师补充”中的当地时间分段。';
         } else {
           unknownNoteEl.textContent = currentLang === 'en'
-            ? 'Birth hour is unknown: Year, Month, and Day pillars are constant across this date in local clock time, while Hour remains unknown.'
+            ? 'Birth hour is unknown: Year, Month, and Day pillars are unchanged across this date in local clock time, while Hour remains unknown.'
             : '出生时辰不详：该日当地时间全天年月日柱一致，时柱仍为未知。';
+        }
+
+        provisionalNoteEl.style.display = 'block';
+        if (hasVaryingDayPillar) {
+          provisionalNoteEl.textContent = currentLang === 'en'
+            ? 'Because your birth hour is unknown and the Day Pillar changes during this day, the Day Master and personalized reading below are provisional (based on a 12:00 noon date reference) and may differ with your actual birth time.'
+            : '由于出生时辰不详且当日日柱会发生变化，以下日主与个人化解读为暂定参考（基于 12:00 正午日期参考），实际出生时辰可能有所不同。';
+        } else {
+          provisionalNoteEl.textContent = currentLang === 'en'
+            ? 'Birth hour is unknown: the Day Pillar is constant across this date, while Hour remains unknown (so full four-pillar strength and hour-dependent nuances are not fixed).'
+            : '出生时辰不详：当日日柱固定，但时柱仍为未知（四柱完整强弱与时辰细节尚未确定）。';
         }
       }
 
@@ -1019,19 +1074,26 @@
           ? 'Interval labels use local clock time (00:00–24:00) covering the full day continuously without gaps or overlaps.'
           : '时间段标签采用当地时间（00:00–24:00），连续覆盖全天且无遗漏或重叠。';
 
+        const info = boundaryInfo || analyzeUnknownTimeBoundaries(dateContextSolar, unknownCharts);
         let boundarySummary;
-        if (unknownCharts.length === 1) {
+        if (!info.hasSplitIntervals) {
           boundarySummary = text.nuance_alt_no_jie;
-        } else {
-          const liChunObj = dateContextSolar.getLunar().getJieQiTable()['立春'];
-          const hasLiChun = !!liChunObj;
+        } else if (info.liChunOccursOnDate && info.hasZiHourDayTransition) {
           boundarySummary = currentLang === 'en'
-            ? (hasLiChun
-                ? 'A Solar Term (Li Chun / 立春) and/or Zi Hour (23:00) boundary occurs on this date, changing one or more pillars during the day:'
-                : 'A pillar boundary (such as the 23:00 Zi Hour transition) occurs on this date, changing a pillar during the day:')
-            : (hasLiChun
-                ? '该日涉及节气（立春）及/或子时（23:00）分界，导致日内部分柱位发生变化：'
-                : '该日存在柱位分界（如 23:00 子时交接），导致日内部分柱位发生变化：');
+            ? 'On this selected date, Li Chun (立春) and a 23:00 Zi Hour Day Pillar transition occur across the day's intervals:'
+            : '在所选日期当天，立春与 23:00 子时日柱交接均出现在全天时间段内：';
+        } else if (info.liChunOccursOnDate) {
+          boundarySummary = currentLang === 'en'
+            ? 'On this selected date, the Li Chun (立春) Solar Term boundary occurs within the day’s intervals:'
+            : '在所选日期当天，立春节气分界出现在当日时间段内：';
+        } else if (info.hasZiHourDayTransition) {
+          boundarySummary = currentLang === 'en'
+            ? 'No Li Chun transition occurs on this selected date; a 23:00 Zi Hour Day Pillar change occurs across the day’s intervals:'
+            : '所选日期当天无立春交接，存在 23:00 子时日柱变化：';
+        } else {
+          boundarySummary = currentLang === 'en'
+            ? 'No Li Chun transition occurs on this selected date; pillar intervals across the day are shown below:'
+            : '所选日期当天无立春交接，全天柱位分段如下：';
         }
 
         document.getElementById('nuance-content').textContent =
@@ -1041,16 +1103,19 @@
         nuance.style.display = 'none';
       }
 
+      const candidateBranches = (isUnknownTime && Array.isArray(unknownCharts) && unknownCharts.length > 0)
+        ? [...new Set(unknownCharts.flatMap(c => [c.day[1], c.month[1], c.year[1]]).filter(Boolean))]
+        : [ec.getDay()[1], ec.getMonth()[1], ec.getYear()[1]];
+
       const interactions = [];
-      if (ec.getYear()[1] === '未') {
+      if (candidateBranches.includes('未')) {
         interactions.push('same_year');
       }
 
       const foundInteractions = new Set();
-      const branchesToCheck = [ec.getDay()[1], ec.getMonth()[1], ec.getYear()[1]];
       let hasSpecialInteraction = false;
       
-      for (const branch of branchesToCheck) {
+      for (const branch of candidateBranches) {
         if (branch === '丑') { foundInteractions.add('clash'); hasSpecialInteraction = true; }
         if (branch === '午') { foundInteractions.add('harmony'); hasSpecialInteraction = true; }
         if (branch === '子') { foundInteractions.add('harm'); hasSpecialInteraction = true; }
@@ -1069,6 +1134,16 @@
       
       if (interactions.length > 0) {
         branchList.innerHTML = '';
+        if (isUnknownTime && hasVaryingDayPillar) {
+          const provBranchNote = document.createElement('p');
+          provBranchNote.style.fontSize = '0.82rem';
+          provBranchNote.style.color = 'var(--gold)';
+          provBranchNote.style.margin = '0 0 8px 0';
+          provBranchNote.textContent = currentLang === 'en'
+            ? 'Provisional note: because birth hour is unknown and pillars vary across the day, branch interactions reflect possible date/day branches rather than a confirmed chart.'
+            : '暂定说明：因出生时辰不详且日内柱位有变化，以下地支作用为可能涉及的柱位参考，非确认排盘。';
+          branchList.appendChild(provBranchNote);
+        }
         interactions.forEach(key => {
           const data = BRANCH_INTERACTIONS[currentLang][key];
           if (data) {
