@@ -125,6 +125,16 @@
     .sub-text { font-size: 0.95rem; line-height: 1.5; color: var(--ivory); opacity: 0.95; }
     .life-area { margin-bottom: 18px; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 6px; }
     .life-area h4 { color: var(--gold); margin: 0 0 8px 0; font-size: 1.05rem; }
+    .provisional-banner {
+      display: none;
+      font-size: 0.85rem;
+      color: var(--gold);
+      background: rgba(232,192,122,0.12);
+      border-left: 3px solid var(--gold);
+      padding: 8px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
     
     @media (prefers-reduced-motion: reduce) {
       .character-img { animation: none; }
@@ -245,14 +255,15 @@
       <div class="section-block">
         <h3 id="title-overview" style="color: var(--gold); margin-top: 0;">Personal BaZi Overview</h3>
         <p id="result-chart" style="font-size: 1.05rem; font-weight: bold; color: #fff; letter-spacing: 1px; margin-bottom: 8px;">(Chart)</p>
-        <p id="result-unknown-time-note" style="display: none; font-size: 0.85rem; color: var(--gold); background: rgba(232,192,122,0.12); padding: 8px 10px; border-radius: 4px; margin-bottom: 12px;"></p>
+        <p id="result-unknown-time-note" class="provisional-banner"></p>
         
         <div class="sub-label" id="label-day-master-essence">Your Day Master</div>
-        <p id="result-provisional-note" style="display: none; font-size: 0.85rem; color: var(--gold); background: rgba(232,192,122,0.12); padding: 8px 10px; border-radius: 4px; margin-bottom: 10px;"></p>
+        <p id="result-provisional-note" class="provisional-banner"></p>
         <p id="result-strength" style="font-size: 1.05rem; font-weight: bold; color: var(--gold); margin-bottom: 6px;">(Day Master)</p>
         <p id="result-essence" style="font-size: 0.95rem; opacity: 0.95; margin-bottom: 12px;">(Essence)</p>
         
         <div class="sub-label">Reading</div>
+        <p id="result-strength-status-note" class="provisional-banner"></p>
         <p id="result-strength-desc" style="font-size: 0.95rem; color: var(--ivory); opacity: 0.95; white-space: pre-line; margin-bottom: 8px;">(Description)</p>
         
         <p id="result-strength-note" style="font-size: 0.8rem; opacity: 0.7; font-style: italic; margin-bottom: 8px;"></p>
@@ -264,6 +275,7 @@
         
         <div id="hetu-section" style="display: none;">
           <h4 id="title-hetu" style="color: var(--gold); margin: 15px 0 5px 0; font-size: 1rem;">Traditional Five-Element Associations</h4>
+          <p id="result-hetu-provisional-note" class="provisional-banner"></p>
           <table class="hetu-table" id="hetu-table">
             <tr><th id="label-lucky-numbers">Lucky Numbers</th><td id="hetu-numbers">—</td></tr>
             <tr><th id="label-lucky-colors">Lucky Colors</th><td id="hetu-colors">—</td></tr>
@@ -280,6 +292,7 @@
 
       <div class="section-block">
         <h3 id="title-annual" style="color: var(--gold); margin-top: 0;">2027 Annual Outlook</h3>
+        <p id="result-annual-provisional-note" class="provisional-banner"></p>
         
         <div id="result-branch-interaction" style="display: none; background: rgba(232,192,122,0.1); border-left: 3px solid var(--gold); padding: 10px; margin-bottom: 15px; border-radius: 4px;">
           <div id="branch-list"></div>
@@ -305,6 +318,7 @@
 
       <div class="section-block">
         <h3 id="title-life-areas" style="color: var(--gold); margin-top: 0;">Your 2027 Life Areas</h3>
+        <p id="result-life-provisional-note" class="provisional-banner"></p>
         
         <div class="life-area">
           <h4 id="title-career">Career & Work</h4>
@@ -369,6 +383,7 @@
 
       <div style="text-align: center; margin-top: 20px;">
         <h3 id="title-blessing" style="color: var(--gold); margin-bottom: 5px;">Master's Blessing</h3>
+        <p id="result-blessing-provisional-note" class="provisional-banner" style="text-align: left;"></p>
         <p id="result-blessing" style="font-size: 1.5rem; font-weight: bold; color: var(--gold); letter-spacing: 4px;">(Blessing)</p>
       </div>
 
@@ -457,30 +472,68 @@
       return null;
     }
 
-    function analyzeUnknownTimeBoundaries(dateContextSolar, unknownCharts) {
+    function computeTstOffsetSecForDate(dateContextSolar, city, useTST, historicalOffsetMinutes) {
+      if (!useTST || !city || typeof city.longitude !== 'number') return 0;
+      const refDate = new Date(Date.UTC(
+        dateContextSolar.getYear(),
+        dateContextSolar.getMonth() - 1,
+        dateContextSolar.getDay(),
+        12, 0, 0
+      ));
+      const baseOffMin = (typeof historicalOffsetMinutes === 'number')
+        ? historicalOffsetMinutes
+        : (typeof city.baseline_utc_offset === 'number' ? city.baseline_utc_offset * 60 : 0);
+      const off = BaziCore.getSolarTimeOffset(city.longitude, {
+        ...city,
+        baseline_utc_offset: baseOffMin / 60
+      }, refDate);
+      return (off && typeof off.total === 'number') ? off.total * 60 : 0;
+    }
+
+    function analyzeUnknownTimeBoundaries(dateContextSolar, unknownCharts, city, useTST, historicalOffsetMinutes) {
       const targetYear = dateContextSolar.getYear();
       const targetMonth = dateContextSolar.getMonth();
       const targetDay = dateContextSolar.getDay();
 
       const chartList = Array.isArray(unknownCharts) ? unknownCharts : [];
       const allIntervals = chartList.flatMap(c => Array.isArray(c.intervals) ? c.intervals : []);
-      const hasSplitIntervals = chartList.length > 1 || allIntervals.length > 1;
+      const hasSplitIntervals = allIntervals.length > 1;
 
       const jieQiTable = dateContextSolar.getLunar().getJieQiTable() || {};
       const liChunSolar = jieQiTable['立春'] || null;
-      const liChunOccursOnDate = !!(
+      const liChunOnSelectedDate = !!(
         liChunSolar &&
         liChunSolar.getYear() === targetYear &&
         liChunSolar.getMonth() === targetMonth &&
         liChunSolar.getDay() === targetDay
       );
 
-      let liChunAffectsIntervals = false;
-      if (liChunOccursOnDate && hasSplitIntervals) {
-        const liChunSec = liChunSolar.getHour() * 3600 + liChunSolar.getMinute() * 60 + liChunSolar.getSecond();
-        liChunAffectsIntervals = allIntervals.some(iv =>
-          Math.abs(iv.startSec - liChunSec) < 300 || Math.abs(iv.endSec - liChunSec) < 300
-        ) || chartList.length >= 2;
+      let liChunSplitsIntervals = false;
+      if (liChunOnSelectedDate && hasSplitIntervals) {
+        const localStartMs = (chartList[0] && chartList[0]._meta && typeof chartList[0]._meta.localStartMs === 'number')
+          ? chartList[0]._meta.localStartMs
+          : Date.UTC(targetYear, targetMonth - 1, targetDay, 0, 0, 0);
+        const tstOffsetSec = (chartList[0] && chartList[0]._meta && typeof chartList[0]._meta.tstOffsetSec === 'number')
+          ? chartList[0]._meta.tstOffsetSec
+          : computeTstOffsetSecForDate(dateContextSolar, city, useTST, historicalOffsetMinutes);
+
+        // Convert the Li Chun instant into the same local clock-time seconds (0..86400) used by unknownCharts[].intervals.
+        // In getUnknownTimeCharts, a local second S maps to solar instant localStartMs + S*1000 + tstOffsetSec*1000.
+        const liChunUtcMs = Date.UTC(
+          liChunSolar.getYear(),
+          liChunSolar.getMonth() - 1,
+          liChunSolar.getDay(),
+          liChunSolar.getHour(),
+          liChunSolar.getMinute(),
+          liChunSolar.getSecond()
+        );
+        const liChunLocalSec = (liChunUtcMs - localStartMs - tstOffsetSec * 1000) / 1000;
+
+        if (liChunLocalSec > 0 && liChunLocalSec < 86400) {
+          liChunSplitsIntervals = allIntervals.some(iv =>
+            Math.abs(iv.startSec - liChunLocalSec) < 300 || Math.abs(iv.endSec - liChunLocalSec) < 300
+          );
+        }
       }
 
       const distinctDays = [...new Set(chartList.map(c => c.day).filter(Boolean))];
@@ -488,8 +541,41 @@
 
       return {
         hasSplitIntervals,
-        liChunOccursOnDate: liChunOccursOnDate && liChunAffectsIntervals,
+        liChunOccursAndSplits: liChunOnSelectedDate && liChunSplitsIntervals,
         hasZiHourDayTransition
+      };
+    }
+
+    function evaluateUnknownTimeStrength(chartList, isKnownTime) {
+      const uniqueChartKeys = [];
+      const distinctCharts = [];
+      for (const c of chartList) {
+        const key = `${c.year}|${c.month}|${c.day}`;
+        if (!uniqueChartKeys.includes(key)) {
+          uniqueChartKeys.push(key);
+          distinctCharts.push({
+            year: c.year,
+            month: c.month,
+            day: c.day,
+            hour: null
+          });
+        }
+      }
+
+      const evaluations = distinctCharts.map(p => {
+        const scoreRes = BaziCore.StrengthScorer.score(p, p.day[0]);
+        const cls = BaziCore.StrengthScorer.classify(scoreRes.norm, isKnownTime);
+        return { pillars: p, scoreRes, classification: cls };
+      });
+
+      const classifications = [...new Set(evaluations.map(e => e.classification))];
+      const classificationConsistent = classifications.length === 1;
+
+      return {
+        distinctChartCount: distinctCharts.length,
+        evaluations,
+        classifications,
+        classificationConsistent
       };
     }
 
@@ -559,6 +645,12 @@
       if (unique.length === 0) return lang === 'zh' ? '未知' : 'Unknown';
       const sep = lang === 'zh' ? ' / ' : ' / ';
       return unique.map(v => translatePillar(v, lang)).join(sep);
+    }
+
+    function setBanner(el, visible, msg) {
+      if (!el) return;
+      el.style.display = visible ? 'block' : 'none';
+      el.textContent = visible ? (msg || '') : '';
     }
 
     function setLanguage(lang) {
@@ -876,8 +968,12 @@
       let lunar;
       let effectiveSolar;
       let unknownCharts = null;
+      let chartList = null;
       let boundaryInfo = null;
+      let hasVaryingYearPillar = false;
+      let hasVaryingMonthPillar = false;
       let hasVaryingDayPillar = false;
+      let hasAnyVaryingPillar = false;
       let yStr;
       let mStr;
       let dStr;
@@ -885,12 +981,20 @@
 
       const unknownNoteEl = document.getElementById('result-unknown-time-note');
       const provisionalNoteEl = document.getElementById('result-provisional-note');
+      const strengthStatusNoteEl = document.getElementById('result-strength-status-note');
+      const hetuProvisionalNoteEl = document.getElementById('result-hetu-provisional-note');
+      const annualProvisionalNoteEl = document.getElementById('result-annual-provisional-note');
+      const lifeProvisionalNoteEl = document.getElementById('result-life-provisional-note');
+      const blessingProvisionalNoteEl = document.getElementById('result-blessing-provisional-note');
 
       if (!isUnknownTime) {
-        unknownNoteEl.style.display = 'none';
-        unknownNoteEl.textContent = '';
-        provisionalNoteEl.style.display = 'none';
-        provisionalNoteEl.textContent = '';
+        setBanner(unknownNoteEl, false);
+        setBanner(provisionalNoteEl, false);
+        setBanner(strengthStatusNoteEl, false);
+        setBanner(hetuProvisionalNoteEl, false);
+        setBanner(annualProvisionalNoteEl, false);
+        setBanner(lifeProvisionalNoteEl, false);
+        setBanner(blessingProvisionalNoteEl, false);
 
         // TST is applied once inside calculateEightChar() when useTST is true, returning effectiveSolar
         const calcRes = BaziCore.calculateEightChar(rawSolar, sect, city, useTST, historicalOffsetMinutes);
@@ -902,8 +1006,8 @@
         mStr = translatePillar(ec.getMonth(), currentLang);
         dStr = translatePillar(ec.getDay(), currentLang);
       } else {
-        // Unknown birth time: never treat a concrete hour (such as 12:00) as actual or definitive birth time.
-        // A noon context reference is used strictly to anchor date-level lookups and fallback profiles.
+        // Unknown birth time: never treat a concrete hour (such as 12:00) as an actual or definitive birth time.
+        // A noon context reference is used strictly for date-level lookups and provisional fallback profiles.
         const contextRes = BaziCore.calculateEightChar(dateContextSolar, sect, city, useTST, historicalOffsetMinutes);
         effectiveSolar = contextRes.effectiveSolar;
         lunar = contextRes.lunar;
@@ -919,7 +1023,7 @@
           historicalOffsetMinutes
         );
 
-        const chartList = Array.isArray(unknownCharts) && unknownCharts.length > 0
+        chartList = Array.isArray(unknownCharts) && unknownCharts.length > 0
           ? unknownCharts
           : [{ year: ec.getYear(), month: ec.getMonth(), day: ec.getDay(), intervals: [{ startSec: 0, endSec: 86400 }] }];
 
@@ -927,38 +1031,56 @@
         const monthVals = chartList.map(c => c.month);
         const dayVals = chartList.map(c => c.day);
 
+        hasVaryingYearPillar = new Set(yearVals).size > 1;
+        hasVaryingMonthPillar = new Set(monthVals).size > 1;
         hasVaryingDayPillar = new Set(dayVals).size > 1;
-        const hasAnyVaryingPillar =
-          new Set(yearVals).size > 1 ||
-          new Set(monthVals).size > 1 ||
-          hasVaryingDayPillar;
+        hasAnyVaryingPillar = hasVaryingYearPillar || hasVaryingMonthPillar || hasVaryingDayPillar;
 
         yStr = formatVaryingPillar(yearVals, currentLang);
         mStr = formatVaryingPillar(monthVals, currentLang);
         dStr = formatVaryingPillar(dayVals, currentLang);
 
-        boundaryInfo = analyzeUnknownTimeBoundaries(dateContextSolar, chartList);
+        boundaryInfo = analyzeUnknownTimeBoundaries(dateContextSolar, chartList, city, useTST, historicalOffsetMinutes);
 
-        unknownNoteEl.style.display = 'block';
-        if (hasAnyVaryingPillar) {
-          unknownNoteEl.textContent = currentLang === 'en'
-            ? 'Birth hour is unknown: pillars that vary across the day are shown as alternatives rather than a single fixed birth chart. See Master’s Nuance for exact local clock intervals.'
-            : '出生时辰不详：当日内会变化的柱位以候选方案呈现，而非单一固定排盘。详见“大师补充”中的当地时间分段。';
-        } else {
-          unknownNoteEl.textContent = currentLang === 'en'
-            ? 'Birth hour is unknown: Year, Month, and Day pillars are unchanged across this date in local clock time, while Hour remains unknown.'
-            : '出生时辰不详：该日当地时间全天年月日柱一致，时柱仍为未知。';
-        }
+        setBanner(
+          unknownNoteEl,
+          true,
+          hasAnyVaryingPillar
+            ? (currentLang === 'en'
+                ? 'Birth hour is unknown: pillars that vary across the day are shown as alternatives rather than a single fixed birth chart. See Master’s Nuance for exact local clock intervals.'
+                : '出生时辰不详：当日内会变化的柱位以候选方案呈现，而非单一固定排盘。详见“大师补充”中的当地时间分段。')
+            : (currentLang === 'en'
+                ? 'Birth hour is unknown: Year, Month, and Day pillars are unchanged across this date in local clock time, while Hour remains unknown.'
+                : '出生时辰不详：该日当地时间全天年月日柱一致，时柱仍为未知。')
+        );
 
-        provisionalNoteEl.style.display = 'block';
         if (hasVaryingDayPillar) {
-          provisionalNoteEl.textContent = currentLang === 'en'
-            ? 'Because your birth hour is unknown and the Day Pillar changes during this day, the Day Master and personalized reading below are provisional (based on a 12:00 noon date reference) and may differ with your actual birth time.'
-            : '由于出生时辰不详且当日日柱会发生变化，以下日主与个人化解读为暂定参考（基于 12:00 正午日期参考），实际出生时辰可能有所不同。';
+          const provDayMsg = currentLang === 'en'
+            ? 'Provisional reading: because your birth hour is unknown and the Day Pillar changes during this day, the Day Master and personalized reading below are based on a 12:00 noon date reference and are not definitive.'
+            : '暂定解读：由于出生时辰不详且当日日柱会发生变化，以下日主与个人化解读基于 12:00 正午日期参考，并非最终定论。';
+          setBanner(provisionalNoteEl, true, provDayMsg);
+          setBanner(hetuProvisionalNoteEl, true, provDayMsg);
+          setBanner(annualProvisionalNoteEl, true, provDayMsg);
+          setBanner(lifeProvisionalNoteEl, true, provDayMsg);
+          setBanner(blessingProvisionalNoteEl, true, provDayMsg);
+        } else if (hasVaryingYearPillar || hasVaryingMonthPillar) {
+          const provYmMsg = currentLang === 'en'
+            ? 'Provisional note: your Day Pillar is constant across this date, while Year and/or Month pillars change across the day and Hour is unknown. Noon-reference interpretations are provisional and may vary with actual birth time.'
+            : '暂定说明：当日日柱固定，但年柱和/或月柱会随日内分界变化且时柱未知。正午参考解读仅供暂定参考，实际出生时辰可能有所不同。';
+          setBanner(provisionalNoteEl, true, provYmMsg);
+          setBanner(hetuProvisionalNoteEl, true, provYmMsg);
+          setBanner(annualProvisionalNoteEl, true, provYmMsg);
+          setBanner(lifeProvisionalNoteEl, true, provYmMsg);
+          setBanner(blessingProvisionalNoteEl, true, provYmMsg);
         } else {
-          provisionalNoteEl.textContent = currentLang === 'en'
-            ? 'Birth hour is unknown: the Day Pillar is constant across this date, while Hour remains unknown (so full four-pillar strength and hour-dependent nuances are not fixed).'
-            : '出生时辰不详：当日日柱固定，但时柱仍为未知（四柱完整强弱与时辰细节尚未确定）。';
+          const provHourOnlyMsg = currentLang === 'en'
+            ? 'Provisional note: Year, Month, and Day pillars are constant on this date, but Hour is unknown, so full four-pillar strength and hour-specific details remain provisional.'
+            : '暂定说明：当日年月日柱固定，但时柱未知，因此四柱完整强弱与时辰细节仍属暂定参考。';
+          setBanner(provisionalNoteEl, true, provHourOnlyMsg);
+          setBanner(hetuProvisionalNoteEl, false);
+          setBanner(annualProvisionalNoteEl, false);
+          setBanner(lifeProvisionalNoteEl, false);
+          setBanner(blessingProvisionalNoteEl, false);
         }
       }
 
@@ -966,14 +1088,59 @@
       const chartStr = `${text.chart_year}: ${yStr} | ${text.chart_month}: ${mStr} | ${text.chart_day}: ${dStr} | ${text.chart_hour}: ${hourDisplay}`;
       document.getElementById('result-chart').textContent = chartStr;
 
-      const pillarsForScore = {
-        year: ec.getYear(),
-        month: ec.getMonth(),
-        day: ec.getDay(),
-        hour: isUnknownTime ? null : ec.getTime()
-      };
-      const scoreResult = BaziCore.StrengthScorer.score(pillarsForScore, ec.getDay()[0]);
-      const classification = BaziCore.StrengthScorer.classify(scoreResult.norm, !isUnknownTime);
+      let classification;
+      if (!isUnknownTime) {
+        const pillarsForScore = {
+          year: ec.getYear(),
+          month: ec.getMonth(),
+          day: ec.getDay(),
+          hour: ec.getTime()
+        };
+        const scoreResult = BaziCore.StrengthScorer.score(pillarsForScore, ec.getDay()[0]);
+        classification = BaziCore.StrengthScorer.classify(scoreResult.norm, true);
+      } else {
+        const strengthEval = evaluateUnknownTimeStrength(chartList, false);
+        const noonPillars = {
+          year: ec.getYear(),
+          month: ec.getMonth(),
+          day: ec.getDay(),
+          hour: null
+        };
+        const noonScore = BaziCore.StrengthScorer.score(noonPillars, ec.getDay()[0]);
+        const noonClass = BaziCore.StrengthScorer.classify(noonScore.norm, false);
+
+        if (hasAnyVaryingPillar && !strengthEval.classificationConsistent) {
+          classification = 'uncertain';
+          setBanner(
+            strengthStatusNoteEl,
+            true,
+            currentLang === 'en'
+              ? `Strength classification is not definitive because pillars vary across the day and birth hour is unknown (candidate classifications across the day differ: ${strengthEval.classifications.join(', ')}). The profile below uses a 12:00 noon reference as a provisional illustration.`
+              : `因当日柱位会变化且出生时辰不详，强弱归类并非定论（日内不同候选柱位的强弱归类存在差异：${strengthEval.classifications.join('、')}）。以下说明基于 12:00 正午参考作暂定示例。`
+          );
+        } else if (hasAnyVaryingPillar) {
+          classification = noonClass;
+          const varyDesc = (hasVaryingYearPillar || hasVaryingMonthPillar)
+            ? (currentLang === 'en' ? 'Year/Month pillars vary across the day' : '年/月柱在日内有变化')
+            : (currentLang === 'en' ? 'Day pillar varies across the day' : '日柱在日内有变化');
+          setBanner(
+            strengthStatusNoteEl,
+            true,
+            currentLang === 'en'
+              ? `Provisional strength note: ${varyDesc} and birth hour is unknown. Candidate charts across the day share the "${noonClass}" classification, but this is not a definitive four-pillar reading.`
+              : `暂定强弱说明：${varyDesc}且出生时辰不详。日内各候选排盘的强弱归类同为“${noonClass}”，但并非完整的四柱定论。`
+          );
+        } else {
+          classification = noonClass;
+          setBanner(
+            strengthStatusNoteEl,
+            true,
+            currentLang === 'en'
+              ? 'Provisional strength note: birth hour is unknown, so the reading below is based on three pillars plus a 12:00 noon date reference rather than a complete four-pillar chart.'
+              : '暂定强弱说明：出生时辰不详，以下解读基于三柱与 12:00 正午日期参考，并非完整四柱排盘。'
+          );
+        }
+      }
       
       const dayStemZh = ec.getDay()[0];
       const dayElement = BaziCore.STEM_ELEMENT[dayStemZh];
@@ -1053,7 +1220,7 @@
       document.getElementById('hetu-cultural-note').textContent = text.hetu_cultural_note;
 
       const nuance = document.getElementById('nuance-accordion');
-      if (isUnknownTime && Array.isArray(unknownCharts) && unknownCharts.length > 0) {
+      if (isUnknownTime && Array.isArray(chartList) && chartList.length > 0) {
         const fmtChart = (c) => `${text.chart_year}: ${translatePillar(c.year, currentLang)} | ${text.chart_month}: ${translatePillar(c.month, currentLang)} | ${text.chart_day}: ${translatePillar(c.day, currentLang)}`;
         const fmtSec = (sec) => {
           const clamped = Math.max(0, Math.min(86400, Math.round(sec)));
@@ -1062,8 +1229,8 @@
           return `${hh}:${mm}`;
         };
 
-        const sortedEntries = unknownCharts
-          .flatMap(c => c.intervals.map(iv => ({
+        const sortedEntries = chartList
+          .flatMap(c => (c.intervals || []).map(iv => ({
             startSec: iv.startSec,
             endSec: iv.endSec,
             label: `${fmtSec(iv.startSec)}–${fmtSec(iv.endSec)}: ${fmtChart(c)}`
@@ -1074,26 +1241,26 @@
           ? 'Interval labels use local clock time (00:00–24:00) covering the full day continuously without gaps or overlaps.'
           : '时间段标签采用当地时间（00:00–24:00），连续覆盖全天且无遗漏或重叠。';
 
-        const info = boundaryInfo || analyzeUnknownTimeBoundaries(dateContextSolar, unknownCharts);
+        const info = boundaryInfo || analyzeUnknownTimeBoundaries(dateContextSolar, chartList, city, useTST, historicalOffsetMinutes);
         let boundarySummary;
         if (!info.hasSplitIntervals) {
           boundarySummary = text.nuance_alt_no_jie;
-        } else if (info.liChunOccursOnDate && info.hasZiHourDayTransition) {
+        } else if (info.liChunOccursAndSplits && info.hasZiHourDayTransition) {
           boundarySummary = currentLang === 'en'
-            ? 'On this selected date, Li Chun (立春) and a 23:00 Zi Hour Day Pillar transition occur across the day's intervals:'
-            : '在所选日期当天，立春与 23:00 子时日柱交接均出现在全天时间段内：';
-        } else if (info.liChunOccursOnDate) {
+            ? 'On this selected date, the Li Chun (立春) Solar Term boundary and a 23:00 Zi Hour Day Pillar transition occur across the day’s intervals:'
+            : '在所选日期当天，立春（立春）节气分界与 23:00 子时日柱交接均出现在当日时间段内：';
+        } else if (info.liChunOccursAndSplits) {
           boundarySummary = currentLang === 'en'
-            ? 'On this selected date, the Li Chun (立春) Solar Term boundary occurs within the day’s intervals:'
-            : '在所选日期当天，立春节气分界出现在当日时间段内：';
+            ? 'On this selected date, the Li Chun (立春) Solar Term boundary occurs and splits the day’s intervals:'
+            : '在所选日期当天，立春（立春）节气分界出现并划分了当日时间段：';
         } else if (info.hasZiHourDayTransition) {
           boundarySummary = currentLang === 'en'
-            ? 'No Li Chun transition occurs on this selected date; a 23:00 Zi Hour Day Pillar change occurs across the day’s intervals:'
-            : '所选日期当天无立春交接，存在 23:00 子时日柱变化：';
+            ? 'No Li Chun transition splits this selected date; a 23:00 Zi Hour Day Pillar change occurs across the day’s intervals:'
+            : '所选日期当天无立春交接分界，存在 23:00 子时日柱变化：';
         } else {
           boundarySummary = currentLang === 'en'
-            ? 'No Li Chun transition occurs on this selected date; pillar intervals across the day are shown below:'
-            : '所选日期当天无立春交接，全天柱位分段如下：';
+            ? 'No Li Chun transition splits this selected date; pillar intervals across the day are shown below:'
+            : '所选日期当天无立春交接分界，全天柱位分段如下：';
         }
 
         document.getElementById('nuance-content').textContent =
@@ -1103,8 +1270,8 @@
         nuance.style.display = 'none';
       }
 
-      const candidateBranches = (isUnknownTime && Array.isArray(unknownCharts) && unknownCharts.length > 0)
-        ? [...new Set(unknownCharts.flatMap(c => [c.day[1], c.month[1], c.year[1]]).filter(Boolean))]
+      const candidateBranches = (isUnknownTime && Array.isArray(chartList) && chartList.length > 0)
+        ? [...new Set(chartList.flatMap(c => [c.day[1], c.month[1], c.year[1]]).filter(Boolean))]
         : [ec.getDay()[1], ec.getMonth()[1], ec.getYear()[1]];
 
       const interactions = [];
@@ -1134,7 +1301,7 @@
       
       if (interactions.length > 0) {
         branchList.innerHTML = '';
-        if (isUnknownTime && hasVaryingDayPillar) {
+        if (isUnknownTime && hasAnyVaryingPillar) {
           const provBranchNote = document.createElement('p');
           provBranchNote.style.fontSize = '0.82rem';
           provBranchNote.style.color = 'var(--gold)';
