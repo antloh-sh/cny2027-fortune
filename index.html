@@ -450,6 +450,15 @@
 
     const { getPopularZodiacBranch, mergeNuanceSegments } = window.BaziAppTestHooks;
 
+    function syncUnknownTimeControls() {
+      const unknownCheckbox = document.getElementById('input-unknown-time');
+      const timeInputs = document.getElementById('time-inputs');
+      if (!unknownCheckbox || !timeInputs) return;
+      const isUnknown = !!unknownCheckbox.checked;
+      timeInputs.style.opacity = isUnknown ? '0.3' : '1';
+      timeInputs.style.pointerEvents = isUnknown ? 'none' : 'auto';
+    }
+
     function resolveCityEntry(cityText, lang) {
       if (!window.CITIES_DATA || !Array.isArray(window.CITIES_DATA)) return null;
       const trimmed = (cityText || '').trim().toLowerCase();
@@ -658,16 +667,21 @@
         if (data.hour) document.getElementById('input-hour').value = data.hour;
         if (data.minute) document.getElementById('input-minute').value = data.minute;
         if (data.ampm) document.getElementById('input-ampm').value = data.ampm;
-        if (data.unknown) document.getElementById('input-unknown-time').checked = true;
+        if (typeof data.unknown === 'boolean') document.getElementById('input-unknown-time').checked = data.unknown;
         if (data.gender) document.getElementById('input-gender').value = data.gender;
         if (data.city) document.getElementById('input-city').value = data.city;
+        syncUnknownTimeControls();
         return true;
-      } catch(e) { return false; }
+      } catch(e) {
+        syncUnknownTimeControls();
+        return false;
+      }
     }
 
     function restartApp() {
       try { sessionStorage.removeItem('cny2027_form'); } catch(e) {}
       document.getElementById('input-unknown-time').checked = false;
+      syncUnknownTimeControls();
       document.getElementById('input-gender').value = 'male';
       document.getElementById('input-leap-month').checked = false;
       document.getElementById('input-calendar').value = 'gregorian';
@@ -916,12 +930,11 @@
         el.addEventListener('change', saveSession);
       });
       
-      document.getElementById('input-unknown-time').addEventListener('change', (e) => {
-        const timeInputs = document.getElementById('time-inputs');
-        timeInputs.style.opacity = e.target.checked ? '0.3' : '1';
-        timeInputs.style.pointerEvents = e.target.checked ? 'none' : 'auto';
+      document.getElementById('input-unknown-time').addEventListener('change', () => {
+        syncUnknownTimeControls();
         saveSession();
       });
+      syncUnknownTimeControls();
     }
 
     function setupCitySearch() {
@@ -1599,6 +1612,7 @@
       document.getElementById('input-year').addEventListener('change', () => { checkLeapMonth(); saveSession(); });
       
       restoreSession();
+      syncUnknownTimeControls();
     });
   </script>
   
