@@ -510,6 +510,11 @@
       return merged;
     }
 
+    window.BaziAppTestHooks = Object.freeze({
+      getPopularZodiacBranch,
+      mergeNuanceSegments
+    });
+
     function resolveCityEntry(cityText, lang) {
       if (!window.CITIES_DATA || !Array.isArray(window.CITIES_DATA)) return null;
       const trimmed = (cityText || '').trim().toLowerCase();
