@@ -438,14 +438,6 @@
       '子': 'Rat', '丑': 'Ox', '寅': 'Tiger', '卯': 'Rabbit', '辰': 'Dragon', '巳': 'Snake',
       '午': 'Horse', '未': 'Goat', '申': 'Monkey', '酉': 'Rooster', '戌': 'Dog', '亥': 'Pig'
     };
-    const ZODIAC_ANIMAL_EN = {
-      '子': 'Rat', '丑': 'Ox', '寅': 'Tiger', '卯': 'Rabbit', '辰': 'Dragon', '巳': 'Snake',
-      '午': 'Horse', '未': 'Goat', '申': 'Monkey', '酉': 'Rooster', '戌': 'Dog', '亥': 'Pig'
-    };
-    const ZODIAC_ANIMAL_ZH = {
-      '子': '鼠', '丑': '牛', '寅': '虎', '卯': '兔', '辰': '龙', '巳': '蛇',
-      '午': '马', '未': '羊', '申': '猴', '酉': '鸡', '戌': '狗', '亥': '猪'
-    };
     const STRENGTH_CLASS_ZH = {
       'strong': '身强',
       'weak': '身弱',
@@ -473,7 +465,7 @@
       const cny = CNY_DATES_BY_YEAR[y];
       if (cny) {
         const [cy, cm, cd] = cny;
-        if (m < cm || (m === cm && d < cd)) {
+        if (y < cy || (y === cy && (m < cm || (m === cm && d < cd)))) {
           zodiacSolarYear = y - 1;
         }
       } else {
@@ -492,9 +484,30 @@
           if (m < 2 || (m === 2 && d < 4)) zodiacSolarYear = y - 1;
         }
       }
-      // 1900 was Rat (子) index 0; 2026 is Horse (午) index 6; 2027 popular zodiac from 6 Feb 2027 is Goat (未) index 7
       const idx = (((zodiacSolarYear - 1900) % 12) + 12) % 12;
       return BaziCore.BRANCHES[idx] || '未';
+    }
+
+    function mergeNuanceSegments(rawSegments) {
+      const sorted = (Array.isArray(rawSegments) ? rawSegments : [])
+        .filter(seg => typeof seg.startSec === 'number' && typeof seg.endSec === 'number' && seg.endSec - seg.startSec > 1e-6)
+        .sort((a, b) => a.startSec - b.startSec);
+
+      const merged = [];
+      for (const seg of sorted) {
+        const prev = merged[merged.length - 1];
+        const sameState = prev &&
+          prev.year === seg.year &&
+          prev.month === seg.month &&
+          prev.day === seg.day;
+        const contiguous = prev && Math.abs(prev.endSec - seg.startSec) < 1;
+        if (sameState && contiguous) {
+          prev.endSec = seg.endSec;
+        } else {
+          merged.push({ ...seg });
+        }
+      }
+      return merged;
     }
 
     function resolveCityEntry(cityText, lang) {
@@ -1052,6 +1065,9 @@
           : Solar.fromYmdHms(year, month, day, h, m, 0);
       }
 
+      // Original unadjusted local Gregorian birth date reference (never TST-adjusted)
+      const originalGregorianSolar = rawSolar || dateContextSolar;
+
       const refForOffset = rawSolar || dateContextSolar;
       const birthUtcMs = Date.UTC(
         refForOffset.getYear(),
@@ -1308,33 +1324,16 @@
           return `${hh}:${mm}`;
         };
 
-        const rawSegments = chartList
-          .flatMap(c => (c.intervals || []).map(iv => ({
-            startSec: iv.startSec,
-            endSec: iv.endSec,
-            year: c.year,
-            month: c.month,
-            day: c.day,
-            pillarsLabel: fmtChartCompact(c)
-          })))
-          .filter(seg => seg.endSec - seg.startSec > 1e-6)
-          .sort((a, b) => a.startSec - b.startSec);
+        const rawSegments = chartList.flatMap(c => (c.intervals || []).map(iv => ({
+          startSec: iv.startSec,
+          endSec: iv.endSec,
+          year: c.year,
+          month: c.month,
+          day: c.day,
+          pillarsLabel: fmtChartCompact(c)
+        })));
 
-        const mergedSegments = [];
-        for (const seg of rawSegments) {
-          const prev = mergedSegments[mergedSegments.length - 1];
-          const sameState = prev &&
-            prev.year === seg.year &&
-            prev.month === seg.month &&
-            prev.day === seg.day;
-          const contiguous = prev && Math.abs(prev.endSec - seg.startSec) < 1;
-          if (sameState && contiguous) {
-            prev.endSec = seg.endSec;
-          } else {
-            mergedSegments.push({ ...seg });
-          }
-        }
-
+        const mergedSegments = mergeNuanceSegments(rawSegments);
         const formattedLines = mergedSegments.map(
           seg => `${fmtSec(seg.startSec)}–${fmtSec(seg.endSec)}: ${seg.pillarsLabel}`
         );
@@ -1372,8 +1371,9 @@
         nuance.style.display = 'none';
       }
 
-      // Popular Chinese zodiac year (Chinese New Year boundary) — separate from BaZi Year Pillar (Li Chun)
-      const popularZodiacBranch = getPopularZodiacBranch(effectiveSolar);
+      // Popular Chinese zodiac year (Chinese New Year boundary) uses original unadjusted local Gregorian date —
+      // never effectiveSolar (which may be shifted across midnight by TST). Separate from BaZi Year Pillar (Li Chun).
+      const popularZodiacBranch = getPopularZodiacBranch(originalGregorianSolar);
 
       // Evaluate branch interactions per complete candidate chart when time is unknown;
       // never combine branches across mutually exclusive candidate charts.
