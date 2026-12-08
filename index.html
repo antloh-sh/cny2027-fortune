@@ -106,7 +106,7 @@
     
     /* Cross-fade classes for the ceremony */
     .divining {
-      border-color: #ffd700; /* Brighter gold border during divining */
+      border-color: #ffd700;
       box-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
     }
 
@@ -272,14 +272,14 @@
         <p id="result-strength" style="font-size: 1.05rem; font-weight: bold; color: var(--gold); margin-bottom: 6px;">(Day Master)</p>
         <p id="result-essence" style="font-size: 0.95rem; opacity: 0.95; margin-bottom: 12px;">(Essence)</p>
         
-        <div class="sub-label">Reading</div>
+        <div class="sub-label" id="label-reading-heading">Reading</div>
         <p id="result-strength-status-note" class="provisional-banner"></p>
         <p id="result-strength-desc" style="font-size: 0.95rem; color: var(--ivory); opacity: 0.95; white-space: pre-line; margin-bottom: 8px;">(Description)</p>
         
         <p id="result-strength-note" style="font-size: 0.8rem; opacity: 0.7; font-style: italic; margin-bottom: 8px;"></p>
         <p id="result-uncertain-note" style="font-size: 0.85rem; opacity: 0.9; padding: 8px; background: rgba(232,192,122,0.15); border-radius: 4px; margin-bottom: 12px; display: none;"></p>
         
-        <div class="sub-label">2027 Luck Pillar</div>
+        <div class="sub-label" id="label-luck-pillar-heading">2027 Luck Pillar</div>
         <p id="result-luck" style="font-size: 0.95rem; color: var(--ivory); margin-bottom: 4px;">(Luck Pillar)</p>
         <p id="result-luck-note" style="font-size: 0.75rem; opacity: 0.6; font-style: italic; margin-bottom: 12px;"></p>
         
@@ -295,7 +295,7 @@
         </div>
         
         <details id="nuance-accordion" style="display:none;">
-          <summary id="nuance-summary">Master's Nuance: What if my birth hour was different?</summary>
+          <summary id="nuance-summary">Master's Nuance: How do birth-time boundaries affect this date?</summary>
           <p id="nuance-content">(Alternative pillars)</p>
         </details>
       </div>
@@ -320,7 +320,7 @@
       <div class="section-block" style="background: rgba(0,0,0,0.15); padding: 15px; border-radius: 6px; border-left: 3px solid rgba(232,192,122,0.5);">
         <h3 id="title-zodiac" style="color: var(--gold); margin-top: 0;">Zodiac Outlook</h3>
         <p style="font-size: 0.8rem; opacity: 0.7; font-style: italic; margin-bottom: 12px;">
-          <span id="zodiac-broad-label">Broad annual overview based on your birth-year animal — not a personalized BaZi reading.</span>
+          <span id="zodiac-broad-label">Popular Chinese zodiac overview based on the Chinese New Year boundary — separate from the BaZi Year Pillar (which changes at Li Chun).</span>
         </p>
         <p id="result-zodiac" class="sub-text">(Zodiac)</p>
         <p id="result-zodiac-disclaimer" style="font-size: 0.75rem; opacity: 0.6; font-style: italic; margin-top: 8px;"></p>
@@ -438,8 +438,64 @@
       '子': 'Rat', '丑': 'Ox', '寅': 'Tiger', '卯': 'Rabbit', '辰': 'Dragon', '巳': 'Snake',
       '午': 'Horse', '未': 'Goat', '申': 'Monkey', '酉': 'Rooster', '戌': 'Dog', '亥': 'Pig'
     };
+    const ZODIAC_ANIMAL_EN = {
+      '子': 'Rat', '丑': 'Ox', '寅': 'Tiger', '卯': 'Rabbit', '辰': 'Dragon', '巳': 'Snake',
+      '午': 'Horse', '未': 'Goat', '申': 'Monkey', '酉': 'Rooster', '戌': 'Dog', '亥': 'Pig'
+    };
+    const ZODIAC_ANIMAL_ZH = {
+      '子': '鼠', '丑': '牛', '寅': '虎', '卯': '兔', '辰': '龙', '巳': '蛇',
+      '午': '马', '未': '羊', '申': '猴', '酉': '鸡', '戌': '狗', '亥': '猪'
+    };
+    const STRENGTH_CLASS_ZH = {
+      'strong': '身强',
+      'weak': '身弱',
+      'balanced': '中和',
+      'uncertain': '待定'
+    };
     const LUNAR_MONTH_EN = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'];
     const LUNAR_MONTH_ZH = ['', '正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+
+    // Chinese New Year dates (Gregorian Y-M-D) for popular zodiac boundary classification
+    const CNY_DATES_BY_YEAR = {
+      2024: [2024, 2, 10],
+      2025: [2025, 1, 29],
+      2026: [2026, 2, 17],
+      2027: [2027, 2, 6],
+      2028: [2028, 1, 26]
+    };
+
+    function getPopularZodiacBranch(solarDate) {
+      if (!solarDate) return '未';
+      const y = solarDate.getYear();
+      const m = solarDate.getMonth();
+      const d = solarDate.getDay();
+      let zodiacSolarYear = y;
+      const cny = CNY_DATES_BY_YEAR[y];
+      if (cny) {
+        const [cy, cm, cd] = cny;
+        if (m < cm || (m === cm && d < cd)) {
+          zodiacSolarYear = y - 1;
+        }
+      } else {
+        try {
+          const lunar = solarDate.getLunar();
+          const lYear = lunar.getYear();
+          const cnySolar = Lunar.fromYmd(lYear, 1, 1).getSolar();
+          if (
+            y < cnySolar.getYear() ||
+            (y === cnySolar.getYear() && m < cnySolar.getMonth()) ||
+            (y === cnySolar.getYear() && m === cnySolar.getMonth() && d < cnySolar.getDay())
+          ) {
+            zodiacSolarYear = y - 1;
+          }
+        } catch (e) {
+          if (m < 2 || (m === 2 && d < 4)) zodiacSolarYear = y - 1;
+        }
+      }
+      // 1900 was Rat (子) index 0; 2026 is Horse (午) index 6; 2027 popular zodiac from 6 Feb 2027 is Goat (未) index 7
+      const idx = (((zodiacSolarYear - 1900) % 12) + 12) % 12;
+      return BaziCore.BRANCHES[idx] || '未';
+    }
 
     function resolveCityEntry(cityText, lang) {
       if (!window.CITIES_DATA || !Array.isArray(window.CITIES_DATA)) return null;
@@ -587,10 +643,11 @@
       };
     }
 
-    function evaluateChartBranchInteractions(chartBranches) {
+    function evaluateChartBranchInteractions(chartBranches, popularZodiacBranch) {
       const branches = Array.isArray(chartBranches) ? chartBranches.filter(Boolean) : [];
       const keys = [];
-      if (branches.includes('未')) {
+      // Ben Ming Nian uses popular Chinese zodiac animal (Chinese New Year convention) vs 2027 annual branch '未'
+      if (popularZodiacBranch === '未') {
         keys.push('same_year');
       }
 
@@ -668,15 +725,23 @@
     }
 
     function translatePillar(pillarStr, lang) {
-      if (lang === 'zh' || !pillarStr || pillarStr === '未知' || pillarStr === 'Unknown') return pillarStr;
+      if (!pillarStr || pillarStr === '未知' || pillarStr === 'Unknown') return lang === 'zh' ? '未知' : 'Unknown';
+      if (lang === 'zh') return pillarStr;
       return `${STEM_EN[pillarStr[0]] || pillarStr[0]} ${BRANCH_EN[pillarStr[1]] || pillarStr[1]}`;
     }
 
     function formatVaryingPillar(values, lang) {
       const unique = [...new Set(values.filter(Boolean))];
       if (unique.length === 0) return lang === 'zh' ? '未知' : 'Unknown';
-      const sep = lang === 'zh' ? ' / ' : ' / ';
-      return unique.map(v => translatePillar(v, lang)).join(sep);
+      return unique.map(v => translatePillar(v, lang)).join(' / ');
+    }
+
+    function formatStrengthClassList(list, lang) {
+      if (!Array.isArray(list) || list.length === 0) return '';
+      if (lang === 'zh') {
+        return list.map(k => STRENGTH_CLASS_ZH[k] || k).join('、');
+      }
+      return list.join(', ');
     }
 
     function setBanner(el, visible, msg) {
@@ -723,10 +788,12 @@
         'hetu-cultural-note': text.hetu_cultural_note,
         'title-overview': text.title_overview,
         'label-day-master-essence': text.label_day_master_essence,
+        'label-reading-heading': text.label_reading,
+        'label-luck-pillar-heading': text.label_luck_pillar,
         'title-annual': text.title_annual,
         'title-zodiac': text.title_zodiac,
         'zodiac-broad-label': text.zodiac_broad_label,
-        'title-life-areas': lang === 'en' ? 'Your 2027 Life Areas' : '2027 年生活领域',
+        'title-life-areas': text.title_life_areas,
         'title-career': text.title_career,
         'title-wealth': text.title_wealth,
         'title-health': text.title_health,
@@ -735,10 +802,10 @@
         'label-annual-opportunities': text.label_opportunities,
         'label-annual-cautions': text.label_cautions,
         'label-annual-guidance': text.label_guidance,
-        'title-blessing': lang === 'en' ? "Master's Blessing" : "大师祝语",
-        'ceremony-title': lang === 'en' ? "Preparing your 2027 Fortune Card..." : "正在为您呈献 2027 运程卡...",
-        'btn-skip': lang === 'en' ? "Skip Animation" : "跳过",
-        'disclaimer-text': lang === 'en' 
+        'title-blessing': text.title_blessing,
+        'ceremony-title': text.ceremony_title,
+        'btn-skip': text.btn_skip,
+        'disclaimer-text': lang === 'en'
           ? "Chinese metaphysical interpretations are based on traditional cultural systems and are intended for entertainment and personal reflection. They should not be treated as guaranteed predictions or professional medical, financial, or legal advice."
           : "中华传统命理与生肖解析源于传统文化体系，仅供娱乐与个人参考启发，不构成任何确定性预言，亦不可替代专业医疗、财务或法律建议。"
       };
@@ -955,7 +1022,7 @@
     function generateFortune() {
       const text = UI_TEXT[currentLang];
       const isUnknownTime = document.getElementById('input-unknown-time').checked;
-      const sect = 1; // Default Sect 1 (23:00 day rollover)
+      const sect = 1; // Default Sect 1 (23:00 TST Zi hour day rollover)
       
       const year = parseInt(document.getElementById('input-year').value);
       const month = parseInt(document.getElementById('input-month').value);
@@ -1028,7 +1095,6 @@
         setBanner(lifeProvisionalNoteEl, false);
         setBanner(blessingProvisionalNoteEl, false);
 
-        // TST is applied once inside calculateEightChar() when useTST is true, returning effectiveSolar
         const calcRes = BaziCore.calculateEightChar(rawSolar, sect, city, useTST, historicalOffsetMinutes);
         ec = calcRes.ec;
         lunar = calcRes.lunar;
@@ -1038,8 +1104,7 @@
         mStr = translatePillar(ec.getMonth(), currentLang);
         dStr = translatePillar(ec.getDay(), currentLang);
       } else {
-        // Unknown birth time: never treat a concrete hour (such as 12:00) as an actual or definitive birth time.
-        // A noon context reference is used strictly for date-level lookups and provisional fallback profiles.
+        // Unknown birth time: noon reference is strictly illustrative and not a confirmed birth time.
         const contextRes = BaziCore.calculateEightChar(dateContextSolar, sect, city, useTST, historicalOffsetMinutes);
         effectiveSolar = contextRes.effectiveSolar;
         lunar = contextRes.lunar;
@@ -1077,43 +1142,20 @@
         setBanner(
           unknownNoteEl,
           true,
-          hasAnyVaryingPillar
-            ? (currentLang === 'en'
-                ? 'Birth hour is unknown: pillars that vary across the day are shown as alternatives rather than a single fixed birth chart. See Master’s Nuance for exact local clock intervals.'
-                : '出生时辰不详：当日内会变化的柱位以候选方案呈现，而非单一固定排盘。详见“大师补充”中的当地时间分段。')
-            : (currentLang === 'en'
-                ? 'Birth hour is unknown: Year, Month, and Day pillars are unchanged across this date in local clock time, while Hour remains unknown.'
-                : '出生时辰不详：该日当地时间全天年月日柱一致，时柱仍为未知。')
+          currentLang === 'en'
+            ? 'Illustrative reference only: Because your birth time is unknown, this interpretation uses a noon reference chart for demonstration. It is not a confirmed personal reading.'
+            : '仅供示例参考：由于出生时辰不详，本解读采用正午参考排盘作说明，并非您已确认的个人命盘。'
         );
 
-        if (hasVaryingDayPillar) {
-          const provDayMsg = currentLang === 'en'
-            ? 'Provisional reading: because your birth hour is unknown and the Day Pillar changes during this day, the Day Master and personalized reading below are based on a 12:00 noon date reference and are not definitive.'
-            : '暂定解读：由于出生时辰不详且当日日柱会发生变化，以下日主与个人化解读基于 12:00 正午日期参考，并非最终定论。';
-          setBanner(provisionalNoteEl, true, provDayMsg);
-          setBanner(hetuProvisionalNoteEl, true, provDayMsg);
-          setBanner(annualProvisionalNoteEl, true, provDayMsg);
-          setBanner(lifeProvisionalNoteEl, true, provDayMsg);
-          setBanner(blessingProvisionalNoteEl, true, provDayMsg);
-        } else if (hasVaryingYearPillar || hasVaryingMonthPillar) {
-          const provYmMsg = currentLang === 'en'
-            ? 'Provisional note: your Day Pillar is constant across this date, while Year and/or Month pillars change across the day and Hour is unknown. Noon-reference interpretations are provisional and may vary with actual birth time.'
-            : '暂定说明：当日日柱固定，但年柱和/或月柱会随日内分界变化且时柱未知。正午参考解读仅供暂定参考，实际出生时辰可能有所不同。';
-          setBanner(provisionalNoteEl, true, provYmMsg);
-          setBanner(hetuProvisionalNoteEl, true, provYmMsg);
-          setBanner(annualProvisionalNoteEl, true, provYmMsg);
-          setBanner(lifeProvisionalNoteEl, true, provYmMsg);
-          setBanner(blessingProvisionalNoteEl, true, provYmMsg);
-        } else {
-          const provHourOnlyMsg = currentLang === 'en'
-            ? 'Provisional note: Year, Month, and Day pillars are constant on this date, but Hour is unknown, so full four-pillar strength and hour-specific details remain provisional.'
-            : '暂定说明：当日年月日柱固定，但时柱未知，因此四柱完整强弱与时辰细节仍属暂定参考。';
-          setBanner(provisionalNoteEl, true, provHourOnlyMsg);
-          setBanner(hetuProvisionalNoteEl, false);
-          setBanner(annualProvisionalNoteEl, false);
-          setBanner(lifeProvisionalNoteEl, false);
-          setBanner(blessingProvisionalNoteEl, false);
-        }
+        const noonIllustrativeMsg = currentLang === 'en'
+          ? 'Illustrative reference only: Because your birth time is unknown, downstream items derived from a noon reference are demonstrations rather than confirmed personal conclusions.'
+          : '仅供示例参考：由于出生时辰不详，由正午参考排盘衍生的说明仅作演示，并非已确认的个人定论。';
+
+        setBanner(provisionalNoteEl, true, noonIllustrativeMsg);
+        setBanner(hetuProvisionalNoteEl, true, noonIllustrativeMsg);
+        setBanner(annualProvisionalNoteEl, true, noonIllustrativeMsg);
+        setBanner(lifeProvisionalNoteEl, true, noonIllustrativeMsg);
+        setBanner(blessingProvisionalNoteEl, true, noonIllustrativeMsg);
       }
 
       const hourDisplay = isUnknownTime ? hStr : translatePillar(ec.getTime(), currentLang);
@@ -1143,33 +1185,33 @@
 
         if (hasAnyVaryingPillar && !strengthEval.classificationConsistent) {
           classification = 'uncertain';
+          const formattedCls = formatStrengthClassList(strengthEval.classifications, currentLang);
           setBanner(
             strengthStatusNoteEl,
             true,
             currentLang === 'en'
-              ? `Strength classification is not definitive because pillars vary across the day and birth hour is unknown (candidate classifications across the day differ: ${strengthEval.classifications.join(', ')}). The profile below uses a 12:00 noon reference as a provisional illustration.`
-              : `因当日柱位会变化且出生时辰不详，强弱归类并非定论（日内不同候选柱位的强弱归类存在差异：${strengthEval.classifications.join('、')}）。以下说明基于 12:00 正午参考作暂定示例。`
+              ? `Illustrative reference only: Candidate charts across this date differ in strength classification (${formattedCls}); no single classification is confirmed. Noon reference shown for demonstration.`
+              : `仅供示例参考：本日各候选排盘的强弱归类存在差异（${formattedCls}），尚无单一确定归类；以下为正午参考演示。`
           );
         } else if (hasAnyVaryingPillar) {
           classification = noonClass;
-          const varyDesc = (hasVaryingYearPillar || hasVaryingMonthPillar)
-            ? (currentLang === 'en' ? 'Year/Month pillars vary across the day' : '年/月柱在日内有变化')
-            : (currentLang === 'en' ? 'Day pillar varies across the day' : '日柱在日内有变化');
+          const sharedLabel = formatStrengthClassList([noonClass], currentLang);
           setBanner(
             strengthStatusNoteEl,
             true,
             currentLang === 'en'
-              ? `Provisional strength note: ${varyDesc} and birth hour is unknown. Candidate charts across the day share the "${noonClass}" classification, but this is not a definitive four-pillar reading.`
-              : `暂定强弱说明：${varyDesc}且出生时辰不详。日内各候选排盘的强弱归类同为“${noonClass}”，但并非完整的四柱定论。`
+              ? `Illustrative reference only: Candidate charts share the "${sharedLabel}" classification, but hour is unknown so this is not a confirmed four-pillar reading.`
+              : `仅供示例参考：各候选排盘的强弱归类同为“${sharedLabel}”，但因时辰未知，并非完整四柱定论。`
           );
         } else {
           classification = noonClass;
+          const noonLabel = formatStrengthClassList([noonClass], currentLang);
           setBanner(
             strengthStatusNoteEl,
             true,
             currentLang === 'en'
-              ? 'Provisional strength note: birth hour is unknown, so the reading below is based on three pillars plus a 12:00 noon date reference rather than a complete four-pillar chart.'
-              : '暂定强弱说明：出生时辰不详，以下解读基于三柱与 12:00 正午日期参考，并非完整四柱排盘。'
+              ? `Illustrative reference only: Birth hour is unknown, so this "${noonLabel}" reading uses a noon reference for demonstration rather than a confirmed four-pillar chart.`
+              : `仅供示例参考：出生时辰不详，此“${noonLabel}”说明基于正午参考作演示，并非已确认的完整四柱排盘。`
           );
         }
       }
@@ -1189,7 +1231,7 @@
       const profileData =
         BAZI_PROFILES[currentLang][profileKey] ||
         BAZI_PROFILES[currentLang][`${dayStemEn}_bal`] ||
-        { title: "Your Day Master", essence: "", description: "" };
+        { title: text.label_day_master_essence, essence: "", description: "" };
       
       document.getElementById('result-strength').textContent = profileData.title;
       document.getElementById('result-essence').textContent = profileData.essence || '';
@@ -1216,16 +1258,15 @@
         const curr = luckData.currentIn2027;
         const stem = curr.stem;
         const branch = curr.branch;
-        const translatedStem = currentLang === 'en' ? (STEM_EN[stem] || stem) : stem;
-        const translatedBranch = currentLang === 'en' ? (BRANCH_EN[branch] || branch) : branch;
-        let luckText = `${text.luck_ok}: ${translatedStem} ${translatedBranch}`;
+        const pillarDisplay = currentLang === 'zh'
+          ? `${stem}${branch}`
+          : `${STEM_EN[stem] || stem} ${BRANCH_EN[branch] || branch}`;
+        let luckText = `${text.luck_ok}: ${pillarDisplay}`;
         if (luckData.transition2027) {
           const t = luckData.transition2027;
-          const fromStem = currentLang === 'en' ? (STEM_EN[t.from.stem] || t.from.stem) : t.from.stem;
-          const fromBranch = currentLang === 'en' ? (BRANCH_EN[t.from.branch] || t.from.branch) : t.from.branch;
-          const toStem = currentLang === 'en' ? (STEM_EN[t.to.stem] || t.to.stem) : t.to.stem;
-          const toBranch = currentLang === 'en' ? (BRANCH_EN[t.to.branch] || t.to.branch) : t.to.branch;
-          luckText += `. ${text.luck_transition} ${t.year}-${String(t.month).padStart(2,'0')}: ${fromStem} ${fromBranch} → ${toStem} ${toBranch}`;
+          const fromDisplay = currentLang === 'zh' ? `${t.from.stem}${t.from.branch}` : `${STEM_EN[t.from.stem] || t.from.stem} ${BRANCH_EN[t.from.branch] || t.from.branch}`;
+          const toDisplay = currentLang === 'zh' ? `${t.to.stem}${t.to.branch}` : `${STEM_EN[t.to.stem] || t.to.stem} ${BRANCH_EN[t.to.branch] || t.to.branch}`;
+          luckText += `. ${text.luck_transition} ${t.year}-${String(t.month).padStart(2,'0')}: ${fromDisplay} → ${toDisplay}`;
         }
         luckEl.textContent = luckText;
       } else if (luckData.status === 'unknown_time') {
@@ -1235,8 +1276,8 @@
       }
 
       document.getElementById('result-luck-note').textContent = currentLang === 'en'
-        ? 'The Luck Pillar reading is a traditional illustration. It has not been independently verified.'
-        : '大运解读为传统示意，尚未经过独立外部验证。';
+        ? 'Luck Pillar timing follows traditional solar-term rules from the recorded birth chart.'
+        : '大运起运与交接按传统节气规则推算，供参考。';
 
       const hetuSection = document.getElementById('hetu-section');
       const hetuTable = document.getElementById('hetu-table');
@@ -1251,9 +1292,15 @@
       
       document.getElementById('hetu-cultural-note').textContent = text.hetu_cultural_note;
 
+      // Master's Nuance: merge adjacent intervals that have identical relevant chart pillars (year, month, day)
       const nuance = document.getElementById('nuance-accordion');
       if (isUnknownTime && Array.isArray(chartList) && chartList.length > 0) {
-        const fmtChart = (c) => `${text.chart_year}: ${translatePillar(c.year, currentLang)} | ${text.chart_month}: ${translatePillar(c.month, currentLang)} | ${text.chart_day}: ${translatePillar(c.day, currentLang)}`;
+        const fmtChartCompact = (c) => {
+          const yP = translatePillar(c.year, currentLang);
+          const mP = translatePillar(c.month, currentLang);
+          const dP = translatePillar(c.day, currentLang);
+          return `${yP} / ${mP} / ${dP}`;
+        };
         const fmtSec = (sec) => {
           const clamped = Math.max(0, Math.min(86400, Math.round(sec)));
           const hh = String(Math.floor(clamped / 3600)).padStart(2, '0');
@@ -1261,17 +1308,40 @@
           return `${hh}:${mm}`;
         };
 
-        const sortedEntries = chartList
+        const rawSegments = chartList
           .flatMap(c => (c.intervals || []).map(iv => ({
             startSec: iv.startSec,
             endSec: iv.endSec,
-            label: `${fmtSec(iv.startSec)}–${fmtSec(iv.endSec)}: ${fmtChart(c)}`
+            year: c.year,
+            month: c.month,
+            day: c.day,
+            pillarsLabel: fmtChartCompact(c)
           })))
+          .filter(seg => seg.endSec - seg.startSec > 1e-6)
           .sort((a, b) => a.startSec - b.startSec);
 
+        const mergedSegments = [];
+        for (const seg of rawSegments) {
+          const prev = mergedSegments[mergedSegments.length - 1];
+          const sameState = prev &&
+            prev.year === seg.year &&
+            prev.month === seg.month &&
+            prev.day === seg.day;
+          const contiguous = prev && Math.abs(prev.endSec - seg.startSec) < 1;
+          if (sameState && contiguous) {
+            prev.endSec = seg.endSec;
+          } else {
+            mergedSegments.push({ ...seg });
+          }
+        }
+
+        const formattedLines = mergedSegments.map(
+          seg => `${fmtSec(seg.startSec)}–${fmtSec(seg.endSec)}: ${seg.pillarsLabel}`
+        );
+
         const conventionNote = currentLang === 'en'
-          ? 'Interval labels use local clock time (00:00–24:00) covering the full day continuously without gaps or overlaps.'
-          : '时间段标签采用当地时间（00:00–24:00），连续覆盖全天且无遗漏或重叠。';
+          ? 'Interval labels use local clock time (00:00–24:00) covering the full day continuously without gaps or overlaps. Adjacent intervals with identical pillars are merged. The traditional Zi Hour boundary is 23:00 in True Solar Time; after converting to local clock time (accounting for time zone and True Solar Time offset, such as ~00:18–00:19 in Singapore), the Day Pillar boundary appears at that local clock time.'
+          : '时段标签采用当地钟表时间（00:00–24:00），连续覆盖全天且无遗漏或重叠，相同柱位的相邻区间已合并。传统子时的日柱交接点为真太阳时 23:00；经时区与真太阳时换算为当地钟表时间后（如新加坡约为 00:18–00:19），日柱交接便落在对应钟表时间点。';
 
         const info = boundaryInfo || analyzeUnknownTimeBoundaries(dateContextSolar, chartList, city, useTST, historicalOffsetMinutes);
         let boundarySummary;
@@ -1279,16 +1349,16 @@
           boundarySummary = text.nuance_alt_no_jie;
         } else if (info.liChunOccursAndSplits && info.hasZiHourDayTransition) {
           boundarySummary = currentLang === 'en'
-            ? 'On this selected date, the Li Chun (立春) Solar Term boundary and a 23:00 Zi Hour Day Pillar transition occur across the day’s intervals:'
-            : '在所选日期当天，立春（立春）节气分界与 23:00 子时日柱交接均出现在当日时间段内：';
+            ? 'On this selected date, the Li Chun (立春) solar-term boundary (splitting Year and Month pillars) and a Zi Hour Day Pillar transition both occur across the day:'
+            : '在所选日期当天，立春（立春）节气分界（影响年柱与月柱）与子时日柱交接均出现在当日时间段内：';
         } else if (info.liChunOccursAndSplits) {
           boundarySummary = currentLang === 'en'
-            ? 'On this selected date, the Li Chun (立春) Solar Term boundary occurs and splits the day’s intervals:'
-            : '在所选日期当天，立春（立春）节气分界出现并划分了当日时间段：';
+            ? 'On this selected date, the Li Chun (立春) solar-term boundary occurs and splits the Year and Month pillars:'
+            : '在所选日期当天，立春（立春）节气分界出现并划分了年柱与月柱：';
         } else if (info.hasZiHourDayTransition) {
           boundarySummary = currentLang === 'en'
-            ? 'No Li Chun transition splits this selected date; a 23:00 Zi Hour Day Pillar change occurs across the day’s intervals:'
-            : '所选日期当天无立春交接分界，存在 23:00 子时日柱变化：';
+            ? 'No Li Chun transition splits this selected date; a Zi Hour Day Pillar change occurs across the day:'
+            : '所选日期当天无立春交接分界，存在子时日柱变化：';
         } else {
           boundarySummary = currentLang === 'en'
             ? 'No Li Chun transition splits this selected date; pillar intervals across the day are shown below:'
@@ -1296,23 +1366,26 @@
         }
 
         document.getElementById('nuance-content').textContent =
-          `${conventionNote}\n\n${boundarySummary}\n\n${sortedEntries.map(e => e.label).join('\n')}`;
+          `${conventionNote}\n\n${boundarySummary}\n\n${formattedLines.join('\n')}`;
         nuance.style.display = 'block';
       } else {
         nuance.style.display = 'none';
       }
+
+      // Popular Chinese zodiac year (Chinese New Year boundary) — separate from BaZi Year Pillar (Li Chun)
+      const popularZodiacBranch = getPopularZodiacBranch(effectiveSolar);
 
       // Evaluate branch interactions per complete candidate chart when time is unknown;
       // never combine branches across mutually exclusive candidate charts.
       const interactionItems = [];
       if (!isUnknownTime) {
         const knownBranches = [ec.getDay()[1], ec.getMonth()[1], ec.getYear()[1]].filter(Boolean);
-        evaluateChartBranchInteractions(knownBranches).forEach(key => {
+        evaluateChartBranchInteractions(knownBranches, popularZodiacBranch).forEach(key => {
           interactionItems.push({ key, scopeBadge: null });
         });
       } else {
         const perChartKeySets = chartList.map(c =>
-          evaluateChartBranchInteractions([c.day[1], c.month[1], c.year[1]])
+          evaluateChartBranchInteractions([c.day[1], c.month[1], c.year[1]], popularZodiacBranch)
         );
         const totalCharts = perChartKeySets.length;
         const orderedKeys = [];
@@ -1358,8 +1431,8 @@
           provBranchNote.style.color = 'var(--gold)';
           provBranchNote.style.margin = '0 0 8px 0';
           provBranchNote.textContent = currentLang === 'en'
-            ? 'Provisional note: each candidate birth-time chart is evaluated separately without merging mutually exclusive intervals.'
-            : '暂定说明：各候选排盘分别独立评估，不会将互斥时辰区间的地支合并计算。';
+            ? 'Illustrative note: each candidate birth-time chart is evaluated separately without merging mutually exclusive intervals.'
+            : '示例说明：各候选排盘分别独立评估，不会将互斥时辰区间的地支合并计算。';
           branchList.appendChild(provBranchNote);
         }
         interactionItems.forEach(({ key, scopeBadge }) => {
@@ -1399,12 +1472,11 @@
         document.getElementById('result-annual-guidance').textContent = annualData.guidance;
       }
 
-      const zodiacData = BaziCore.getZodiacYearBranch(effectiveSolar, { Solar, Lunar });
       const ZODIAC_KEYS = {
         '子':'rat','丑':'ox','寅':'tiger','卯':'rabbit','辰':'dragon','巳':'snake',
         '午':'horse','未':'goat','申':'monkey','酉':'rooster','戌':'dog','亥':'pig'
       };
-      const zodiacKey = ZODIAC_KEYS[zodiacData.branch];
+      const zodiacKey = ZODIAC_KEYS[popularZodiacBranch] || 'goat';
       const zodiacProfile = ZODIAC_PROFILES[currentLang][zodiacKey];
       if (zodiacProfile) {
         document.getElementById('result-zodiac').textContent = `${zodiacProfile.title} — ${zodiacProfile.relationship}. ${zodiacProfile.description}`;
@@ -1426,7 +1498,7 @@
       else if (classification === 'weak') blessingKey = 'weak';
       else if (classification === 'uncertain' || classification === 'balanced') blessingKey = 'balanced';
       
-      if (ec.getYear()[1] === '丑') blessingKey = 'transitional';
+      if (popularZodiacBranch === '未') blessingKey = 'transitional';
       
       const blessing = MASTERS_BLESSINGS[currentLang][blessingKey];
       document.getElementById('result-blessing').textContent = blessing;
@@ -1454,7 +1526,6 @@
         return;
       }
 
-      // Reset
       _ceremonyTimeouts.forEach(clearTimeout);
       _ceremonyTimeouts = [];
       
@@ -1463,21 +1534,17 @@
       document.getElementById('ceremony-subtitle').textContent = currentLang === 'en' ? "Aligning the stars..." : "正在推演星辰...";
       goToScreen('screen-ceremony');
 
-      // Sequence
       _ceremonyTimeouts.push(setTimeout(() => {
-        // 0.5s: Switch to divining pose and start the status line cycle
         document.getElementById('ceremony-img').src = './assets/master-divining.webp';
         document.getElementById('ceremony-img').classList.add('divining');
         document.getElementById('ceremony-subtitle').textContent = currentLang === 'en' ? "Reading the Four Pillars..." : "正在解析四柱八字...";
       }, 500));
 
       _ceremonyTimeouts.push(setTimeout(() => {
-        // 2.0s: Third status line
         document.getElementById('ceremony-subtitle').textContent = currentLang === 'en' ? "Channeling the 2027 Fire Goat energy..." : "正在汇聚 2027 火羊能量...";
       }, 2000));
 
       _ceremonyTimeouts.push(setTimeout(() => {
-        // 3.5s: Reveal result
         goToScreen('screen-result');
       }, 3500));
     }
