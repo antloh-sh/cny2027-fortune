@@ -143,23 +143,23 @@ const BRANCH_INTERACTIONS = {
       text: "Your popular Chinese zodiac matches the 2027 Goat year. Keep a steady pace and avoid impulsive changes."
     },
     clash: {
-      title: "Chou–Wei Clash (丑未冲)",
+      title: "Chou–Wei Clash",
       text: "Ox and Goat form a traditional branch clash, suggesting shifts in plans or routine that reward flexibility."
     },
     harmony: {
-      title: "Wu–Wei Six Harmony (午未六合)",
+      title: "Wu–Wei Six Harmony",
       text: "Horse and Goat share a traditional six-harmony pairing, supporting cooperation and constructive ties."
     },
     harm: {
-      title: "Zi–Wei Six Harm (子未相害)",
+      title: "Zi–Wei Six Harm",
       text: "Rat and Goat involve a six-harm relationship, advising clear communication and patience in shared tasks."
     },
     punishment: {
-      title: "Xu–Wei Punishment (戌未相刑)",
+      title: "Xu–Wei Punishment",
       text: "Dog and Goat form part of a traditional punishment dynamic, calling for calm boundaries and careful follow-through."
     },
     partial_harmony: {
-      title: "Wood Frame Harmony Link (亥卯未三合局元素)",
+      title: "Wood Frame Harmony Link",
       text: "Hai or Mao alongside Wei connects with the traditional Wood-frame harmony group, favouring learning and steady progress."
     },
     neutral: {
