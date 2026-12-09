@@ -145,6 +145,19 @@
       padding: 2px 7px;
       margin-bottom: 5px;
     }
+    .interaction-cat-heading {
+      color: var(--gold);
+      font-size: 0.95rem;
+      font-weight: bold;
+      margin: 10px 0 6px 0;
+    }
+    .interaction-empty {
+      font-size: 0.88rem;
+      color: var(--ivory);
+      opacity: 0.85;
+      margin: 4px 0 10px 0;
+      font-style: italic;
+    }
     
     @media (prefers-reduced-motion: reduce) {
       .character-img { animation: none; }
@@ -300,14 +313,16 @@
         </details>
       </div>
 
+      <div class="section-block" id="section-branch-interactions">
+        <h3 id="title-branch-interactions" style="color: var(--gold); margin-top: 0;">Branch Interactions</h3>
+        <div id="result-branch-interaction" style="background: rgba(232,192,122,0.08); border-left: 3px solid var(--gold); padding: 12px; border-radius: 4px;">
+          <div id="branch-list"></div>
+        </div>
+      </div>
+
       <div class="section-block">
         <h3 id="title-annual" style="color: var(--gold); margin-top: 0;">2027 Annual Outlook</h3>
         <p id="result-annual-provisional-note" class="provisional-banner"></p>
-        
-        <div id="result-branch-interaction" style="display: none; background: rgba(232,192,122,0.1); border-left: 3px solid var(--gold); padding: 10px; margin-bottom: 15px; border-radius: 4px;">
-          <div id="branch-list"></div>
-        </div>
-
         <p id="result-annual-outlook" class="sub-text">(Outlook)</p>
         <div class="sub-label" id="label-annual-opportunities">Opportunities</div>
         <p id="result-annual-opportunities" class="sub-text">(Opportunities)</p>
@@ -448,7 +463,13 @@
     const LUNAR_MONTH_EN = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'];
     const LUNAR_MONTH_ZH = ['', '正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
 
-    const { getPopularZodiacBranch, mergeNuanceSegments } = window.BaziAppTestHooks;
+    const {
+      getPopularZodiacBranch,
+      mergeNuanceSegments,
+      evaluateNatalBranchInteractions,
+      evaluateAnnualGoatInteractions,
+      evaluateCandidateChartInteractions
+    } = window.BaziAppTestHooks;
 
     function syncUnknownTimeControls() {
       const unknownCheckbox = document.getElementById('input-unknown-time');
@@ -605,31 +626,6 @@
       };
     }
 
-    function evaluateChartBranchInteractions(chartBranches, popularZodiacBranch) {
-      const branches = Array.isArray(chartBranches) ? chartBranches.filter(Boolean) : [];
-      const keys = [];
-      // Ben Ming Nian uses popular Chinese zodiac animal (Chinese New Year convention) vs 2027 annual branch '未'
-      if (popularZodiacBranch === '未') {
-        keys.push('same_year');
-      }
-
-      const special = new Set();
-      let hasSpecial = false;
-      for (const branch of branches) {
-        if (branch === '丑') { special.add('clash'); hasSpecial = true; }
-        if (branch === '午') { special.add('harmony'); hasSpecial = true; }
-        if (branch === '子') { special.add('harm'); hasSpecial = true; }
-        if (branch === '戌') { special.add('punishment'); hasSpecial = true; }
-        if (branch === '卯' || branch === '亥') { special.add('partial_harmony'); hasSpecial = true; }
-      }
-      special.forEach(k => keys.push(k));
-
-      if (!hasSpecial && !keys.includes('same_year')) {
-        keys.push('neutral');
-      }
-      return keys;
-    }
-
     function saveSession() {
       const data = {
         year: document.getElementById('input-year').value,
@@ -757,6 +753,7 @@
         'label-day-master-essence': text.label_day_master_essence,
         'label-reading-heading': text.label_reading,
         'label-luck-pillar-heading': text.label_luck_pillar,
+        'title-branch-interactions': lang === 'en' ? 'Branch Interactions' : '地支作用',
         'title-annual': text.title_annual,
         'title-zodiac': text.title_zodiac,
         'zodiac-broad-label': text.zodiac_broad_label,
@@ -982,6 +979,46 @@
       input.addEventListener('focus', (e) => renderDropdown(e.target.value));
       document.addEventListener('click', (e) => {
         if (e.target !== input && e.target !== dropdown) dropdown.style.display = 'none';
+      });
+    }
+
+    function renderBranchCategoryBlock(container, headingText, emptyText, items, lang, countLabelFn) {
+      const headingEl = document.createElement('div');
+      headingEl.className = 'interaction-cat-heading';
+      headingEl.textContent = headingText;
+      container.appendChild(headingEl);
+
+      if (!Array.isArray(items) || items.length === 0) {
+        const emptyEl = document.createElement('p');
+        emptyEl.className = 'interaction-empty';
+        emptyEl.textContent = emptyText;
+        container.appendChild(emptyEl);
+        return;
+      }
+
+      items.forEach(item => {
+        if (typeof countLabelFn === 'function') {
+          const badgeText = countLabelFn(item, lang);
+          if (badgeText) {
+            const badge = document.createElement('div');
+            badge.className = 'interaction-scope-badge';
+            badge.textContent = badgeText;
+            container.appendChild(badge);
+          }
+        }
+        const h4 = document.createElement('h4');
+        h4.style.color = 'var(--gold)';
+        h4.style.margin = '3px 0 3px 0';
+        h4.style.fontSize = '0.92rem';
+        h4.textContent = lang === 'zh' ? item.titleZh : item.titleEn;
+
+        const p = document.createElement('p');
+        p.style.fontSize = '0.88rem';
+        p.style.margin = '0 0 8px 0';
+        p.textContent = lang === 'zh' ? item.textZh : item.textEn;
+
+        container.appendChild(h4);
+        container.appendChild(p);
       });
     }
 
@@ -1328,94 +1365,68 @@
       // never effectiveSolar (which may be shifted across midnight by TST). Separate from BaZi Year Pillar (Li Chun).
       const popularZodiacBranch = getPopularZodiacBranch(originalGregorianSolar);
 
-      // Evaluate branch interactions per complete candidate chart when time is unknown;
-      // never combine branches across mutually exclusive candidate charts.
-      const interactionItems = [];
-      if (!isUnknownTime) {
-        const knownBranches = [ec.getDay()[1], ec.getMonth()[1], ec.getYear()[1]].filter(Boolean);
-        evaluateChartBranchInteractions(knownBranches, popularZodiacBranch).forEach(key => {
-          interactionItems.push({ key, scopeBadge: null });
-        });
-      } else {
-        const perChartKeySets = chartList.map(c =>
-          evaluateChartBranchInteractions([c.day[1], c.month[1], c.year[1]], popularZodiacBranch)
-        );
-        const totalCharts = perChartKeySets.length;
-        const orderedKeys = [];
-        const keyCounts = new Map();
-
-        perChartKeySets.forEach(keys => {
-          const uniqueInChart = [...new Set(keys)];
-          uniqueInChart.forEach(k => {
-            if (!orderedKeys.includes(k)) orderedKeys.push(k);
-            keyCounts.set(k, (keyCounts.get(k) || 0) + 1);
-          });
-        });
-
-        const meaningfulKeys = orderedKeys.filter(k => k !== 'neutral');
-        if (meaningfulKeys.length === 0) {
-          interactionItems.push({ key: 'neutral', scopeBadge: null });
-        } else {
-          meaningfulKeys.forEach(k => {
-            const count = keyCounts.get(k) || 0;
-            let scopeBadge = null;
-            if (totalCharts > 1 && count === totalCharts) {
-              scopeBadge = currentLang === 'en'
-                ? 'Consistent across all candidate charts'
-                : '所有候选排盘一致';
-            } else if (totalCharts > 1 && count < totalCharts) {
-              scopeBadge = currentLang === 'en'
-                ? `Possible interaction (occurs in ${count} of ${totalCharts} candidate charts)`
-                : `可能存在的作用（仅出现在 ${totalCharts} 个候选排盘中的 ${count} 个）`;
-            }
-            interactionItems.push({ key: k, scopeBadge });
-          });
-        }
-      }
-
+      // Branch Interactions: Category A (Natal), Category B (Natal vs. 2027 annual 未).
+      // Category C (Popular Zodiac vs. 2027 annual 未) remains exclusively in Zodiac Outlook.
       const branchBox = document.getElementById('result-branch-interaction');
       const branchList = document.getElementById('branch-list');
-      
-      if (interactionItems.length > 0) {
-        branchList.innerHTML = '';
-        if (isUnknownTime && hasAnyVaryingPillar) {
-          const provBranchNote = document.createElement('p');
-          provBranchNote.style.fontSize = '0.82rem';
-          provBranchNote.style.color = 'var(--gold)';
-          provBranchNote.style.margin = '0 0 8px 0';
-          provBranchNote.textContent = currentLang === 'en'
-            ? 'Illustrative note: each candidate birth-time chart is evaluated separately without merging mutually exclusive intervals.'
-            : '示例说明：各候选排盘分别独立评估，不会将互斥时辰区间的地支合并计算。';
-          branchList.appendChild(provBranchNote);
-        }
-        interactionItems.forEach(({ key, scopeBadge }) => {
-          const data = BRANCH_INTERACTIONS[currentLang][key];
-          if (data) {
-            if (scopeBadge) {
-              const badge = document.createElement('div');
-              badge.className = 'interaction-scope-badge';
-              badge.textContent = scopeBadge;
-              branchList.appendChild(badge);
-            }
-            const h4 = document.createElement('h4');
-            h4.style.color = 'var(--gold)';
-            h4.style.margin = '4px 0 5px 0';
-            h4.style.fontSize = '0.95rem';
-            h4.textContent = data.title;
-            
-            const p = document.createElement('p');
-            p.style.fontSize = '0.9rem';
-            p.style.margin = '0 0 10px 0';
-            p.textContent = data.text;
-            
-            branchList.appendChild(h4);
-            branchList.appendChild(p);
-          }
-        });
-        branchBox.style.display = 'block';
+      branchList.innerHTML = '';
+
+      const catAHeading = currentLang === 'en'
+        ? (isUnknownTime ? 'Natal Chart Interactions (Year, Month, Day)' : 'Natal Chart Interactions (Year, Month, Day, Hour)')
+        : (isUnknownTime ? '本命地支作用（年、月、日支）' : '本命地支作用（年、月、日、时支）');
+      const catAEmpty = currentLang === 'en'
+        ? 'No notable natal branch interaction detected.'
+        : '未见明显本命地支作用。';
+
+      const catBHeading = currentLang === 'en'
+        ? 'Natal Branches vs. 2027 Annual Goat (未)'
+        : '本命地支与 2027 流年未羊';
+      const catBEmpty = currentLang === 'en'
+        ? 'No notable interaction with 2027 annual Goat (未) detected.'
+        : '与 2027 流年未羊未见明显作用。';
+
+      if (!isUnknownTime) {
+        const knownPillars = [
+          { pillar: 'year', branch: ec.getYear() ? ec.getYear()[1] : null },
+          { pillar: 'month', branch: ec.getMonth() ? ec.getMonth()[1] : null },
+          { pillar: 'day', branch: ec.getDay() ? ec.getDay()[1] : null },
+          { pillar: 'hour', branch: ec.getTime() ? ec.getTime()[1] : null }
+        ].filter(p => !!p.branch);
+
+        const natalItems = evaluateNatalBranchInteractions(knownPillars);
+        const annualGoatItems = evaluateAnnualGoatInteractions(knownPillars, '未');
+
+        renderBranchCategoryBlock(branchList, catAHeading, catAEmpty, natalItems, currentLang, null);
+        renderBranchCategoryBlock(branchList, catBHeading, catBEmpty, annualGoatItems, currentLang, null);
       } else {
-        branchBox.style.display = 'none';
+        const provBranchNote = document.createElement('p');
+        provBranchNote.style.fontSize = '0.82rem';
+        provBranchNote.style.color = 'var(--gold)';
+        provBranchNote.style.margin = '0 0 8px 0';
+        provBranchNote.textContent = currentLang === 'en'
+          ? 'Illustrative note: each distinct candidate chart is evaluated independently; identical chart configurations are counted once for occurrence counts without merging mutually exclusive intervals.'
+          : '示例说明：各不同候选排盘分别独立评估；相同柱位组合在统计出现次数时仅计一次，不会合并互斥时辰区间。';
+        branchList.appendChild(provBranchNote);
+
+        const summary = evaluateCandidateChartInteractions(chartList, '未');
+        const totalDistinct = summary.distinctChartCount;
+
+        const formatCandidateBadge = (item, lang) => {
+          if (totalDistinct <= 1) return null;
+          if (item.count === totalDistinct) {
+            return lang === 'en'
+              ? 'Consistent across all candidate charts'
+              : '所有候选排盘一致';
+          }
+          return lang === 'en'
+            ? `Possible interaction (in ${item.count} of ${totalDistinct} candidate charts)`
+            : `可能存在（出现在 ${totalDistinct} 个候选排盘中的 ${item.count} 个）`;
+        };
+
+        renderBranchCategoryBlock(branchList, catAHeading, catAEmpty, summary.natalItems, currentLang, formatCandidateBadge);
+        renderBranchCategoryBlock(branchList, catBHeading, catBEmpty, summary.annualGoatItems, currentLang, formatCandidateBadge);
       }
+      branchBox.style.display = 'block';
 
       const annualData = ANNUAL_2027[currentLang][dayStemEn];
       if (annualData) {
