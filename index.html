@@ -717,7 +717,7 @@
     function setLanguage(lang) {
       currentLang = lang;
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-      document.title = lang === 'en' ? '2027 Fire Goat Fortune Pavilion' : '2027 丙午火羊运势阁';
+      document.title = lang === 'en' ? '2027 Fire Goat Fortune Pavilion' : '2027 丁未火羊运势阁';
       document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
       document.getElementById('btn-lang-zh').classList.toggle('active', lang === 'zh');
 
@@ -1538,7 +1538,7 @@
       const isEn = currentLang === 'en';
       let text = isEn
         ? `🐐🔥 2027 Fire Goat Fortune Pavilion\n\n`
-        : `🐐🔥 2027 丙午火羊运势阁\n\n`;
+        : `🐐🔥 2027 丁未火羊运势阁\n\n`;
       if (!isPrivacy) {
         text += isEn
           ? `BaZi Chart: ${f.chartStr}\nDay Master: ${f.dayMaster}\nLuck Pillar: ${f.luck}\n`
@@ -1598,7 +1598,7 @@
       const isEn = currentLang === 'en';
       let text = isEn
         ? `🐐🔥 2027 Fire Goat Fortune Pavilion\n\n`
-        : `🐐🔥 2027 丙午火羊运势阁\n\n`;
+        : `🐐🔥 2027 丁未火羊运势阁\n\n`;
       if (!isPrivacy) {
         text += isEn
           ? `BaZi Chart: ${f.chartStr}\nDay Master: ${f.dayMaster}\n`
@@ -1608,7 +1608,7 @@
         ? `Zodiac: ${f.zodiac}\nMaster's Blessing: ${f.blessing}`
         : `生肖：${f.zodiac}\n大师寄语：${f.blessing}`;
       if (navigator.share) {
-        try { await navigator.share({ title: isEn ? '2027 Fire Goat Fortune Pavilion' : '2027 丙午火羊运势阁', text }); } catch (e) {}
+        try { await navigator.share({ title: isEn ? '2027 Fire Goat Fortune Pavilion' : '2027 丁未火羊运势阁', text }); } catch (e) {}
       } else {
         alert(isEn ? "Share not supported on this browser. Try copying the text instead." : "此浏览器不支持分享。请尝试复制文字。");
       }
@@ -1673,4 +1673,3 @@
   </script>
 </body>
 </html>
-```[cite: 3]
