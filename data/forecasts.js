@@ -206,124 +206,124 @@ const ZODIAC_PROFILES = {
     rat: {
       title: "Rat",
       relationship: "Six Harm relationship with the 2027 Goat year",
-      description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); Six Harm relationship with the 2027 Goat year. Adaptable and observant; focus on clear priorities, steady pacing, and clear communication when sharing plans."
+      description: "Six Harm relationship with the 2027 Goat year. Adaptable and observant; focus on clear priorities, steady pacing, and clear communication when sharing plans."
     },
     ox: {
       title: "Ox",
       relationship: "Six Clash relationship with the 2027 Goat year",
-      description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); Six Clash relationship with the 2027 Goat year. Practical and steady; build extra time buffers around role or schedule changes and keep priorities clear."
+      description: "Six Clash relationship with the 2027 Goat year. Practical and steady; build extra time buffers around role or schedule changes and keep priorities clear."
     },
     tiger: {
       title: "Tiger",
       relationship: "No direct standalone pairing with the 2027 Goat year",
-      description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); no direct standalone pairing with the 2027 Goat year. Energetic and forward-looking; channel drive into focused, well-timed steps."
+      description: "No direct standalone pairing with the 2027 Goat year. Energetic and forward-looking; channel drive into focused, well-timed steps."
     },
     rabbit: {
       title: "Rabbit",
       relationship: "Partial Wood Three Harmony connection with the 2027 Goat year",
-      description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); partial Wood Three Harmony connection with the 2027 Goat year (not a complete combination on its own). Thoughtful and diplomatic; nurture supportive relationships and steady creative or learning habits."
+      description: "Partial Wood Three Harmony connection with the 2027 Goat year (not a complete combination on its own). Thoughtful and diplomatic; nurture supportive relationships and steady creative or learning habits."
     },
     dragon: {
       title: "Dragon",
       relationship: "No direct standalone pairing with the 2027 Goat year",
-      description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); no direct standalone pairing with the 2027 Goat year. Ambitious and capable; pair broad vision with grounded, step-by-step execution."
+      description: "No direct standalone pairing with the 2027 Goat year. Ambitious and capable; pair broad vision with grounded, step-by-step execution."
     },
     snake: {
       title: "Snake",
       relationship: "Shared Fire-element association with the 2027 Fire Goat year",
-      description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); shared Fire-element association with the 2027 Fire Goat year, not a formal branch pairing. Perceptive and measured; rely on careful observation and steady pacing rather than haste."
+      description: "Shared Fire-element association with the 2027 Fire Goat year, not a formal branch pairing. Perceptive and measured; rely on careful observation and steady pacing rather than haste."
     },
     horse: {
       title: "Horse",
       relationship: "Six Harmony relationship with the 2027 Goat year",
-      description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); Six Harmony relationship with the 2027 Goat year. Lively and outgoing; cooperative openings come easily when pace and commitments stay balanced."
+      description: "Six Harmony relationship with the 2027 Goat year. Lively and outgoing; cooperative openings come easily when pace and commitments stay balanced."
     },
     goat: {
       title: "Goat",
       relationship: "Ben Ming Nian (2027 Goat year)",
-      description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); Ben Ming Nian (matching the 2027 Goat year). Gentle and reflective; prioritize rest, clear boundaries, and steady self-care across the year."
+      description: "Ben Ming Nian (matching the 2027 Goat year). Gentle and reflective; prioritize rest, clear boundaries, and steady self-care across the year."
     },
     monkey: {
       title: "Monkey",
       relationship: "No direct standalone pairing with the 2027 Goat year",
-      description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); no direct standalone pairing with the 2027 Goat year. Resourceful and quick-witted; keep commitments clear and avoid taking on too much at once."
+      description: "No direct standalone pairing with the 2027 Goat year. Resourceful and quick-witted; keep commitments clear and avoid taking on too much at once."
     },
     rooster: {
       title: "Rooster",
       relationship: "No direct standalone pairing with the 2027 Goat year",
-      description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); no direct standalone pairing with the 2027 Goat year. Detail-oriented and orderly; refine existing routines and maintain patience with others."
+      description: "No direct standalone pairing with the 2027 Goat year. Detail-oriented and orderly; refine existing routines and maintain patience with others."
     },
     dog: {
       title: "Dog",
       relationship: "Partial punishment relationship with the 2027 Goat branch",
-      description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); a partial punishment relationship with the 2027 Goat branch; the complete Ox–Dog–Goat punishment requires the Ox, Dog, and Goat branches together. Loyal and principled; keep communication clear and calm, and avoid holding onto rigid expectations."
+      description: "A partial punishment relationship with the 2027 Goat branch; the complete Ox–Dog–Goat punishment requires the Ox, Dog, and Goat branches together. Loyal and principled; keep communication clear and calm, and avoid holding onto rigid expectations."
     },
     pig: {
       title: "Pig",
       relationship: "No direct standalone clash or harmony pairing with the 2027 Goat year",
-      description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); no direct standalone clash or harmony pairing with the 2027 Goat year. Warm and generous; protect personal rest and boundaries while supporting shared goals."
+      description: "No direct standalone clash or harmony pairing with the 2027 Goat year. Warm and generous; protect personal rest and boundaries while supporting shared goals."
     }
   },
   zh: {
     rat: {
       title: "生肖鼠（子）",
       relationship: "与 2027 未羊年呈子未相害关系",
-      description: "民间生肖以春节为分界（与以立春为分界的八字年柱不同）；与 2027 未羊年呈子未相害关系。心思敏捷、应变力强，2027 年宜理清重点、稳步前行，沟通协作时多留耐心与清晰约定。"
+      description: "与 2027 未羊年呈子未相害关系。心思敏捷、应变力强，2027 年宜理清重点、稳步前行，沟通协作时多留耐心与清晰约定。"
     },
     ox: {
       title: "生肖牛（丑）",
       relationship: "与 2027 未羊年呈丑未相冲关系",
-      description: "民间生肖以春节为分界（与以立春为分界的八字年柱不同）；与 2027 未羊年呈丑未相冲关系。务实踏实，2027 年若遇安排或分工调整，预留缓冲空间更从容。"
+      description: "与 2027 未羊年呈丑未相冲关系。务实踏实，2027 年若遇安排或分工调整，预留缓冲空间更从容。"
     },
     tiger: {
       title: "生肖虎（寅）",
       relationship: "单独与 2027 未羊年并无直接冲合关系",
-      description: "民间生肖以春节为分界（与以立春为分界的八字年柱不同）；单独与 2027 未羊年并无直接冲合关系。行动力足，2027 年宜把精力集中在少数关键目标上，稳步推进。"
+      description: "单独与 2027 未羊年并无直接冲合关系。行动力足，2027 年宜把精力集中在少数关键目标上，稳步推进。"
     },
     rabbit: {
       title: "生肖兔（卯）",
       relationship: "与 2027 未羊年属木局半合关联",
-      description: "民间生肖以春节为分界（与以立春为分界的八字年柱不同）；与 2027 未羊年属木局半合关联（非单独成局）。温和细腻，2027 年利于拓展良性互动、稳步积累与专心学习。"
+      description: "与 2027 未羊年属木局半合关联（非单独成局）。温和细腻，2027 年利于拓展良性互动、稳步积累与专心学习。"
     },
     dragon: {
       title: "生肖龙（辰）",
       relationship: "单独与 2027 未羊年并无直接冲合关系",
-      description: "民间生肖以春节为分界（与以立春为分界的八字年柱不同）；单独与 2027 未羊年并无直接冲合关系。视野开阔，2027 年宜兼顾长远想法与实际可行的步骤。"
+      description: "单独与 2027 未羊年并无直接冲合关系。视野开阔，2027 年宜兼顾长远想法与实际可行的步骤。"
     },
     snake: {
       title: "生肖蛇（巳）",
       relationship: "与 2027 丁未火羊年属火气相通",
-      description: "民间生肖以春节为分界（与以立春为分界的八字年柱不同）；与 2027 丁未火羊年属火气相通，非正式地支配对。沉着敏锐，2027 年遇事多观察、少急躁，成效更稳。"
+      description: "与 2027 丁未火羊年属火气相通，非正式地支配对。沉着敏锐，2027 年遇事多观察、少急躁，成效更稳。"
     },
     horse: {
       title: "生肖马（午）",
       relationship: "与 2027 未羊年呈午未六合关系",
-      description: "民间生肖以春节为分界（与以立春为分界的八字年柱不同）；与 2027 未羊年呈午未六合关系。开朗积极，2027 年在合作与交流中容易找到合适切入点，保持节奏即可。"
+      description: "与 2027 未羊年呈午未六合关系。开朗积极，2027 年在合作与交流中容易找到合适切入点，保持节奏即可。"
     },
     goat: {
       title: "生肖羊（未）",
       relationship: "2027 年本命年",
-      description: "民间生肖以春节为分界（与以立春为分界的八字年柱不同）；2027 年为本命年。温厚重情，2027 年为本命年，宜重在守成、休养与稳健规划。"
+      description: "2027 年为本命年。温厚重情，2027 年为本命年，宜重在守成、休养与稳健规划。"
     },
     monkey: {
       title: "生肖猴（申）",
       relationship: "单独与 2027 未羊年并无直接冲合关系",
-      description: "民间生肖以春节为分界（与以立春为分界的八字年柱不同）；单独与 2027 未羊年并无直接冲合关系。灵活机智，2027 年宜量力而行，避免同时揽下过多事务。"
+      description: "单独与 2027 未羊年并无直接冲合关系。灵活机智，2027 年宜量力而行，避免同时揽下过多事务。"
     },
     rooster: {
       title: "生肖鸡（酉）",
       relationship: "单独与 2027 未羊年并无直接冲合关系",
-      description: "民间生肖以春节为分界（与以立春为分界的八字年柱不同）；单独与 2027 未羊年并无直接冲合关系。细致严谨，2027 年适合梳理既有事务与日常规范，多一份耐心。"
+      description: "单独与 2027 未羊年并无直接冲合关系。细致严谨，2027 年适合梳理既有事务与日常规范，多一份耐心。"
     },
     dog: {
       title: "生肖狗（戌）",
       relationship: "与 2027 未羊年有戌未相刑的部分关系",
-      description: "民间生肖以春节为分界（与以立春为分界的八字年柱不同）；与 2027 未羊年有戌未相刑的部分关系；完整的丑戌未三刑，则须丑、戌、未三支齐备。重信守诺，2027 年宜保持沟通坦诚、处事留有分寸，避免钻牛角尖。"
+      description: "与 2027 未羊年有戌未相刑的部分关系；完整的丑戌未三刑，则须丑、戌、未三支齐备。重信守诺，2027 年宜保持沟通坦诚、处事留有分寸，避免钻牛角尖。"
     },
     pig: {
       title: "生肖猪（亥）",
       relationship: "单独与 2027 未羊年并无直接冲合关系",
-      description: "民间生肖以春节为分界（与以立春为分界的八字年柱不同）；单独与 2027 未羊年并无直接冲合关系。敦厚包容，2027 年在关照他人之余，也要留意自身休息与界限。"
+      description: "单独与 2027 未羊年并无直接冲合关系。敦厚包容，2027 年在关照他人之余，也要留意自身休息与界限。"
     }
   }
 };
