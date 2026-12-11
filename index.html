@@ -324,6 +324,7 @@
       <div class="section-block">
         <h3 id="title-annual" style="color: var(--gold); margin-top: 0;">2027 Annual Outlook</h3>
         <p id="result-annual-provisional-note" class="provisional-banner"></p>
+        <p id="result-annual-disclaimer" style="font-size: 0.8rem; opacity: 0.75; font-style: italic; margin-bottom: 10px;"></p>
         <p id="result-annual-outlook" class="sub-text">(Outlook)</p>
         <div class="sub-label" id="label-annual-opportunities">Opportunities</div>
         <p id="result-annual-opportunities" class="sub-text">(Opportunities)</p>
@@ -764,6 +765,7 @@
           ? 'These are traditional BaZi branch relationships for cultural reference. They do not predict specific events.'
           : '以下为传统八字地支关系，仅供文化参考，并不代表具体事件必然发生。',
         'title-annual': text.title_annual,
+        'result-annual-disclaimer': text.annual_disclaimer || '',
         'title-zodiac': text.title_zodiac,
         'zodiac-broad-label': text.zodiac_broad_label,
         'title-life-areas': text.title_life_areas,
@@ -1067,7 +1069,6 @@
           : Solar.fromYmdHms(year, month, day, h, m, 0);
       }
 
-      // Original unadjusted local Gregorian birth date reference (never TST-adjusted)
       const originalGregorianSolar = rawSolar || dateContextSolar;
 
       const refForOffset = rawSolar || dateContextSolar;
@@ -1122,7 +1123,6 @@
         mStr = translatePillar(ec.getMonth(), currentLang);
         dStr = translatePillar(ec.getDay(), currentLang);
       } else {
-        // Unknown birth time: noon reference is strictly illustrative and not a confirmed birth time.
         const contextRes = BaziCore.calculateEightChar(dateContextSolar, sect, city, useTST, historicalOffsetMinutes);
         effectiveSolar = contextRes.effectiveSolar;
         lunar = contextRes.lunar;
@@ -1249,7 +1249,7 @@
       const profileData =
         BAZI_PROFILES[currentLang][profileKey] ||
         BAZI_PROFILES[currentLang][`${dayStemEn}_bal`] ||
-        { title: text.label_day_master_essence, essence: "", description: "" };
+        { title: text.label_day_master_essence, essence: "", description: "", careerStrengthNote: "" };
       
       document.getElementById('result-strength').textContent = profileData.title;
       document.getElementById('result-essence').textContent = profileData.essence || '';
@@ -1310,7 +1310,6 @@
       
       document.getElementById('hetu-cultural-note').textContent = text.hetu_cultural_note;
 
-      // Master's Nuance: merge adjacent intervals that have identical relevant chart pillars (year, month, day)
       const nuance = document.getElementById('nuance-accordion');
       if (isUnknownTime && Array.isArray(chartList) && chartList.length > 0) {
         const fmtChartCompact = (c) => {
@@ -1350,11 +1349,11 @@
           boundarySummary = text.nuance_alt_no_jie;
         } else if (info.liChunOccursAndSplits && info.hasZiHourDayTransition) {
           boundarySummary = currentLang === 'en'
-            ? 'On this selected date, the Li Chun (立春) solar-term boundary (splitting Year and Month pillars) and a Zi Hour Day Pillar transition both occur across the day:'
+            ? 'On this selected date, the Li Chun solar-term boundary (splitting Year and Month pillars) and a Zi Hour Day Pillar transition both occur across the day:'
             : '在所选日期当天，立春（立春）节气分界（影响年柱与月柱）与子时日柱交接均出现在当日时间段内：';
         } else if (info.liChunOccursAndSplits) {
           boundarySummary = currentLang === 'en'
-            ? 'On this selected date, the Li Chun (立春) solar-term boundary occurs and splits the Year and Month pillars:'
+            ? 'On this selected date, the Li Chun solar-term boundary occurs and splits the Year and Month pillars:'
             : '在所选日期当天，立春（立春）节气分界出现并划分了年柱与月柱：';
         } else if (info.hasZiHourDayTransition) {
           boundarySummary = currentLang === 'en'
@@ -1373,12 +1372,8 @@
         nuance.style.display = 'none';
       }
 
-      // Popular Chinese zodiac year (Chinese New Year boundary) uses original unadjusted local Gregorian date —
-      // never effectiveSolar (which may be shifted across midnight by TST). Separate from BaZi Year Pillar (Li Chun).
       const popularZodiacBranch = getPopularZodiacBranch(originalGregorianSolar);
 
-      // Branch Interactions: Category A (Natal), Category B (Natal vs. 2027 annual 未).
-      // Category C (Popular Zodiac vs. 2027 annual 未) remains exclusively in Zodiac Outlook.
       const branchBox = document.getElementById('result-branch-interaction');
       const branchList = document.getElementById('branch-list');
       branchList.innerHTML = '';
@@ -1441,6 +1436,10 @@
       branchBox.style.display = 'block';
 
       const annualData = ANNUAL_2027[currentLang][dayStemEn];
+      const annualDisclaimerEl = document.getElementById('result-annual-disclaimer');
+      if (annualDisclaimerEl) {
+        annualDisclaimerEl.textContent = text.annual_disclaimer || '';
+      }
       if (annualData) {
         document.getElementById('result-annual-outlook').textContent = annualData.outlook;
         document.getElementById('result-annual-opportunities').textContent = annualData.opportunities;
@@ -1459,22 +1458,24 @@
       }
       document.getElementById('result-zodiac-disclaimer').textContent = text.zodiac_disclaimer || '';
 
+      const careerNote = profileData.careerStrengthNote ? ` ${profileData.careerStrengthNote}` : '';
       ['career','wealth','health','relationship','growth'].forEach(area => {
         const areaData = WISH_GUIDANCE[currentLang][area][dayStemEn];
         if (areaData) {
           document.getElementById(`result-${area}-outlook`).textContent = areaData.outlook;
           document.getElementById(`result-${area}-opp`).textContent = areaData.opportunities;
           document.getElementById(`result-${area}-caution`).textContent = areaData.cautions;
-          document.getElementById(`result-${area}-guidance`).textContent = areaData.guidance;
+          document.getElementById(`result-${area}-guidance`).textContent = area === 'career'
+            ? `${areaData.guidance}${careerNote}`
+            : areaData.guidance;
         }
       });
 
       let blessingKey = 'balanced';
       if (classification === 'strong') blessingKey = 'strong';
       else if (classification === 'weak') blessingKey = 'weak';
-      else if (classification === 'uncertain' || classification === 'balanced') blessingKey = 'balanced';
-      
-      if (popularZodiacBranch === '未') blessingKey = 'transitional';
+      else if (classification === 'uncertain') blessingKey = 'uncertain';
+      else blessingKey = 'balanced';
       
       const blessing = MASTERS_BLESSINGS[currentLang][blessingKey];
       document.getElementById('result-blessing').textContent = blessing;
@@ -1486,7 +1487,13 @@
       };
       ['career','wealth','health','relationship','growth'].forEach(area => {
         const areaData = WISH_GUIDANCE[currentLang][area][dayStemEn];
-        if (areaData) window._lastFortune.areas[area] = { title: text[`title_${area}`], ...areaData };
+        if (areaData) {
+          window._lastFortune.areas[area] = {
+            title: text[`title_${area}`],
+            ...areaData,
+            guidance: area === 'career' ? `${areaData.guidance}${careerNote}` : areaData.guidance
+          };
+        }
       });
 
       startCeremony();
@@ -1557,7 +1564,7 @@
       }
       text += isEn
         ? `\nMaster's Blessing: ${f.blessing}`
-        : `\n大师寄语：${f.blessing}`;
+        : `\n大师祝语：${f.blessing}`;
       navigator.clipboard.writeText(text).then(() => {
         alert(isEn ? "Copied to clipboard!" : "已复制到剪贴板！");
       }).catch(() => alert(isEn ? "Failed to copy text." : "复制文本失败。"));
@@ -1606,7 +1613,7 @@
       }
       text += isEn
         ? `Zodiac: ${f.zodiac}\nMaster's Blessing: ${f.blessing}`
-        : `生肖：${f.zodiac}\n大师寄语：${f.blessing}`;
+        : `生肖：${f.zodiac}\n大师祝语：${f.blessing}`;
       if (navigator.share) {
         try { await navigator.share({ title: isEn ? '2027 Fire Goat Fortune Pavilion' : '2027 丁未火羊运势阁', text }); } catch (e) {}
       } else {
