@@ -241,7 +241,7 @@ const ZODIAC_PROFILES = {
     goat: {
       title: "Goat",
       relationship: "Ben Ming Nian (2027 Goat year)",
-      description: "Ben Ming Nian (matching the 2027 Goat year). Gentle and reflective; prioritize rest, clear boundaries, and steady self-care across the year."
+      description: "Goat — Ben Ming Nian (2027 Goat year). Gentle and reflective; prioritize rest, clear boundaries, and steady self-care across the year."
     },
     monkey: {
       title: "Monkey",
@@ -303,7 +303,7 @@ const ZODIAC_PROFILES = {
     goat: {
       title: "生肖羊（未）",
       relationship: "2027 年本命年",
-      description: "2027 年为本命年。温厚重情，2027 年为本命年，宜重在守成、休养与稳健规划。"
+      description: "生肖羊（未）— 2027 年本命年。温厚重情，宜重在守成、休养与稳健规划。"
     },
     monkey: {
       title: "生肖猴（申）",
@@ -1136,7 +1136,7 @@ const WISH_GUIDANCE = {
         strong: 'With strong elemental support, Xin Metal has strong standards and clarity; keep room for ease and flexibility so high standards do not turn into self-criticism or friction.',
         weak: 'With lighter elemental support, Xin Metal benefits from steady encouragement, calm routines, and realistic expectations rather than carrying heavy pressure alone.',
         bal: 'With balanced support, Xin Metal can pair careful judgment with steady progress when daily habits stay grounded.',
-        uncertain: 'Because strength is uncertain—such as when birth time is unknown or candidate charts differ—this profile is illustrative only rather than a confirmed reading, and should not be treated as Balanced.'
+        uncertain: 'Because strength is uncertain—such as when birth time is unknown or candidate charts differ—this profile is illustrative only rather than a confirmed reading, and should not be read as Balanced.'
       },
       strengthZh: {
         strong: '日主气势较旺时，标准与洞察力较强，宜多留宽容与弹性，避免过于苛求自己或与他人较真。',
