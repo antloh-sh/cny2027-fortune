@@ -717,12 +717,12 @@
 
     function setLanguage(lang) {
       currentLang = lang;
+      const text = UI_TEXT[lang];
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-      document.title = lang === 'en' ? '2027 Fire Goat Fortune Pavilion' : '2027 丁未火羊运势阁';
+      document.title = lang === 'en' ? '2027 Fire Goat Fortune Pavilion' : text.welcome_title;
       document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
       document.getElementById('btn-lang-zh').classList.toggle('active', lang === 'zh');
 
-      const text = UI_TEXT[lang];
       const ids = {
         'welcome-title': text.welcome_title,
         'welcome-subtitle': text.welcome_subtitle,
