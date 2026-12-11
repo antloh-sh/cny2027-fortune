@@ -67,7 +67,7 @@ const UI_TEXT = {
     label_strength_note: "Strength classification evaluates Day Master support across chart pillars using traditional weighting.",
     label_uncertain_note: "Candidate charts across this unknown-time date produce differing strength classifications; no single classification is confirmed.",
     nuance_alt_no_jie: "No solar-term boundary splits this date; intervals reflect day/hour pillar boundaries across the 24-hour day.",
-    zodiac_disclaimer: "Popular zodiac year follows Chinese New Year (6 February 2027 in 2027), whereas the BaZi Year Pillar changes at Li Chun (4 February 2027). The 2027 annual branch is Goat (未)."
+    zodiac_disclaimer: "Popular zodiac year follows Chinese New Year (6 February 2027 in 2027), whereas the BaZi Year Pillar changes at Li Chun (4 February 2027). The 2027 annual branch is Goat."
   },
   zh: {
     welcome_title: "2027 丁未火羊运程阁",
@@ -204,62 +204,62 @@ const BRANCH_INTERACTIONS = {
 const ZODIAC_PROFILES = {
   en: {
     rat: {
-      title: "Rat (子)",
+      title: "Rat",
       relationship: "Six Harm relationship with the 2027 Goat year",
       description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); Six Harm relationship with the 2027 Goat year. Adaptable and observant; focus on clear priorities, steady pacing, and clear communication when sharing plans."
     },
     ox: {
-      title: "Ox (丑)",
+      title: "Ox",
       relationship: "Six Clash relationship with the 2027 Goat year",
       description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); Six Clash relationship with the 2027 Goat year. Practical and steady; build extra time buffers around role or schedule changes and keep priorities clear."
     },
     tiger: {
-      title: "Tiger (寅)",
+      title: "Tiger",
       relationship: "No direct standalone pairing with the 2027 Goat year",
       description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); no direct standalone pairing with the 2027 Goat year. Energetic and forward-looking; channel drive into focused, well-timed steps."
     },
     rabbit: {
-      title: "Rabbit (卯)",
+      title: "Rabbit",
       relationship: "Partial Wood Three Harmony connection with the 2027 Goat year",
       description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); partial Wood Three Harmony connection with the 2027 Goat year (not a complete combination on its own). Thoughtful and diplomatic; nurture supportive relationships and steady creative or learning habits."
     },
     dragon: {
-      title: "Dragon (辰)",
+      title: "Dragon",
       relationship: "No direct standalone pairing with the 2027 Goat year",
       description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); no direct standalone pairing with the 2027 Goat year. Ambitious and capable; pair broad vision with grounded, step-by-step execution."
     },
     snake: {
-      title: "Snake (巳)",
+      title: "Snake",
       relationship: "Shared Fire-element association with the 2027 Fire Goat year",
       description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); shared Fire-element association with the 2027 Fire Goat year, not a formal branch pairing. Perceptive and measured; rely on careful observation and steady pacing rather than haste."
     },
     horse: {
-      title: "Horse (午)",
+      title: "Horse",
       relationship: "Six Harmony relationship with the 2027 Goat year",
       description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); Six Harmony relationship with the 2027 Goat year. Lively and outgoing; cooperative openings come easily when pace and commitments stay balanced."
     },
     goat: {
-      title: "Goat (未)",
+      title: "Goat",
       relationship: "Ben Ming Nian (2027 Goat year)",
       description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); Ben Ming Nian (matching the 2027 Goat year). Gentle and reflective; prioritize rest, clear boundaries, and steady self-care across the year."
     },
     monkey: {
-      title: "Monkey (申)",
+      title: "Monkey",
       relationship: "No direct standalone pairing with the 2027 Goat year",
       description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); no direct standalone pairing with the 2027 Goat year. Resourceful and quick-witted; keep commitments clear and avoid taking on too much at once."
     },
     rooster: {
-      title: "Rooster (酉)",
+      title: "Rooster",
       relationship: "No direct standalone pairing with the 2027 Goat year",
       description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); no direct standalone pairing with the 2027 Goat year. Detail-oriented and orderly; refine existing routines and maintain patience with others."
     },
     dog: {
-      title: "Dog (戌)",
+      title: "Dog",
       relationship: "Partial punishment relationship with the 2027 Goat branch",
-      description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); a partial punishment relationship with the 2027 Goat branch; the complete 丑戌未 punishment requires the Ox, Dog, and Goat branches together. Loyal and principled; keep communication clear and calm, and avoid holding onto rigid expectations."
+      description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); a partial punishment relationship with the 2027 Goat branch; the complete Ox–Dog–Goat punishment requires the Ox, Dog, and Goat branches together. Loyal and principled; keep communication clear and calm, and avoid holding onto rigid expectations."
     },
     pig: {
-      title: "Pig (亥)",
+      title: "Pig",
       relationship: "No direct standalone clash or harmony pairing with the 2027 Goat year",
       description: "Popular zodiac follows the Chinese New Year boundary (distinct from the BaZi Year Pillar at Li Chun); no direct standalone clash or harmony pairing with the 2027 Goat year. Warm and generous; protect personal rest and boundaries while supporting shared goals."
     }
@@ -396,7 +396,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (丁未), Jia Wood meets 丁 Fire—a Hurting Officer relationship—alongside 未 Earth with hidden stems 己, 丁, and 乙. This pairing highlights self-expression, refinement of ideas, and balancing outward initiative with grounded follow-through.',
+        outlook: 'In 2027 (Ding–Wei), Jia Wood meets Ding Fire—a Hurting Officer relationship—alongside Wei Earth with hidden stems Ji, Ding, and Yi. This pairing highlights self-expression, refinement of ideas, and balancing outward initiative with grounded follow-through.',
         opportunities: 'Refining creative or practical projects, sharing clear ideas constructively, and turning rough concepts into structured plans.',
         cautions: 'Speaking too sharply when impatient, starting too many new initiatives at once, or overlooking practical constraints.',
         guidance: 'Pair bold ideas with a concrete next step and pause before sending candid feedback.'
@@ -503,7 +503,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (丁未), Yi Wood meets 丁 Fire—an Eating God relationship—alongside 未 Earth with hidden stems 己, 丁, and 乙. This points toward thoughtful craft, supportive exchanges, and patient cultivation over rushed showiness.',
+        outlook: 'In 2027 (Ding–Wei), Yi Wood meets Ding Fire—an Eating God relationship—alongside Wei Earth with hidden stems Ji, Ding, and Yi. This points toward thoughtful craft, supportive exchanges, and patient cultivation over rushed showiness.',
         opportunities: 'Polishing a skill or craft, building cooperative goodwill, and working steadily on long-term habits.',
         cautions: 'Over-thinking minor details, hesitating when a simple choice is needed, or taking on too many side requests.',
         guidance: 'Keep your daily routine simple, set a clear decision window, and focus on what you can sustain.'
@@ -610,7 +610,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (丁未), Bing Fire meets 丁 Fire—a Rob Wealth relationship—alongside 未 Earth with hidden stems 己, 丁, and 乙 (where Fire relates to Earth as producing). The year brings lively interaction and shared momentum, calling for clear boundaries and grounded execution.',
+        outlook: 'In 2027 (Ding–Wei), Bing Fire meets Ding Fire—a Rob Wealth relationship—alongside Wei Earth with hidden stems Ji, Ding, and Yi (where Fire relates to Earth as producing). The year brings lively interaction and shared momentum, calling for clear boundaries and grounded execution.',
         opportunities: 'Collaborating with peers, sharing visible work, and turning lively energy into practical output.',
         cautions: 'Over-promising out of enthusiasm, competing unnecessarily, or running on too little rest.',
         guidance: 'Keep commitments realistic, share credit generously, and schedule quiet recovery time.'
@@ -708,7 +708,7 @@ const WISH_GUIDANCE = {
         strong: 'With strong elemental support, Ding Fire has strong inner focus and sensitivity; pair that depth with clear boundaries and regular breaks so you do not carry quiet stress alone.',
         weak: 'With lighter elemental support, Ding Fire benefits from warm backing, calm environments, and paced effort rather than taking on heavy external strain.',
         bal: 'With balanced support, Ding Fire can maintain thoughtful focus and warm connections when pace is kept steady.',
-        uncertain: 'Because strength is uncertain—such as when birth time is unknown or candidate charts differ—this profile is illustrative only rather than a confirmed reading, and should not be treated as Balanced.'
+        uncertain: 'Because strength is uncertain—such as when birth time is unknown or candidate charts differ—this profile is illustrative only rather than a confirmed reading, and should not be read as Balanced.'
       },
       strengthZh: {
         strong: '日主气势较旺时，心思与定力较足，宜注意留出放松空间，避免把压力闷在心里或过度较真。',
@@ -717,7 +717,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (丁未), Ding Fire meets 丁 Fire—a Friend relationship—alongside 未 Earth with hidden stems 己, 丁, and 乙 (where Fire relates to Earth as producing). The year favors focused craft, dependable company, and calm consistency over noisy rush.',
+        outlook: 'In 2027 (Ding–Wei), Ding Fire meets Ding Fire—a Friend relationship—alongside Wei Earth with hidden stems Ji, Ding, and Yi (where Fire relates to Earth as producing). The year favors focused craft, dependable company, and calm consistency over noisy rush.',
         opportunities: 'Deepening specialized skills, working well with like-minded peers, and refining routines that support calm focus.',
         cautions: 'Quietly absorbing too much tension, over-analyzing small remarks, or neglecting rest.',
         guidance: 'Keep your day structured around clear priorities and talk through concerns early with trusted people.'
@@ -824,7 +824,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (丁未), Wu Earth meets 丁 Fire—a Direct Resource relationship—alongside 未 Earth with hidden stems 己, 丁, and 乙. The year highlights supportive learning, steady consolidation, and practical follow-through.',
+        outlook: 'In 2027 (Ding–Wei), Wu Earth meets Ding Fire—a Direct Resource relationship—alongside Wei Earth with hidden stems Ji, Ding, and Yi. The year highlights supportive learning, steady consolidation, and practical follow-through.',
         opportunities: 'Strengthening foundational skills, receiving helpful guidance or mentorship, and consolidating existing plans.',
         cautions: 'Holding onto outdated habits out of comfort, moving too slowly when a timely adjustment helps, or over-burdening yourself.',
         guidance: 'Review what already works, stay open to helpful advice, and take steady, measured steps.'
@@ -931,7 +931,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (丁未), Ji Earth meets 丁 Fire—an Indirect Resource relationship—alongside 未 Earth with hidden stems 己, 丁, and 乙. The year favors practical problem-solving, learning new approaches, and steady upkeep.',
+        outlook: 'In 2027 (Ding–Wei), Ji Earth meets Ding Fire—an Indirect Resource relationship—alongside Wei Earth with hidden stems Ji, Ding, and Yi. The year favors practical problem-solving, learning new approaches, and steady upkeep.',
         opportunities: 'Finding clever, practical solutions to everyday tasks, learning something fresh, and strengthening supportive networks.',
         cautions: 'Worrying over too many small details, second-guessing plans, or over-extending yourself to help others.',
         guidance: 'Focus on high-impact details first, set clear limits on extra tasks, and keep a calm routine.'
@@ -1038,7 +1038,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (丁未), Geng Metal meets 丁 Fire—a Direct Officer relationship—alongside 未 Earth with hidden stems 己, 丁, and 乙 (where Earth relates to Metal as producing). The year brings clear standards and structured expectations, rewarding disciplined effort and steady pacing.',
+        outlook: 'In 2027 (Ding–Wei), Geng Metal meets Ding Fire—a Direct Officer relationship—alongside Wei Earth with hidden stems Ji, Ding, and Yi (where Earth relates to Metal as producing). The year brings clear standards and structured expectations, rewarding disciplined effort and steady pacing.',
         opportunities: 'Clarifying rules and workflows, building reliable habits, and working constructively within structured goals.',
         cautions: 'Feeling overly constrained by strict expectations, pushing through fatigue, or taking on rigid conflict.',
         guidance: 'Keep agreements clear, pace demanding tasks in stages, and leave room for rest.'
@@ -1145,7 +1145,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (丁未), Xin Metal meets 丁 Fire—a Seven Killings relationship—alongside 未 Earth with hidden stems 己, 丁, and 乙 (where Earth relates to Metal as producing). The year may bring sharper demands or fast-moving tasks, making calm boundaries and steady pacing especially valuable.',
+        outlook: 'In 2027 (Ding–Wei), Xin Metal meets Ding Fire—a Seven Killings relationship—alongside Wei Earth with hidden stems Ji, Ding, and Yi (where Earth relates to Metal as producing). The year may bring sharper demands or fast-moving tasks, making calm boundaries and steady pacing especially valuable.',
         opportunities: 'Sharpening core craft, handling high-care tasks methodically, and turning pressure into clear priorities.',
         cautions: 'Reacting defensively under pressure, over-working to prove a point, or letting stress build up quietly.',
         guidance: 'Stay calm when plans shift, clarify what is truly urgent, and protect your recovery time.'
@@ -1252,7 +1252,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (丁未), Ren Water meets 丁 Fire—a Direct Wealth relationship—alongside 未 Earth with hidden stems 己, 丁, and 乙 (where Earth relates to Water as controlling). The year highlights practical resourcefulness and turning broad ideas into concrete arrangements.',
+        outlook: 'In 2027 (Ding–Wei), Ren Water meets Ding Fire—a Direct Wealth relationship—alongside Wei Earth with hidden stems Ji, Ding, and Yi (where Earth relates to Water as controlling). The year highlights practical resourcefulness and turning broad ideas into concrete arrangements.',
         opportunities: 'Focusing on practical results, organizing resources clearly, and building steady working relationships.',
         cautions: 'Spreading yourself across too many directions, overlooking routine details, or letting plans drift without clear dates.',
         guidance: 'Pick two or three clear priorities, set practical milestones, and review progress regularly.'
@@ -1359,7 +1359,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (丁未), Gui Water meets 丁 Fire—an Indirect Wealth relationship—alongside 未 Earth with hidden stems 己, 丁, and 乙 (where Earth relates to Water as controlling). The year favors observant planning, steady budgeting, and taking sensible, measured steps.',
+        outlook: 'In 2027 (Ding–Wei), Gui Water meets Ding Fire—an Indirect Wealth relationship—alongside Wei Earth with hidden stems Ji, Ding, and Yi (where Earth relates to Water as controlling). The year favors observant planning, steady budgeting, and taking sensible, measured steps.',
         opportunities: 'Spotting practical improvements, building steady savings habits, and working calmly on focused tasks.',
         cautions: 'Quiet worry over uncertain outcomes, over-extending on too many small options, or neglecting rest.',
         guidance: 'Keep your daily rhythm calm, choose practical options you can manage well, and talk things through early.'
