@@ -223,7 +223,7 @@ const ZODIAC_PROFILES = {
     rabbit: {
       title: "Rabbit",
       relationship: "Partial Wood Three Harmony connection with the 2027 Goat year",
-      description: "Partial Wood Three Harmony connection with the 2027 Goat year (not a complete combination on its own). Thoughtful and diplomatic; nurture supportive relationships and steady creative or learning habits."
+      description: "(Not a complete combination on its own.) Thoughtful and diplomatic; nurture supportive relationships and steady creative or learning habits."
     },
     dragon: {
       title: "Dragon",
@@ -233,7 +233,7 @@ const ZODIAC_PROFILES = {
     snake: {
       title: "Snake",
       relationship: "Shared Fire-element association with the 2027 Fire Goat year",
-      description: "Shared Fire-element association with the 2027 Fire Goat year, not a formal branch pairing. Perceptive and measured; rely on careful observation and steady pacing rather than haste."
+      description: "Not a formal branch pairing. Perceptive and measured; rely on careful observation and steady pacing rather than haste."
     },
     horse: {
       title: "Horse",
@@ -258,12 +258,12 @@ const ZODIAC_PROFILES = {
     dog: {
       title: "Dog",
       relationship: "Partial punishment relationship with the 2027 Goat branch",
-      description: "A partial punishment relationship with the 2027 Goat branch; the complete Ox–Dog–Goat punishment requires the Ox, Dog, and Goat branches together. Loyal and principled; keep communication clear and calm, and avoid holding onto rigid expectations."
+      description: "The complete Ox–Dog–Goat punishment requires the Ox, Dog, and Goat branches together. Loyal and principled; keep communication clear and calm, and avoid holding onto rigid expectations."
     },
     pig: {
       title: "Pig",
       relationship: "No direct standalone clash or harmony pairing with the 2027 Goat year",
-      description: "No direct standalone clash or harmony pairing with the 2027 Goat year. Warm and generous; protect personal rest and boundaries while supporting shared goals."
+      description: "Warm and generous; protect personal rest and boundaries while supporting shared goals."
     }
   },
   zh: {
@@ -285,7 +285,7 @@ const ZODIAC_PROFILES = {
     rabbit: {
       title: "生肖兔（卯）",
       relationship: "与 2027 未羊年属木局半合关联",
-      description: "与 2027 未羊年属木局半合关联（非单独成局）。温和细腻，2027 年利于拓展良性互动、稳步积累与专心学习。"
+      description: "（非单独成局）。温和细腻，2027 年利于拓展良性互动、稳步积累与专心学习。"
     },
     dragon: {
       title: "生肖龙（辰）",
@@ -295,7 +295,7 @@ const ZODIAC_PROFILES = {
     snake: {
       title: "生肖蛇（巳）",
       relationship: "与 2027 丁未火羊年属火气相通",
-      description: "与 2027 丁未火羊年属火气相通，非正式地支配对。沉着敏锐，2027 年遇事多观察、少急躁，成效更稳。"
+      description: "非正式地支配对。沉着敏锐，2027 年遇事多观察、少急躁，成效更稳。"
     },
     horse: {
       title: "生肖马（午）",
@@ -320,12 +320,12 @@ const ZODIAC_PROFILES = {
     dog: {
       title: "生肖狗（戌）",
       relationship: "与 2027 未羊年有戌未相刑的部分关系",
-      description: "与 2027 未羊年有戌未相刑的部分关系；完整的丑戌未三刑，则须丑、戌、未三支齐备。重信守诺，2027 年宜保持沟通坦诚、处事留有分寸，避免钻牛角尖。"
+      description: "完整的丑戌未三刑，则须丑、戌、未三支齐备。重信守诺，2027 年宜保持沟通坦诚、处事留有分寸，避免钻牛角尖。"
     },
     pig: {
       title: "生肖猪（亥）",
       relationship: "单独与 2027 未羊年并无直接冲合关系",
-      description: "单独与 2027 未羊年并无直接冲合关系。敦厚包容，2027 年在关照他人之余，也要留意自身休息与界限。"
+      description: "敦厚包容，2027 年在关照他人之余，也要留意自身休息与界限。"
     }
   }
 };
@@ -1483,4 +1483,3 @@ const WISH_GUIDANCE = {
     });
   });
 })();
-```[cite: 7]
