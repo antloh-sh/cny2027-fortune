@@ -52,6 +52,7 @@ const UI_TEXT = {
     label_cautions: "Things to watch",
     label_guidance: "Practical guidance",
     title_blessing: "Master's Blessing",
+    title_fortune_card: "Your 2027 Fortune Card",
     ceremony_title: "Preparing your 2027 Fortune Card...",
     btn_skip: "Skip Animation",
     unknown: "Unknown",
@@ -119,6 +120,7 @@ const UI_TEXT = {
     label_cautions: "留心事项",
     label_guidance: "务实建议",
     title_blessing: "大师祝语",
+    title_fortune_card: "您的 2027 年运程卡",
     ceremony_title: "正在为您呈献 2027 运程卡...",
     btn_skip: "跳过",
     unknown: "未知",
@@ -241,7 +243,7 @@ const ZODIAC_PROFILES = {
     goat: {
       title: "Goat",
       relationship: "Ben Ming Nian (2027 Goat year)",
-      description: "Goat — Ben Ming Nian (2027 Goat year). Gentle and reflective; prioritize rest, clear boundaries, and steady self-care across the year."
+      description: "Gentle and reflective; prioritize rest, clear boundaries, and steady self-care across the year."
     },
     monkey: {
       title: "Monkey",
@@ -303,7 +305,7 @@ const ZODIAC_PROFILES = {
     goat: {
       title: "生肖羊（未）",
       relationship: "2027 年本命年",
-      description: "生肖羊（未）— 2027 年本命年。温厚重情，宜重在守成、休养与稳健规划。"
+      description: "温厚重情，宜重在守成、休养与稳健规划。"
     },
     monkey: {
       title: "生肖猴（申）",
