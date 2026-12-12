@@ -1048,8 +1048,8 @@ const WISH_GUIDANCE = {
       annualZh: {
         outlook: '2027 年为丁未年，对庚金而言，天干见 丁 火为“正官”关系，地支 未 土藏干为 己、丁、乙（土与金呈土生金关系）。整体规范与要求较明确，适合稳扎稳打、循序落实。',
         opportunities: '适合梳理规则与流程、打磨专业能力，并与可靠伙伴稳步协作。',
-        cautions: '避免同时接下过多高强度任务，留意因外界要求过高或休息不足带来的紧绷感。',
-        guidance: '围绕少数核心事项安排重心，遇事多对齐预期，并为行程预留缓冲空间。'
+        cautions: '同时接下过多高强度任务，或因外界要求过高、休息不足而感到紧绷。',
+        guidance: '围绕核心事项安排重心，事先对齐约定与预期，分阶段推进并留出休息空间。'
       },
       careerNuanceEn: {
         strong: 'Pair decisive action with listening to colleagues.',
@@ -1156,7 +1156,7 @@ const WISH_GUIDANCE = {
         outlook: '2027 年为丁未年，对辛金而言，天干见 丁 火为“七杀”关系，地支 未 土藏干为 己、丁、乙（土与金呈土生金关系）。整体节奏与要求可能较紧凑，关键在于稳住心态、理清轻重。',
         opportunities: '适合打磨核心技艺、处理讲究细致的任务，并在变化中理出清晰重点。',
         cautions: '遇事过度紧绷或防备心重、硬撑消耗，或把压力闷在心里。',
-        guidance: '遇事先稳住呼吸与节奏，分清轻重缓急，留出休整时间。'
+        guidance: '遇事保持冷静，分清轻重缓急，并守住自己的休整时间。'
       },
       careerNuanceEn: {
         strong: 'Let go of minor flaws once a task meets its goal.',
