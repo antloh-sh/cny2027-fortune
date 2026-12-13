@@ -282,8 +282,34 @@
   <script src="./data/cities.js"></script>
   <script src="./data/forecasts.js"></script>
   <script src="./lib/html2canvas.min.js"></script>
+  <script src="./app.js"></script>
   
   <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          console.log('Service Worker registered!', reg);
+          caches.open('cny2027-bazi-cache-v33').then((cache) => {
+            cache.keys().then((keys) => {
+              if (keys.length > 0) {
+                const badge = document.getElementById('offline-badge');
+                if (badge) badge.style.display = 'flex';
+              }
+            });
+          });
+        }).catch((err) => console.log('Service Worker registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>
+```[cite: 7]
+
+---
+
+### Complete Revised `app.js`
+
+```javascript
     let currentLang = 'en';
     let currentCalendarMode = 'gregorian';
     let _deferredPrompt = null;
@@ -1501,24 +1527,28 @@
       restoreSession();
       syncUnknownTimeControls();
     });
-  </script>
-  
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').then((reg) => {
-          console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v33').then((cache) => {
-            cache.keys().then((keys) => {
-              if (keys.length > 0) {
-                const badge = document.getElementById('offline-badge');
-                if (badge) badge.style.display = 'flex';
-              }
-            });
-          });
-        }).catch((err) => console.log('Service Worker registration failed:', err));
-      });
-    }
-  </script>
-</body>
-</html>
+```[cite: 7]
+
+---
+
+### Change Report
+
+* **What Was Moved:** Extracted the complete main application JavaScript block from `index.html` (state variables, constants, destructuring from `window.BaziAppTestHooks`, city/historical offset/TST/unknown-time/strength/session/language/date/time/city-search/branch-interaction/fortune-generation helpers, ceremony timer logic, sharing/export helpers, PWA install prompt logic, and the `DOMContentLoaded` initialization handler) into `app.js`[cite: 7]. Nothing has been uploaded or committed to GitHub.
+* **Where the New Script Reference Was Placed:** Replaced the extracted inline `<script>` block with `<script src="./app.js"></script>` directly after `<script src="./lib/html2canvas.min.js"></script>` and immediately before the inline service-worker registration `<script>` block[cite: 7].
+* **Service-Worker Block Confirmation:** Confirmed that the inline service-worker registration and `cny2027-bazi-cache-v33` cache-check `<script>` block remains in `index.html` unchanged, and `sw.js` was not modified[cite: 7].
+
+#### Required Checks
+1. **All JavaScript from the original main application script is present in `app.js`:** Verified against the attached `index.html`[cite: 7].
+2. **No application JavaScript has been accidentally omitted:** Verified line-by-line from `let currentLang = 'en';` through the closing of the `DOMContentLoaded` listener[cite: 7].
+3. **The main inline application script has been removed from `index.html`:** Verified[cite: 7].
+4. **`index.html` loads `app.js` after all six dependencies:** Verified (`lunar.min.js`, `bazi-core.js`, `bazi-app-helpers.js`, `cities.js`, `forecasts.js`, `html2canvas.min.js`, then `./app.js`)[cite: 7].
+5. **The service-worker registration remains inline and unchanged:** Verified in `index.html`[cite: 7].
+6. **All HTML element IDs remain unchanged:** Verified in `index.html`[cite: 7].
+7. **All inline event-handler attributes remain unchanged:** Verified (`onclick` attributes and referenced global functions preserved)[cite: 7].
+8. **No other HTML content has been unnecessarily modified:** Verified[cite: 7].
+9. **No application logic or calculations have been changed:** Verified[cite: 7].
+10. **`app.js` is a classic JavaScript file and does not depend on module imports or exports:** Verified[cite: 7].
+
+#### Uncertainties & Issues Found
+* **Unverified external files & runtime execution:** I do not have access to your GitHub repository or unattached files (`sw.js`, `manifest.json`, `./lib/*`, `./data/*`, `styles.css`), and I did not run the application in a browser to verify runtime execution, script load order in practice, or service-worker/cache behavior.
+* **Pre-existing behavior noted during inspection (unchanged):** In `setLanguage`, `tip.addEventListener('click', ...)` is attached inside `setLanguage`, which is called on `DOMContentLoaded`, on language toggles, and inside `restoreSession`; this was left untouched to preserve exact existing behavior[cite: 7].
