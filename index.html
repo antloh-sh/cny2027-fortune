@@ -15,7 +15,7 @@
       <button id="btn-lang-en" class="active" onclick="setLanguage('en')">English</button>
       <button id="btn-lang-zh" onclick="setLanguage('zh')">中文 (简体)</button>
     </div>
-    <div id="offline-badge" style="display: none; background: #2e7d32; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 15px; align-items: center; gap: 5px;">
+    <div id="offline-badge" class="offline-badge" style="display: none;">
       <span>✓</span> <span id="offline-text">Offline Ready</span>
     </div>
     <h1 id="welcome-title">2027 Fire Goat Fortune Pavilion</h1>
@@ -27,66 +27,66 @@
     
     <p id="welcome-subtitle">A culturally respectful and festive web application for your 2027 annual forecast.</p>
     <button onclick="goToScreen('screen-input')" id="btn-start">Begin Your Reading</button>
-    <button id="btn-install-pwa" onclick="installPWA()" style="display:none; background: transparent; color: var(--gold); border: 1px solid var(--gold); margin-top: 10px; font-size: 0.95rem;">Save App to Home Screen</button>
+    <button id="btn-install-pwa" class="btn-install-pwa" onclick="installPWA()" style="display:none;">Save App to Home Screen</button>
   </div>
 
   <!-- SCREEN 2: Input Form -->
-  <div id="screen-input" class="screen" style="position: relative; z-index: 10;">
+  <div id="screen-input" class="screen screen-input">
     <h2 id="input-title">Enter Your Birth Details</h2>
     
-    <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 100%; margin-bottom: 20px; text-align: left;">
+    <div class="form-card">
       
-      <div style="margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between;">
-        <label id="label-calendar" style="color: var(--gold); font-size: 0.9rem;">Calendar</label>
-        <select id="input-calendar" style="padding: 8px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 0.9rem;">
+      <div class="form-row-inline">
+        <label id="label-calendar" class="form-label-inline">Calendar</label>
+        <select id="input-calendar" class="form-select-compact">
           <option value="gregorian" id="opt-gregorian">Gregorian</option>
           <option value="lunar" id="opt-lunar">Lunar</option>
         </select>
       </div>
 
-      <div style="margin-bottom: 15px;">
-        <label id="label-date" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth Date</label>
-        <div style="display: flex; gap: 10px;">
-          <select id="input-year" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;"></select>
-          <select id="input-month" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;"></select>
-          <select id="input-day" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;"></select>
+      <div class="form-group">
+        <label id="label-date" class="form-label">Birth Date</label>
+        <div class="form-flex-row">
+          <select id="input-year" class="form-select-flex"></select>
+          <select id="input-month" class="form-select-flex"></select>
+          <select id="input-day" class="form-select-flex"></select>
         </div>
-        <div id="leap-month-wrapper" style="display: none; margin-top: 10px; align-items: center; gap: 8px;">
-          <input type="checkbox" id="input-leap-month" style="width: 18px; height: 18px;">
-          <label for="input-leap-month" id="label-leap-month" style="color: var(--ivory); cursor: pointer; font-size: 0.9rem;">Is this a Leap Month?</label>
+        <div id="leap-month-wrapper" class="leap-month-wrapper" style="display: none;">
+          <input type="checkbox" id="input-leap-month" class="leap-month-checkbox">
+          <label for="input-leap-month" id="label-leap-month" class="leap-month-label">Is this a Leap Month?</label>
         </div>
       </div>
 
-      <div style="margin-bottom: 15px;">
-        <label id="label-time" style="display: block; margin-bottom: 5px; color: var(--gold);">
+      <div class="form-group">
+        <label id="label-time" class="form-label">
           Birth Time
-          <span id="solar-time-tip" style="cursor: pointer; font-size: 0.85rem; margin-left: 6px; opacity: 0.85;">ℹ️</span>
+          <span id="solar-time-tip" class="solar-time-tip">ℹ️</span>
         </label>
-        <div id="solar-time-tooltip" style="display: none; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 6px; margin-bottom: 10px; font-size: 0.85rem;"></div>
-        <div id="time-inputs" style="display: flex; gap: 10px;">
-          <select id="input-hour" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;"></select>
-          <select id="input-minute" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;"></select>
-          <select id="input-ampm" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
+        <div id="solar-time-tooltip" class="solar-time-tooltip" style="display: none;"></div>
+        <div id="time-inputs" class="form-flex-row">
+          <select id="input-hour" class="form-select-flex"></select>
+          <select id="input-minute" class="form-select-flex"></select>
+          <select id="input-ampm" class="form-select-flex">
             <option value="AM" id="opt-am">AM</option>
             <option value="PM" id="opt-pm">PM</option>
           </select>
         </div>
-        <div style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
-          <input type="checkbox" id="input-unknown-time" style="width: 20px; height: 20px;">
-          <label id="label-unknown-time" for="input-unknown-time" style="color: var(--ivory); cursor: pointer;">Unknown birth time</label>
+        <div class="unknown-time-row">
+          <input type="checkbox" id="input-unknown-time" class="unknown-time-checkbox">
+          <label id="label-unknown-time" for="input-unknown-time" class="unknown-time-label">Unknown birth time</label>
         </div>
       </div>
 
-      <div style="margin-bottom: 15px; position: relative; z-index: 100;">
-        <label id="label-city" style="display: block; margin-bottom: 5px; color: var(--gold);">Birth City</label>
-        <input type="text" id="input-city" placeholder="Search city..." autocomplete="off" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem; box-sizing: border-box;">
-        <div id="city-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: #f5e6c8; border: 2px solid var(--gold); border-top: none; border-radius: 0 0 4px 4px; max-height: 200px; overflow-y: auto; z-index: 9999; box-shadow: 0 4px 6px rgba(0,0,0,0.5);"></div>
+      <div class="city-group">
+        <label id="label-city" class="form-label">Birth City</label>
+        <input type="text" id="input-city" class="city-input" placeholder="Search city..." autocomplete="off">
+        <div id="city-dropdown" class="city-dropdown" style="display: none;"></div>
         <p class="hint" id="hint-pre1980"></p>
       </div>
 
-      <div style="margin-bottom: 15px;">
-        <label id="label-gender" style="display: block; margin-bottom: 5px; color: var(--gold);">Gender (For Luck Pillars)</label>
-        <select id="input-gender" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--gold); background: var(--ivory); font-size: 1rem;">
+      <div class="form-group">
+        <label id="label-gender" class="form-label">Gender (For Luck Pillars)</label>
+        <select id="input-gender" class="form-select-full">
           <option value="male" id="opt-male">Male</option>
           <option value="female" id="opt-female">Female</option>
           <option value="skip" id="opt-skip">Skip / Prefer not to say</option>
@@ -96,56 +96,56 @@
     </div>
 
     <button onclick="generateFortune()" id="btn-reveal">Reveal 2027 Fortune</button>
-    <button onclick="goToScreen('screen-welcome')" style="background: transparent; color: var(--ivory); border: 1px solid var(--ivory);" id="btn-back">Back</button>
+    <button onclick="goToScreen('screen-welcome')" class="btn-secondary-outline" id="btn-back">Back</button>
   </div>
 
   <!-- SCREEN 2.5: Ceremony (ANIMATED) -->
   <div id="screen-ceremony" class="screen">
     <div class="character-container">
-      <div class="bagua-ring" style="animation-duration: 2s; border-width: 4px; opacity: 0.6;"></div>
+      <div class="bagua-ring ceremony-bagua-ring"></div>
       <img id="ceremony-img" src="./assets/master-idle.webp" alt="Fortune Master Divining" class="character-img divining">
     </div>
     <h2 id="ceremony-title">Preparing your 2027 Fortune Card...</h2>
     <p class="ceremony-text" id="ceremony-subtitle">Aligning the stars...</p>
-    <button onclick="skipCeremony()" style="margin-top: 30px; background: transparent; color: var(--ivory); border: 1px solid var(--ivory);" id="btn-skip">Skip Animation</button>
+    <button onclick="skipCeremony()" class="btn-secondary-outline btn-skip-ceremony" id="btn-skip">Skip Animation</button>
   </div>
   
   <!-- SCREEN 3: Fortune Card -->
   <div id="screen-result" class="screen">
     <h2 id="result-title">Your 2027 Fortune Card</h2>
     
-    <div id="fortune-card-body" style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 8px; width: 100%; margin-bottom: 20px; text-align: left;">
+    <div id="fortune-card-body" class="fortune-card-body">
       
       <div class="section-block">
-        <h3 id="title-overview" style="color: var(--gold); margin-top: 0;">Personal BaZi Overview</h3>
-        <p id="result-chart" style="font-size: 1.05rem; font-weight: bold; color: #fff; letter-spacing: 1px; margin-bottom: 8px;">(Chart)</p>
+        <h3 id="title-overview" class="section-title">Personal BaZi Overview</h3>
+        <p id="result-chart" class="result-chart">(Chart)</p>
         <p id="result-unknown-time-note" class="provisional-banner"></p>
         
         <div class="sub-label" id="label-day-master-essence">Your Day Master</div>
         <p id="result-provisional-note" class="provisional-banner"></p>
-        <p id="result-strength" style="font-size: 1.05rem; font-weight: bold; color: var(--gold); margin-bottom: 6px;">(Day Master)</p>
-        <p id="result-essence" style="font-size: 0.95rem; opacity: 0.95; margin-bottom: 12px;">(Essence)</p>
+        <p id="result-strength" class="result-strength">(Day Master)</p>
+        <p id="result-essence" class="result-essence">(Essence)</p>
         
         <div class="sub-label" id="label-reading-heading">Reading</div>
         <p id="result-strength-status-note" class="provisional-banner"></p>
-        <p id="result-strength-desc" style="font-size: 0.95rem; color: var(--ivory); opacity: 0.95; white-space: pre-line; margin-bottom: 8px;">(Description)</p>
+        <p id="result-strength-desc" class="result-strength-desc">(Description)</p>
         
-        <p id="result-strength-note" style="font-size: 0.8rem; opacity: 0.7; font-style: italic; margin-bottom: 8px;"></p>
-        <p id="result-uncertain-note" style="font-size: 0.85rem; opacity: 0.9; padding: 8px; background: rgba(232,192,122,0.15); border-radius: 4px; margin-bottom: 12px; display: none;"></p>
+        <p id="result-strength-note" class="result-strength-note"></p>
+        <p id="result-uncertain-note" class="result-uncertain-note" style="display: none;"></p>
         
         <div class="sub-label" id="label-luck-pillar-heading">2027 Luck Pillar</div>
-        <p id="result-luck" style="font-size: 0.95rem; color: var(--ivory); margin-bottom: 4px;">(Luck Pillar)</p>
-        <p id="result-luck-note" style="font-size: 0.75rem; opacity: 0.6; font-style: italic; margin-bottom: 12px;"></p>
+        <p id="result-luck" class="result-luck">(Luck Pillar)</p>
+        <p id="result-luck-note" class="result-luck-note"></p>
         
         <div id="hetu-section" style="display: none;">
-          <h4 id="title-hetu" style="color: var(--gold); margin: 15px 0 5px 0; font-size: 1rem;">Traditional Five-Element Associations</h4>
+          <h4 id="title-hetu" class="hetu-title">Traditional Five-Element Associations</h4>
           <p id="result-hetu-provisional-note" class="provisional-banner"></p>
           <table class="hetu-table" id="hetu-table">
             <tr><th id="label-lucky-numbers">Lucky Numbers</th><td id="hetu-numbers">—</td></tr>
             <tr><th id="label-lucky-colors">Lucky Colors</th><td id="hetu-colors">—</td></tr>
             <tr><th id="label-lucky-direction">Direction</th><td id="hetu-direction">—</td></tr>
           </table>
-          <p id="hetu-cultural-note" style="font-size: 0.75rem; opacity: 0.65; font-style: italic; margin-top: 8px;"></p>
+          <p id="hetu-cultural-note" class="hetu-cultural-note"></p>
         </div>
         
         <details id="nuance-accordion" style="display:none;">
@@ -155,17 +155,17 @@
       </div>
 
       <div class="section-block" id="section-branch-interactions">
-        <h3 id="title-branch-interactions" style="color: var(--gold); margin-top: 0;">Branch Interactions</h3>
-        <p id="branch-interactions-note" style="font-size: 0.85rem; color: var(--ivory); opacity: 0.85; margin: 0 0 10px 0;">These are traditional BaZi branch relationships for cultural reference. They do not predict specific events.</p>
-        <div id="result-branch-interaction" style="background: rgba(232,192,122,0.08); border-left: 3px solid var(--gold); padding: 12px; border-radius: 4px;">
+        <h3 id="title-branch-interactions" class="section-title">Branch Interactions</h3>
+        <p id="branch-interactions-note" class="branch-interactions-note">These are traditional BaZi branch relationships for cultural reference. They do not predict specific events.</p>
+        <div id="result-branch-interaction" class="branch-interaction-box">
           <div id="branch-list"></div>
         </div>
       </div>
 
       <div class="section-block">
-        <h3 id="title-annual" style="color: var(--gold); margin-top: 0;">2027 Annual Outlook</h3>
+        <h3 id="title-annual" class="section-title">2027 Annual Outlook</h3>
         <p id="result-annual-provisional-note" class="provisional-banner"></p>
-        <p id="result-annual-disclaimer" style="font-size: 0.8rem; opacity: 0.75; font-style: italic; margin-bottom: 10px;"></p>
+        <p id="result-annual-disclaimer" class="annual-disclaimer"></p>
         <p id="result-annual-outlook" class="sub-text">(Outlook)</p>
         <div class="sub-label" id="label-annual-opportunities">Opportunities</div>
         <p id="result-annual-opportunities" class="sub-text">(Opportunities)</p>
@@ -175,17 +175,17 @@
         <p id="result-annual-guidance" class="sub-text">(Guidance)</p>
       </div>
 
-      <div class="section-block" style="background: rgba(0,0,0,0.15); padding: 15px; border-radius: 6px; border-left: 3px solid rgba(232,192,122,0.5);">
-        <h3 id="title-zodiac" style="color: var(--gold); margin-top: 0;">Zodiac Outlook</h3>
-        <p style="font-size: 0.8rem; opacity: 0.7; font-style: italic; margin-bottom: 12px;">
+      <div class="section-block zodiac-card">
+        <h3 id="title-zodiac" class="section-title">Zodiac Outlook</h3>
+        <p class="zodiac-intro">
           <span id="zodiac-broad-label">Popular Chinese zodiac overview based on the Chinese New Year boundary — separate from the BaZi Year Pillar (which changes at Li Chun).</span>
         </p>
         <p id="result-zodiac" class="sub-text">(Zodiac)</p>
-        <p id="result-zodiac-disclaimer" style="font-size: 0.75rem; opacity: 0.6; font-style: italic; margin-top: 8px;"></p>
+        <p id="result-zodiac-disclaimer" class="zodiac-disclaimer"></p>
       </div>
 
       <div class="section-block">
-        <h3 id="title-life-areas" style="color: var(--gold); margin-top: 0;">Your 2027 Life Areas</h3>
+        <h3 id="title-life-areas" class="section-title">Your 2027 Life Areas</h3>
         <p id="result-life-provisional-note" class="provisional-banner"></p>
         
         <div class="life-area">
@@ -249,30 +249,30 @@
         </div>
       </div>
 
-      <div style="text-align: center; margin-top: 20px;">
-        <h3 id="title-blessing" style="color: var(--gold); margin-bottom: 5px;">Master's Blessing</h3>
-        <p id="result-blessing-provisional-note" class="provisional-banner" style="text-align: left;"></p>
-        <p id="result-blessing" style="font-size: 1.5rem; font-weight: bold; color: var(--gold); letter-spacing: 4px;">(Blessing)</p>
+      <div class="blessing-block">
+        <h3 id="title-blessing" class="blessing-title">Master's Blessing</h3>
+        <p id="result-blessing-provisional-note" class="provisional-banner blessing-provisional-note"></p>
+        <p id="result-blessing" class="result-blessing">(Blessing)</p>
       </div>
 
-      <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed rgba(232, 192, 122, 0.5);">
-        <p id="disclaimer-text" style="font-size: 0.8rem; color: var(--ivory); opacity: 0.7; line-height: 1.4;"></p>
+      <div class="disclaimer-block">
+        <p id="disclaimer-text" class="disclaimer-text"></p>
       </div>
 
     </div>
 
-    <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; margin-top: 20px;">
+    <div class="action-buttons">
       <button onclick="goToScreen('screen-input')" id="btn-edit">Edit Details</button>
-      <button onclick="saveFortuneAsPNG()" style="background: #1e88e5; color: white; border: none;" id="btn-save-png">Save Image</button>
-      <button onclick="copyWhatsAppText()" style="background: #25D366; color: white; border: none;" id="btn-copy">Copy Text for WhatsApp</button>
-      <button onclick="shareFortune()" style="background: #8e24aa; color: white; border: none;" id="btn-share">Share</button>
+      <button onclick="saveFortuneAsPNG()" class="btn-save-png" id="btn-save-png">Save Image</button>
+      <button onclick="copyWhatsAppText()" class="btn-copy-wa" id="btn-copy">Copy Text for WhatsApp</button>
+      <button onclick="shareFortune()" class="btn-share" id="btn-share">Share</button>
       
-      <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
-        <input type="checkbox" id="privacy-toggle" style="width: 20px; height: 20px;">
-        <label for="privacy-toggle" style="color: var(--ivory); cursor: pointer; font-size: 0.9rem;" id="label-privacy">Hide Personal Details Before Sharing</label>
+      <div class="privacy-toggle-row">
+        <input type="checkbox" id="privacy-toggle" class="privacy-checkbox">
+        <label for="privacy-toggle" class="privacy-label" id="label-privacy">Hide Personal Details Before Sharing</label>
       </div>
       
-      <button onclick="restartApp()" style="background: transparent; color: #ff6b6b; border: 1px solid #ff6b6b; margin-top: 15px;" id="btn-restart">Restart</button>
+      <button onclick="restartApp()" class="btn-restart" id="btn-restart">Restart</button>
     </div>
   </div>
 
