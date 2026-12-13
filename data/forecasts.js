@@ -922,7 +922,7 @@ const WISH_GUIDANCE = {
       essenceZh: '如田园沃土，务实包容、善于滋养与协调。',
       strengthEn: {
         strong: 'With strong elemental support, Ji Earth has steady patience and capacity; take care not to carry everyone else\'s worries or get bogged down in small details.',
-        weak: 'With lighter elemental support, Ji Earth benefits from clear boundaries, supportive routines, and paced so caring for others does not leave you depleted.',
+        weak: 'With lighter elemental support, Ji Earth benefits from clear boundaries, supportive routines, and pacing so caring for others does not leave you depleted.',
         bal: 'With balanced support, Ji Earth can combine practical care with steady progress when daily tasks stay organized.',
         uncertain: 'Because strength is uncertain—such as when birth time is unknown or candidate charts differ—this profile is illustrative only rather than a confirmed reading, and should not be read as Balanced.'
       },
