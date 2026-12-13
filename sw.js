@@ -1,10 +1,13 @@
-const CACHE_NAME = 'cny2027-bazi-cache-v33';
+const CACHE_NAME = 'cny2027-bazi-cache-v34';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './styles.css',
+  './app.js',
   './lib/lunar.min.js',
   './lib/bazi-core.js',
+  './lib/bazi-app-helpers.js',
   './lib/html2canvas.min.js',
   './data/forecasts.js',
   './data/cities.js',
@@ -26,7 +29,7 @@ self.addEventListener('activate', (e) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME) return caches.delete(key);
+          if (key.startsWith('cny2027-bazi-cache-') && key !== CACHE_NAME) return caches.delete(key);
         })
       );
     })
