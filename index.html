@@ -12,8 +12,8 @@
   <!-- SCREEN 1: Welcome -->
   <div id="screen-welcome" class="screen active">
     <div class="lang-toggle">
-      <button id="btn-lang-en" class="active" onclick="setLanguage('en')">English</button>
-      <button id="btn-lang-zh" onclick="setLanguage('zh')">中文 (简体)</button>
+      <button id="btn-lang-en" class="active">English</button>
+      <button id="btn-lang-zh">中文 (简体)</button>
     </div>
     <div id="offline-badge" class="offline-badge" style="display: none;">
       <span>✓</span> <span id="offline-text">Offline Ready</span>
@@ -26,8 +26,8 @@
     </div>
     
     <p id="welcome-subtitle">A culturally respectful and festive web application for your 2027 annual forecast.</p>
-    <button onclick="goToScreen('screen-input')" id="btn-start">Begin Your Reading</button>
-    <button id="btn-install-pwa" class="btn-install-pwa" onclick="installPWA()" style="display:none;">Save App to Home Screen</button>
+    <button id="btn-start">Begin Your Reading</button>
+    <button id="btn-install-pwa" class="btn-install-pwa" style="display:none;">Save App to Home Screen</button>
   </div>
 
   <!-- SCREEN 2: Input Form -->
@@ -95,8 +95,8 @@
 
     </div>
 
-    <button onclick="generateFortune()" id="btn-reveal">Reveal 2027 Fortune</button>
-    <button onclick="goToScreen('screen-welcome')" class="btn-secondary-outline" id="btn-back">Back</button>
+    <button id="btn-reveal">Reveal 2027 Fortune</button>
+    <button class="btn-secondary-outline" id="btn-back">Back</button>
   </div>
 
   <!-- SCREEN 2.5: Ceremony (ANIMATED) -->
@@ -107,7 +107,7 @@
     </div>
     <h2 id="ceremony-title">Preparing your 2027 Fortune Card...</h2>
     <p class="ceremony-text" id="ceremony-subtitle">Aligning the stars...</p>
-    <button onclick="skipCeremony()" class="btn-secondary-outline btn-skip-ceremony" id="btn-skip">Skip Animation</button>
+    <button class="btn-secondary-outline btn-skip-ceremony" id="btn-skip">Skip Animation</button>
   </div>
   
   <!-- SCREEN 3: Fortune Card -->
@@ -262,17 +262,17 @@
     </div>
 
     <div class="action-buttons">
-      <button onclick="goToScreen('screen-input')" id="btn-edit">Edit Details</button>
-      <button onclick="saveFortuneAsPNG()" class="btn-save-png" id="btn-save-png">Save Image</button>
-      <button onclick="copyWhatsAppText()" class="btn-copy-wa" id="btn-copy">Copy Text for WhatsApp</button>
-      <button onclick="shareFortune()" class="btn-share" id="btn-share">Share</button>
+      <button id="btn-edit">Edit Details</button>
+      <button class="btn-save-png" id="btn-save-png">Save Image</button>
+      <button class="btn-copy-wa" id="btn-copy">Copy Text for WhatsApp</button>
+      <button class="btn-share" id="btn-share">Share</button>
       
       <div class="privacy-toggle-row">
         <input type="checkbox" id="privacy-toggle" class="privacy-checkbox">
         <label for="privacy-toggle" class="privacy-label" id="label-privacy">Hide Personal Details Before Sharing</label>
       </div>
       
-      <button onclick="restartApp()" class="btn-restart" id="btn-restart">Restart</button>
+      <button class="btn-restart" id="btn-restart">Restart</button>
     </div>
   </div>
 
