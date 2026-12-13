@@ -1010,7 +1010,8 @@ function generateFortune() {
   const zodiacKey = ZODIAC_KEYS[popularZodiacBranch] || 'goat';
   const zodiacProfile = ZODIAC_PROFILES[currentLang][zodiacKey];
   if (zodiacProfile) {
-	document.getElementById('result-zodiac').textContent = `${zodiacProfile.title} — ${zodiacProfile.relationship}. ${zodiacProfile.description}`;
+	const sep = currentLang === 'zh' ? '。' : '. ';
+	document.getElementById('result-zodiac').textContent = `${zodiacProfile.title} — ${zodiacProfile.relationship}${sep}${zodiacProfile.description}`;
   }
   document.getElementById('result-zodiac-disclaimer').textContent = text.zodiac_disclaimer || '';
 
