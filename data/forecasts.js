@@ -496,7 +496,7 @@ const WISH_GUIDANCE = {
         strong: 'With strong elemental support, Yi Wood has steady stamina and resourcefulness; balance flexibility with clear boundaries so you do not over-accommodate or scatter focus.',
         weak: 'With lighter elemental support, Yi Wood does best when leaning on supportive relationships, gentle routines, and realistic pacing rather than stretching thin for everyone.',
         bal: 'With balanced support, Yi Wood can adapt smoothly to changing conditions while keeping a dependable core routine.',
-        uncertain: 'Because strength is uncertain—such as when birth time is unknown or candidate charts differ—this profile is illustrative only rather than a confirmed reading, and should not be treated as Balanced.'
+        uncertain: 'Because strength is uncertain—such as when birth time is unknown or candidate charts differ—this profile is illustrative only rather than a confirmed reading, and should not be read as Balanced.'
       },
       strengthZh: {
         strong: '日主气势较旺时，耐力与应变力较足，宜把握边界，避免过度迁就他人或分散精力。',
@@ -714,21 +714,21 @@ const WISH_GUIDANCE = {
       },
       strengthZh: {
         strong: '日主气势较旺时，心思与定力较足，宜注意留出放松空间，避免把压力闷在心里或过度较真。',
-        weak: '日主支持较轻时，更适合依靠温和环境、可靠助力与适度步调，不宜承受过多额外负担。',
+        weak: '日主支持较轻时，更适合依靠温和环境、可靠助力与适度步调，不必承受过多额外负担。',
         bal: '日主支持相对匀称，在节奏平稳时，较能兼顾细心投入与人际温度。',
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Ding Fire meets Ding Fire—a Friend relationship—alongside Wei Earth with hidden stems Ji, Ding, and Yi (where Fire relates to Earth as producing). The year favors focused craft, dependable company, and calm consistency over noisy rush.',
-        opportunities: 'Deepening specialized skills, working well with like-minded peers, and refining routines that support calm focus.',
-        cautions: 'Quietly absorbing too much tension, over-analyzing small remarks, or neglecting rest.',
-        guidance: 'Keep your day structured around clear priorities and talk through concerns early with trusted people.'
+        outlook: 'In 2027 (Ding–Wei), Ding Fire meets Ding Fire in a Friend relationship, alongside Wei Earth containing the hidden stems Ji, Ding and Yi. This traditional combination highlights shared interests, personal initiative and the value of dependable connections. Progress is best supported by focused effort, cooperation and a steady pace rather than comparison or unnecessary competition.',
+        opportunities: 'Deepen an area of expertise, exchange ideas with like-minded people, and turn personal interests into practical achievements.',
+        cautions: 'Comparing your progress with others, keeping concerns to yourself, or spending too much energy perfecting minor details.',
+        guidance: 'Set a few meaningful priorities, communicate concerns early, and make room for both collaboration and personal recovery.'
       },
       annualZh: {
-        outlook: '2027 年为丁未年，对丁火而言，天干见 丁 火为“比肩”关系，地支 未 土藏干为 己、丁、乙（火与土呈火生土关系）。整体更适合踏实专研、稳健同行，而非盲目张扬。',
-        opportunities: '适合深化专业细节、与理念相近的伙伴合作，并建立安静高效的日常习惯。',
-        cautions: '默默积压情绪、对他人言语多虑，或作息不规律。',
-        guidance: '按重点安排每日节奏，有困惑及时与可信赖的人坦诚交流。'
+        outlook: '2027 年为丁未年，丁火日主遇丁火流年，形成比肩关系；未土藏干为己、丁、乙。此组合在传统命理中侧重共同目标、自主行动与伙伴关系。与其比较或争强，不如专注自身所长、善用合作，并以稳健节奏逐步落实计划。',
+        opportunities: '深化专业能力，与志同道合的人交流切磋，并将个人兴趣转化为实际成果。',
+        cautions: '避免过度比较、把心事长期藏在心里，或因过分追求细节而耗费太多精力。',
+        guidance: '选定几个重要目标，及早沟通心中疑虑，并为合作与休息预留适当空间。'
       },
       careerNuanceEn: {
         strong: 'Share responsibilities rather than holding everything tightly.',
@@ -744,66 +744,66 @@ const WISH_GUIDANCE = {
       },
       areasEn: {
         career: {
-          outlook: 'Emphasizes careful attention to detail, reliability, and steady collaboration.',
-          opportunities: 'Analytical or specialized tasks, quiet problem-solving, and learning alongside peers.',
-          cautions: 'Carrying unvoiced frustration or taking on extra work without clear credit or time.',
-          guidance: 'Keep written notes of agreements and set realistic timelines.'
+          outlook: 'Highlights specialist knowledge, careful execution and dependable working relationships.',
+          opportunities: 'Improve an existing process, share expertise with colleagues, or take responsibility for a well-defined project.',
+          cautions: 'Taking on extra duties quietly or delaying completion while trying to perfect every detail.',
+          guidance: 'Agree on responsibilities and deadlines at the outset, and raise workload concerns before they accumulate.'
         },
         wealth: {
-          outlook: 'Focuses on prudent planning, avoiding unnecessary risks, and keeping finances transparent.',
-          opportunities: 'Reviewing budgets, building gradual reserves, and making well-researched choices.',
-          cautions: 'Financial worry leading to inaction or making hasty choices to ease anxiety.',
-          guidance: 'Review numbers calmly on a set schedule and avoid rushed decisions.'
+          outlook: 'Favours thoughtful financial organisation and measured decisions over impulsive spending.',
+          opportunities: 'Review recurring expenses, strengthen regular savings and plan ahead for larger commitments.',
+          cautions: 'Letting social comparisons, emotional spending or financial worries influence decisions.',
+          guidance: 'Set a realistic budget, review it regularly and allow time to consider non-essential purchases.'
         },
         health: {
-          outlook: 'Centers on restorative rest, eye and posture care, and emotional calm.',
-          opportunities: 'Quiet evenings, gentle walks, and consistent sleep hours.',
-          cautions: 'Staying up late or letting subtle tension linger without release. (General wellbeing guidance only, not medical advice.)',
-          guidance: 'Protect a wind-down window each night and step away from screens periodically.'
+          outlook: 'Emphasizes a balanced routine, restorative rest and making space to unwind.',
+          opportunities: 'Establish regular sleep habits, enjoy gentle physical activity and take short breaks during demanding days.',
+          cautions: 'Allowing busy schedules or prolonged screen time to crowd out rest and relaxation.',
+          guidance: 'Maintain a consistent daily rhythm, take regular breaks and make time for activities that help you unwind. (General wellbeing guidance only, not medical advice.)'
         },
         relationship: {
-          outlook: 'Highlights genuine care, attentive listening, and steady presence.',
-          opportunities: 'Meaningful one-on-one time and small acts of thoughtfulness.',
-          cautions: 'Reading too much into silence or withdrawing when tired.',
-          guidance: 'Ask directly when unsure and share how you are really feeling.'
+          outlook: 'Encourages sincere communication, mutual understanding and thoughtful attention to others.',
+          opportunities: 'Spend meaningful time with family and friends, and strengthen connections through small acts of care.',
+          cautions: 'Assuming others understand unspoken feelings or withdrawing when misunderstandings arise.',
+          guidance: 'Express your needs calmly, listen without rushing to respond, and clarify matters before they become bigger concerns.'
         },
         growth: {
-          outlook: 'Encourages thoughtful reflection, reading, and mastering a craft step by step.',
-          opportunities: 'Journaling, studying a focused subject, and building calm habits.',
-          cautions: 'Perfectionism delaying completion or isolating yourself too long.',
-          guidance: 'Share your progress with a trusted friend or mentor and aim for steady completion.'
+          outlook: 'Supports focused learning, creative development and gradual mastery of a chosen interest.',
+          opportunities: 'Take a course, keep a learning journal or develop a personal project at a manageable pace.',
+          cautions: 'Overthinking, perfectionism or spending too long preparing without putting ideas into practice.',
+          guidance: 'Set small milestones, complete one stage at a time and share your progress with someone you trust.'
         }
       },
       areasZh: {
         career: {
-          outlook: '侧重细致把关、稳妥配合与专业积累。',
-          opportunities: '处理需要细心与耐心的事务，在团队中发挥稳定作用。',
-          cautions: '默默扛下额外工作，或因担心出错而过度紧绷。',
-          guidance: '重要事项留书面记录，合理评估完成时间。'
+          outlook: '发挥专业所长，注重细节落实，并建立可靠的工作配合。',
+          opportunities: '改善现有流程、分享专业经验，或负责范围明确的项目。',
+          cautions: '默默承担额外事务，或因过度追求完美而拖慢进度。',
+          guidance: '事先厘清职责与期限，工作量增加时及早沟通。'
         },
         wealth: {
-          outlook: '重在稳健规划、控制风险与清晰账目。',
-          opportunities: '梳理收支结构、稳步累积储蓄，做足功课再作决定。',
-          cautions: '因焦虑而草率决定，或因顾虑过多而迟迟不整理账目。',
-          guidance: '固定时间平静盘点财务，不急不躁。'
+          outlook: '重视财务整理与审慎安排，避免冲动消费。',
+          opportunities: '检视固定开支、建立定期储蓄习惯，并为较大的支出提前规划。',
+          cautions: '因攀比、情绪或过度担忧而影响财务判断。',
+          guidance: '制定切实可行的预算，定期检视，非必要消费不妨多考虑一天。'
         },
         health: {
-          outlook: '重在充足休息、护眼舒缓与情绪平稳。',
-          opportunities: '保持规律睡眠、晚间安静放松与温和散步。',
-          cautions: '熬夜或长期处于轻微紧绷状态。（以上仅为一般身心保健参考，不构成医疗建议。）',
-          guidance: '每晚留出放空与休整时间，定时离开电子屏幕。'
+          outlook: '注重生活规律、适度休息与身心放松。',
+          opportunities: '保持规律睡眠、进行温和活动，并在忙碌时适当休息。',
+          cautions: '工作或日常事务过多，挤压了休息与放松的时间。',
+          guidance: '建立稳定的生活节奏，适时离开屏幕，并安排有助放松的活动。（以上仅为一般身心保健参考，不构成医疗建议。）'
         },
         relationship: {
-          outlook: '重在真诚倾听、细心体贴与长久陪伴。',
-          opportunities: '多做一对一深入交流，用贴心小举动表达关心。',
-          cautions: '过度揣测他人态度，或疲惫时选择封闭自己。',
-          guidance: '有疑问直接沟通，适度表达真实感受。'
+          outlook: '重视真诚沟通、彼此理解与细心关怀。',
+          opportunities: '多与家人朋友相聚，通过日常关怀增进感情。',
+          cautions: '期待他人自然明白自己的心意，或遇到误会时选择沉默退缩。',
+          guidance: '平和表达自己的需要，耐心倾听，并及时厘清误会。'
         },
         growth: {
-          outlook: '适合静心阅读、深度思考与循序精进。',
-          opportunities: '写反思笔记、专研感兴趣的课题，养成稳定习惯。',
-          cautions: '追求完美拖慢进度，或长时间独自闷头摸索。',
-          guidance: '适度与良师益友交流，重在稳步完成。'
+          outlook: '适合专注学习、发挥创意，并逐步深化个人兴趣。',
+          opportunities: '参加课程、记录学习心得，或按自己的步调发展个人计划。',
+          cautions: '思虑过多、过分追求完美，或长期准备却迟迟没有行动。',
+          guidance: '设定小阶段目标，逐步完成，并适时与信任的人交流成果。'
         }
       }
     },
