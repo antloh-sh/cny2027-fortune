@@ -398,7 +398,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Jia Wood encounters Ding Fire as Hurting Officer alongside Wei Earth with hidden stems Ji, Ding and Yi (where Wood relates to Earth as controlling). This combination brings active expression, constructive refinement and a need to anchor ideas in practical limits and steady pacing rather than rushing ahead.',
+        outlook: 'In 2027 (Ding–Wei), Jia Wood encounters Ding Fire as Hurting Officer alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination brings active expression, constructive refinement and a need to anchor ideas in practical limits and steady pacing rather than rushing ahead.',
         opportunities: 'Refining creative or practical methods, sharing clear ideas constructively and turning early concepts into structured plans.',
         cautions: 'Speaking too bluntly when impatient, opening too many fronts at once or overlooking practical time and resource constraints.',
         guidance: 'Pair fresh ideas with a concrete next step, listen before locking in decisions and keep a measured rhythm.'
@@ -505,7 +505,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Yi Wood meets Ding Fire as Eating God alongside Wei Earth with hidden stems Ji, Ding and Yi (where Wood relates to Earth as controlling). This combination favours thoughtful craft, supportive exchanges and steady cultivation over rushed showiness.',
+        outlook: 'In 2027 (Ding–Wei), Yi Wood meets Ding Fire as Eating God alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination favours thoughtful craft, supportive exchanges and steady cultivation over rushed showiness.',
         opportunities: 'Polishing a skill or craft, building cooperative goodwill and working steadily on long-term habits.',
         cautions: 'Over-thinking minor details, hesitating when a simple choice is needed or taking on too many side requests.',
         guidance: 'Keep daily routines simple, set a clear decision window and focus on what you can sustain.'
@@ -612,7 +612,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Bing Fire encounters Ding Fire as Rob Wealth alongside Wei Earth with hidden stems Ji, Ding and Yi (where Fire relates to Earth as producing). This combination brings lively interaction, shared momentum and output energy, calling for clear boundaries and steady follow-through.',
+        outlook: 'In 2027 (Ding–Wei), Bing Fire encounters Ding Fire as Rob Wealth alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination brings lively interaction, shared momentum and output energy, calling for clear boundaries and steady follow-through.',
         opportunities: 'Collaborating with peers, sharing visible work and turning active momentum into practical outcomes.',
         cautions: 'Over-promising out of enthusiasm, competing unnecessarily or running on too little rest.',
         guidance: 'Keep commitments realistic, share credit generously and schedule quiet recovery time.'
@@ -826,7 +826,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Wu Earth meets Ding Fire as Direct Resource alongside Wei Earth with hidden stems Ji, Ding and Yi (where Earth shares the same element with Wei). This combination highlights supportive learning, steady consolidation and practical follow-through.',
+        outlook: 'In 2027 (Ding–Wei), Wu Earth meets Ding Fire as Direct Resource alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination highlights supportive learning, steady consolidation and practical follow-through.',
         opportunities: 'Strengthening foundational skills, receiving helpful guidance or mentorship and consolidating existing plans.',
         cautions: 'Holding onto outdated habits out of comfort, adjusting too slowly when change helps or over-burdening yourself.',
         guidance: 'Review what already works, stay open to practical advice and take steady, measured steps.'
@@ -933,7 +933,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Ji Earth meets Ding Fire as Indirect Resource alongside Wei Earth with hidden stems Ji, Ding and Yi (where Earth shares the same element with Wei). This combination favours practical problem-solving, learning new approaches and steady upkeep.',
+        outlook: 'In 2027 (Ding–Wei), Ji Earth meets Ding Fire as Indirect Resource alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination favours practical problem-solving, learning new approaches and steady upkeep.',
         opportunities: 'Finding practical solutions to everyday tasks, learning fresh approaches and strengthening supportive networks.',
         cautions: 'Worrying over too many small details, second-guessing plans or over-extending yourself to help others.',
         guidance: 'Focus on high-impact details first, set clear limits on extra tasks and keep a calm routine.'
@@ -1040,7 +1040,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Geng Metal meets Ding Fire as Direct Officer alongside Wei Earth with hidden stems Ji, Ding and Yi (where Earth relates to Metal as producing). This combination brings clear standards and structured expectations, rewarding disciplined effort and steady pacing.',
+        outlook: 'In 2027 (Ding–Wei), Geng Metal meets Ding Fire as Direct Officer alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination brings clear standards and structured expectations, rewarding disciplined effort and steady pacing.',
         opportunities: 'Clarifying rules and workflows, building reliable habits and working constructively within structured goals.',
         cautions: 'Feeling overly constrained by strict expectations, pushing through fatigue or entering rigid conflict.',
         guidance: 'Keep agreements clear, pace demanding tasks in stages and leave room for rest.'
@@ -1147,7 +1147,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Xin Metal meets Ding Fire as Seven Killings alongside Wei Earth with hidden stems Ji, Ding and Yi (where Earth relates to Metal as producing). This combination may bring sharper demands or fast-moving tasks, making calm boundaries and steady pacing especially valuable.',
+        outlook: 'In 2027 (Ding–Wei), Xin Metal meets Ding Fire as Seven Killings alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination may bring sharper demands or fast-moving tasks, making calm boundaries and steady pacing especially valuable.',
         opportunities: 'Sharpening core craft, handling high-care tasks methodically and turning pressure into clear priorities.',
         cautions: 'Reacting defensively under pressure, over-working to prove a point or letting stress build up quietly.',
         guidance: 'Stay calm when plans shift, clarify what is truly urgent and protect your recovery time.'
@@ -1254,7 +1254,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Ren Water encounters Ding Fire as Direct Wealth alongside Wei Earth with hidden stems Ji, Ding and Yi (where Earth relates to Water as controlling). This combination highlights practical resourcefulness, organizing resources clearly and turning broad ideas into concrete arrangements.',
+        outlook: 'In 2027 (Ding–Wei), Ren Water encounters Ding Fire as Direct Wealth alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination highlights practical resourcefulness, organizing resources clearly and turning broad ideas into concrete arrangements.',
         opportunities: 'Focusing on practical results, organizing resources clearly and building steady working relationships.',
         cautions: 'Spreading yourself across too many directions, overlooking routine details or letting plans drift without clear dates.',
         guidance: 'Pick two or three clear priorities, set practical milestones and review progress regularly.'
@@ -1361,7 +1361,7 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Gui Water encounters Ding Fire as Indirect Wealth alongside Wei Earth with hidden stems Ji, Ding and Yi (where Earth relates to Water as controlling). This combination favours observant planning, steady budgeting and taking sensible, measured steps.',
+        outlook: 'In 2027 (Ding–Wei), Gui Water encounters Ding Fire as Indirect Wealth alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination favours observant planning, steady budgeting and taking sensible, measured steps.',
         opportunities: 'Spotting practical improvements, building steady savings habits and working calmly on focused tasks.',
         cautions: 'Quiet worry over uncertain outcomes, over-extending on too many small options or neglecting rest.',
         guidance: 'Keep your daily rhythm calm, choose practical options you can manage well and talk things through early.'
