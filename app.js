@@ -1201,6 +1201,42 @@ window.addEventListener('DOMContentLoaded', () => {
   populateTime();
   setupCitySearch();
   setLanguage('en');
+
+  const btnLangEn = document.getElementById('btn-lang-en');
+  if (btnLangEn) btnLangEn.addEventListener('click', () => setLanguage('en'));
+
+  const btnLangZh = document.getElementById('btn-lang-zh');
+  if (btnLangZh) btnLangZh.addEventListener('click', () => setLanguage('zh'));
+
+  const btnStart = document.getElementById('btn-start');
+  if (btnStart) btnStart.addEventListener('click', () => goToScreen('screen-input'));
+
+  const btnInstallPwa = document.getElementById('btn-install-pwa');
+  if (btnInstallPwa) btnInstallPwa.addEventListener('click', installPWA);
+
+  const btnReveal = document.getElementById('btn-reveal');
+  if (btnReveal) btnReveal.addEventListener('click', generateFortune);
+
+  const btnBack = document.getElementById('btn-back');
+  if (btnBack) btnBack.addEventListener('click', () => goToScreen('screen-welcome'));
+
+  const btnSkip = document.getElementById('btn-skip');
+  if (btnSkip) btnSkip.addEventListener('click', skipCeremony);
+
+  const btnEdit = document.getElementById('btn-edit');
+  if (btnEdit) btnEdit.addEventListener('click', () => goToScreen('screen-input'));
+
+  const btnSavePng = document.getElementById('btn-save-png');
+  if (btnSavePng) btnSavePng.addEventListener('click', saveFortuneAsPNG);
+
+  const btnCopy = document.getElementById('btn-copy');
+  if (btnCopy) btnCopy.addEventListener('click', copyWhatsAppText);
+
+  const btnShare = document.getElementById('btn-share');
+  if (btnShare) btnShare.addEventListener('click', shareFortune);
+
+  const btnRestart = document.getElementById('btn-restart');
+  if (btnRestart) btnRestart.addEventListener('click', restartApp);
   
   document.getElementById('input-calendar').addEventListener('change', (e) => {
 	currentCalendarMode = e.target.value;
