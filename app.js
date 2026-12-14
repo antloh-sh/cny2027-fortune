@@ -107,7 +107,7 @@ function getChatCopy(lang) {
   };
 }
 
-function syncChatStateFromForm() {
+function syncChatStateFromForm(preserveKnowsBirthTime = true) {
   const calEl = document.getElementById('input-calendar');
   const yearEl = document.getElementById('input-year');
   const monthEl = document.getElementById('input-month');
@@ -123,7 +123,7 @@ function syncChatStateFromForm() {
   if (monthEl && monthEl.value) _chatState.month = monthEl.value;
   if (dayEl && dayEl.value) _chatState.day = dayEl.value;
   if (leapEl) _chatState.leap = !!leapEl.checked;
-  if (unknownEl) {
+  if (preserveKnowsBirthTime && unknownEl) {
     _chatState.knowsBirthTime = !unknownEl.checked;
   }
   if (hourEl && hourEl.value) _chatState.hour = hourEl.value;
@@ -377,6 +377,7 @@ function renderChatStep() {
     yesBtn.textContent = copy.knowsYes;
     yesBtn.addEventListener('click', () => {
       _chatState.knowsBirthTime = true;
+      setChatValidation('');
       renderChatStep();
     });
 
@@ -386,6 +387,7 @@ function renderChatStep() {
     noBtn.textContent = copy.knowsNo;
     noBtn.addEventListener('click', () => {
       _chatState.knowsBirthTime = false;
+      setChatValidation('');
       renderChatStep();
     });
 
@@ -549,7 +551,8 @@ function renderChatStep() {
 
 function startConversationalJourney(lang) {
   setLanguage(lang);
-  syncChatStateFromForm();
+  _chatState = createDefaultChatState();
+  syncChatStateFromForm(false);
   _chatStepIndex = 0;
   renderChatStep();
   goToScreen('screen-chat');
@@ -673,7 +676,7 @@ function restoreSession() {
 	if (data.gender) document.getElementById('input-gender').value = data.gender;
 	if (data.city) document.getElementById('input-city').value = data.city;
 	syncUnknownTimeControls();
-	syncChatStateFromForm();
+	syncChatStateFromForm(true);
 	return true;
   } catch(e) {
 	syncUnknownTimeControls();
