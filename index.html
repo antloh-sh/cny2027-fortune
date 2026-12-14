@@ -21,7 +21,7 @@
     </div>
 
     <div class="lang-toggle landing-lang-toggle">
-      <button id="btn-lang-en" class="active">English</button>
+      <button id="btn-lang-en">English</button>
       <button id="btn-lang-zh">简体中文</button>
     </div>
 
@@ -308,7 +308,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v36').then((cache) => {
+          caches.open('cny2027-bazi-cache-v37').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
