@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cny2027-bazi-cache-v35';
+const CACHE_NAME = 'cny2027-bazi-cache-v36';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -16,6 +16,7 @@ const CORE_ASSETS = [
   './data/cities.js',
   './assets/master-idle.webp',
   './assets/master-divining.webp',
+  './assets/firegoat2027.webp',
   './assets/icon.svg'
 ];
 

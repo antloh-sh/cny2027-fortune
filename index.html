@@ -9,25 +9,49 @@
 </head>
 <body>
 
-  <!-- SCREEN 1: Welcome -->
-  <div id="screen-welcome" class="screen active">
-    <div class="lang-toggle">
-      <button id="btn-lang-en" class="active">English</button>
-      <button id="btn-lang-zh">中文 (简体)</button>
-    </div>
+  <!-- SCREEN 1: Landing Page -->
+  <div id="screen-welcome" class="screen active screen-landing">
     <div id="offline-badge" class="offline-badge" style="display: none;">
       <span>✓</span> <span id="offline-text">Offline Ready</span>
     </div>
     <h1 id="welcome-title">2027 Fire Goat Fortune Pavilion</h1>
-    
-    <div class="character-container">
-      <div class="bagua-ring"></div>
-      <img src="./assets/master-idle.webp" alt="Fortune Master" class="character-img">
+
+    <div class="firegoat-hero">
+      <img src="./assets/firegoat2027.webp" alt="2027 Year of the Fire Goat" class="firegoat-hero-img">
     </div>
-    
+
     <p id="welcome-subtitle">A culturally respectful and festive web application for your 2027 annual forecast.</p>
-    <button id="btn-start">Begin Your Reading</button>
+
+    <div class="lang-toggle landing-lang-toggle">
+      <button id="btn-lang-en" class="active">English</button>
+      <button id="btn-lang-zh">简体中文</button>
+    </div>
+
     <button id="btn-install-pwa" class="btn-install-pwa" style="display:none;">Save App to Home Screen</button>
+  </div>
+
+  <!-- SCREEN 1.5: Master-Led Conversational Journey -->
+  <div id="screen-chat" class="screen screen-chat">
+    <div class="chat-top-bar">
+      <span id="chat-progress" class="chat-progress">Step 1 of 6</span>
+      <button type="button" id="btn-chat-restart" class="btn-chat-restart">Restart</button>
+    </div>
+
+    <div class="character-container chat-character-container">
+      <div class="bagua-ring"></div>
+      <img id="chat-master-img" src="./assets/master-idle.webp" alt="Fortune Master" class="character-img">
+    </div>
+
+    <div class="chat-bubble-card">
+      <p id="chat-question-text" class="chat-question-text"></p>
+      <div id="chat-control-area" class="chat-control-area"></div>
+      <p id="chat-validation-msg" class="chat-validation-msg" style="display: none;"></p>
+    </div>
+
+    <div class="chat-nav-actions">
+      <button type="button" id="btn-chat-back" class="btn-secondary-outline">Back</button>
+      <button type="button" id="btn-chat-next" class="btn-chat-next">Continue</button>
+    </div>
   </div>
 
   <!-- SCREEN 2: Input Form -->
@@ -284,7 +308,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v35').then((cache) => {
+          caches.open('cny2027-bazi-cache-v36').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
