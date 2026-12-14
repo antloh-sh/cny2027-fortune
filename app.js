@@ -9,9 +9,6 @@ let _chatState = createDefaultChatState();
 
 function createDefaultChatState() {
   const defaultYear = (new Date().getFullYear() - 70).toString();
-  const singapore = window.CITIES_DATA && Array.isArray(window.CITIES_DATA)
-    ? window.CITIES_DATA.find(c => c.name_en === 'Singapore')
-    : null;
   return {
     calendar: 'gregorian',
     year: defaultYear,
@@ -23,8 +20,18 @@ function createDefaultChatState() {
     minute: '00',
     ampm: 'PM',
     gender: '',
-    city: singapore ? singapore.name_en : 'Singapore'
+    city: ''
   };
+}
+
+function findExactCityEntry(cityText) {
+  if (!window.CITIES_DATA || !Array.isArray(window.CITIES_DATA)) return null;
+  const trimmed = (cityText || '').trim().toLowerCase();
+  if (!trimmed) return null;
+  return window.CITIES_DATA.find(c =>
+    (c.name_en && c.name_en.trim().toLowerCase() === trimmed) ||
+    (c.name_zh && c.name_zh.trim().toLowerCase() === trimmed)
+  ) || null;
 }
 
 function getChatCopy(lang) {
@@ -57,9 +64,9 @@ function getChatCopy(lang) {
       genderMale: '男',
       genderFemale: '女',
       errGender: '请选择性别后再继续。',
-      q6: '请问您的出生城市是哪里？（支持搜索选择）',
+      q6: '请问您的出生城市是哪里？（请从搜索结果中选择或输入准确城市名）',
       cityPlaceholder: '搜索城市...',
-      errCity: '请选择或输入有效的出生城市。',
+      errCity: '请从搜索结果中选择或输入准确有效的城市名称。',
       offlineReady: '已支持离线使用',
       installPwa: '您的浏览器不支持添加到主屏幕。'
     };
@@ -91,10 +98,10 @@ function getChatCopy(lang) {
     q5: 'What is your gender? (Used for Luck Pillar reference)',
     genderMale: 'Male',
     genderFemale: 'Female',
-    errGender: 'Please select a gender option to continue.',
-    q6: 'Which city were you born in? (Search and select below)',
+    errGender: 'Please select Male or Female to continue.',
+    q6: 'Which city were you born in? (Select from search results or enter an exact city name)',
     cityPlaceholder: 'Search city...',
-    errCity: 'Please select or enter a valid birth city.',
+    errCity: 'Please select a city from the search results or enter an exact valid city name.',
     offlineReady: 'Offline Ready',
     installPwa: 'Your browser does not support Add to Home Screen.'
   };
@@ -110,8 +117,6 @@ function syncChatStateFromForm() {
   const minuteEl = document.getElementById('input-minute');
   const ampmEl = document.getElementById('input-ampm');
   const unknownEl = document.getElementById('input-unknown-time');
-  const genderEl = document.getElementById('input-gender');
-  const cityEl = document.getElementById('input-city');
 
   if (calEl) _chatState.calendar = calEl.value || 'gregorian';
   if (yearEl && yearEl.value) _chatState.year = yearEl.value;
@@ -124,12 +129,6 @@ function syncChatStateFromForm() {
   if (hourEl && hourEl.value) _chatState.hour = hourEl.value;
   if (minuteEl && minuteEl.value) _chatState.minute = minuteEl.value;
   if (ampmEl && ampmEl.value) _chatState.ampm = ampmEl.value;
-  if (genderEl && (genderEl.value === 'male' || genderEl.value === 'female')) {
-    _chatState.gender = genderEl.value;
-  }
-  if (cityEl && cityEl.value) {
-    _chatState.city = cityEl.value;
-  }
 }
 
 function applyChatStateToForm() {
@@ -177,8 +176,9 @@ function applyChatStateToForm() {
     genderEl.value = _chatState.gender;
   }
 
-  if (cityEl && _chatState.city) {
-    cityEl.value = _chatState.city;
+  const exactCity = findExactCityEntry(_chatState.city);
+  if (cityEl && exactCity) {
+    cityEl.value = currentLang === 'en' ? exactCity.name_en : (exactCity.name_zh || exactCity.name_en);
   }
 
   saveSession();
@@ -586,10 +586,8 @@ function validateCurrentChatStep() {
     return _chatState.gender === 'male' || _chatState.gender === 'female' ? '' : copy.errGender;
   }
   if (_chatStepIndex === 5) {
-    const trimmed = (_chatState.city || '').trim();
-    if (!trimmed) return copy.errCity;
-    const resolved = resolveCityEntry(trimmed, currentLang);
-    if (!resolved) return copy.errCity;
+    const exact = findExactCityEntry(_chatState.city);
+    if (!exact) return copy.errCity;
     return '';
   }
   return '';
