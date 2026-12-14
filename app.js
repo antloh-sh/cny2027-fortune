@@ -7,6 +7,22 @@ const CHAT_TOTAL_STEPS = 6;
 let _chatStepIndex = 0;
 let _chatState = createDefaultChatState();
 
+const GREGORIAN_MONTH_EN = [
+  '',
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December'
+];
+
 function createDefaultChatState() {
   return {
     calendar: 'gregorian',
@@ -56,9 +72,9 @@ function getChatCopy(lang) {
       calGregorian: '公历',
       calLunar: '农历',
       q2: '谢谢您。请告诉我您的出生年月日。',
-      yearLabel: '出生年份',
-      monthLabel: '出生月份',
-      dayLabel: '出生日期',
+      yearLabel: '年',
+      monthLabel: '月',
+      dayLabel: '日',
       yearPlaceholder: '请选择年份',
       monthPlaceholder: '请选择月份',
       dayPlaceholder: '请选择日期',
@@ -123,7 +139,7 @@ function getChatCopy(lang) {
   };
 }
 
-function syncChatStateFromForm(preserveKnowsBirthTime = true) {
+function syncChatStateFromForm(preserveKnowsBirthTime = true, syncDateFromForm = true) {
   const calEl = document.getElementById('input-calendar');
   const yearEl = document.getElementById('input-year');
   const monthEl = document.getElementById('input-month');
@@ -135,9 +151,11 @@ function syncChatStateFromForm(preserveKnowsBirthTime = true) {
   const unknownEl = document.getElementById('input-unknown-time');
 
   if (calEl) _chatState.calendar = calEl.value || 'gregorian';
-  if (yearEl && yearEl.value) _chatState.year = yearEl.value;
-  if (monthEl && monthEl.value) _chatState.month = monthEl.value;
-  if (dayEl && dayEl.value) _chatState.day = dayEl.value;
+  if (syncDateFromForm) {
+    if (yearEl && yearEl.value) _chatState.year = yearEl.value;
+    if (monthEl && monthEl.value) _chatState.month = monthEl.value;
+    if (dayEl && dayEl.value) _chatState.day = dayEl.value;
+  }
   if (leapEl) _chatState.leap = !!leapEl.checked;
   if (preserveKnowsBirthTime && unknownEl) {
     _chatState.knowsBirthTime = !unknownEl.checked;
@@ -272,9 +290,31 @@ function renderChatStep() {
     const row = document.createElement('div');
     row.className = 'form-flex-row';
 
+    const makeDateField = (id, labelText, selectEl) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'chat-date-field form-select-flex';
+      wrap.style.display = 'flex';
+      wrap.style.flexDirection = 'column';
+      wrap.style.minWidth = '0';
+
+      const lbl = document.createElement('label');
+      lbl.htmlFor = id;
+      lbl.className = 'chat-field-label';
+      lbl.textContent = labelText;
+      lbl.style.display = 'block';
+      lbl.style.marginBottom = '6px';
+
+      selectEl.id = id;
+      selectEl.style.width = '100%';
+      selectEl.setAttribute('aria-label', labelText);
+
+      wrap.appendChild(lbl);
+      wrap.appendChild(selectEl);
+      return wrap;
+    };
+
     const ySel = document.createElement('select');
     ySel.className = 'form-select-flex';
-    ySel.setAttribute('aria-label', copy.yearLabel);
     const yPlaceholder = document.createElement('option');
     yPlaceholder.value = '';
     yPlaceholder.textContent = copy.yearPlaceholder;
@@ -289,7 +329,6 @@ function renderChatStep() {
 
     const mSel = document.createElement('select');
     mSel.className = 'form-select-flex';
-    mSel.setAttribute('aria-label', copy.monthLabel);
     const mPlaceholder = document.createElement('option');
     mPlaceholder.value = '';
     mPlaceholder.textContent = copy.monthPlaceholder;
@@ -298,7 +337,11 @@ function renderChatStep() {
       const opt = document.createElement('option');
       opt.value = String(m);
       if (_chatState.calendar === 'gregorian') {
-        opt.textContent = m < 10 ? '0' + m : String(m);
+        if (currentLang === 'en') {
+          opt.textContent = GREGORIAN_MONTH_EN[m];
+        } else {
+          opt.textContent = (m < 10 ? '0' + m : String(m)) + '月';
+        }
       } else {
         opt.textContent = currentLang === 'en' ? LUNAR_MONTH_EN[m] + ' Month' : '农历 ' + LUNAR_MONTH_ZH[m] + '月';
       }
@@ -308,7 +351,6 @@ function renderChatStep() {
 
     const dSel = document.createElement('select');
     dSel.className = 'form-select-flex';
-    dSel.setAttribute('aria-label', copy.dayLabel);
 
     const leapWrap = document.createElement('div');
     leapWrap.className = 'leap-month-wrapper';
@@ -403,9 +445,9 @@ function renderChatStep() {
       _chatState.leap = !!leapCb.checked;
     });
 
-    row.appendChild(ySel);
-    row.appendChild(mSel);
-    row.appendChild(dSel);
+    row.appendChild(makeDateField('chat-birth-year', copy.yearLabel, ySel));
+    row.appendChild(makeDateField('chat-birth-month', copy.monthLabel, mSel));
+    row.appendChild(makeDateField('chat-birth-day', copy.dayLabel, dSel));
     controlArea.appendChild(row);
     controlArea.appendChild(leapWrap);
 
@@ -599,7 +641,7 @@ function renderChatStep() {
 function startConversationalJourney(lang) {
   setLanguage(lang);
   _chatState = createDefaultChatState();
-  syncChatStateFromForm(false);
+  syncChatStateFromForm(false, false);
   _chatStepIndex = 0;
   renderChatStep();
   goToScreen('screen-chat');
@@ -726,7 +768,7 @@ function restoreSession() {
 	if (data.gender) document.getElementById('input-gender').value = data.gender;
 	if (data.city) document.getElementById('input-city').value = data.city;
 	syncUnknownTimeControls();
-	syncChatStateFromForm(true);
+	syncChatStateFromForm(true, true);
 	return true;
   } catch(e) {
 	syncUnknownTimeControls();
