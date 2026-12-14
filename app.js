@@ -979,7 +979,6 @@ window.addEventListener('DOMContentLoaded', () => {
   populateDates();
   populateTime();
   setupCitySearch();
-  setLanguage('en');
 
   const btnLangEn = document.getElementById('btn-lang-en');
   if (btnLangEn) btnLangEn.addEventListener('click', () => startConversationalJourney('en'));

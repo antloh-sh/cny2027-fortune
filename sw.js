@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cny2027-bazi-cache-v36';
+const CACHE_NAME = 'cny2027-bazi-cache-v37';
 const CORE_ASSETS = [
   './',
   './index.html',
