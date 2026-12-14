@@ -301,8 +301,6 @@ function renderChatStep() {
       lbl.htmlFor = id;
       lbl.className = 'chat-field-label';
       lbl.textContent = labelText;
-      lbl.style.display = 'block';
-      lbl.style.marginBottom = '6px';
 
       selectEl.id = id;
       selectEl.style.width = '100%';
