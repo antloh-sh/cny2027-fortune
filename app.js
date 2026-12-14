@@ -231,16 +231,140 @@ function restoreSession() {
   }
 }
 
+function resetFortuneCardAndTransientUI() {
+  window._lastFortune = null;
+
+  _ceremonyTimeouts.forEach(clearTimeout);
+  _ceremonyTimeouts = [];
+
+  const ceremonyImg = document.getElementById('ceremony-img');
+  if (ceremonyImg) {
+	ceremonyImg.src = './assets/master-idle.webp';
+	ceremonyImg.classList.remove('divining');
+  }
+  const ceremonySubtitle = document.getElementById('ceremony-subtitle');
+  if (ceremonySubtitle) {
+	ceremonySubtitle.textContent = 'Aligning the stars...';
+  }
+
+  const solarTooltip = document.getElementById('solar-time-tooltip');
+  if (solarTooltip) solarTooltip.style.display = 'none';
+
+  const cityDropdown = document.getElementById('city-dropdown');
+  if (cityDropdown) {
+	cityDropdown.innerHTML = '';
+	cityDropdown.style.display = 'none';
+  }
+
+  const setText = (id, val) => {
+	const el = document.getElementById(id);
+	if (el) el.textContent = val;
+  };
+  const hideEl = (id) => {
+	const el = document.getElementById(id);
+	if (el) el.style.display = 'none';
+  };
+
+  [
+	'result-unknown-time-note',
+	'result-provisional-note',
+	'result-strength-status-note',
+	'result-hetu-provisional-note',
+	'result-annual-provisional-note',
+	'result-life-provisional-note',
+	'result-blessing-provisional-note'
+  ].forEach(id => setBanner(document.getElementById(id), false, ''));
+
+  setText('result-chart', '(Chart)');
+  setText('result-strength', '(Day Master)');
+  setText('result-essence', '(Essence)');
+  setText('result-strength-desc', '(Description)');
+  setText('result-strength-note', '');
+  setText('result-uncertain-note', '');
+  hideEl('result-uncertain-note');
+
+  setText('result-luck', '(Luck Pillar)');
+  setText('result-luck-note', '');
+
+  setText('hetu-numbers', '—');
+  setText('hetu-colors', '—');
+  setText('hetu-direction', '—');
+  hideEl('hetu-section');
+
+  const nuance = document.getElementById('nuance-accordion');
+  if (nuance) {
+	nuance.open = false;
+	nuance.style.display = 'none';
+  }
+  setText('nuance-content', '(Alternative pillars)');
+
+  const branchList = document.getElementById('branch-list');
+  if (branchList) branchList.innerHTML = '';
+
+  setText('result-annual-outlook', '(Outlook)');
+  setText('result-annual-opportunities', '(Opportunities)');
+  setText('result-annual-cautions', '(Cautions)');
+  setText('result-annual-guidance', '(Guidance)');
+
+  setText('result-zodiac', '(Zodiac)');
+
+  ['career', 'wealth', 'health', 'relationship', 'growth'].forEach(area => {
+	setText(`result-${area}-outlook`, '');
+	setText(`result-${area}-opp`, '');
+	setText(`result-${area}-caution`, '');
+	setText(`result-${area}-guidance`, '');
+  });
+
+  setText('result-blessing', '(Blessing)');
+}
+
 function restartApp() {
   try { sessionStorage.removeItem('cny2027_form'); } catch(e) {}
-  document.getElementById('input-unknown-time').checked = false;
-  syncUnknownTimeControls();
-  document.getElementById('input-gender').value = 'male';
-  document.getElementById('input-leap-month').checked = false;
-  document.getElementById('input-calendar').value = 'gregorian';
+  try { localStorage.removeItem('cny2027_form'); } catch(e) {}
+
+  resetFortuneCardAndTransientUI();
+
   currentCalendarMode = 'gregorian';
+  const calEl = document.getElementById('input-calendar');
+  if (calEl) calEl.value = 'gregorian';
+
+  const yearEl = document.getElementById('input-year');
+  const monthEl = document.getElementById('input-month');
+  const dayEl = document.getElementById('input-day');
+  if (yearEl) yearEl.value = (new Date().getFullYear() - 70).toString();
+  if (monthEl) monthEl.value = '1';
+  if (dayEl) dayEl.value = '1';
+
+  const leapEl = document.getElementById('input-leap-month');
+  if (leapEl) leapEl.checked = false;
+
+  const hourEl = document.getElementById('input-hour');
+  const minuteEl = document.getElementById('input-minute');
+  const ampmEl = document.getElementById('input-ampm');
+  if (hourEl) hourEl.value = '12';
+  if (minuteEl) minuteEl.value = '00';
+  if (ampmEl) ampmEl.value = 'PM';
+
+  const unknownEl = document.getElementById('input-unknown-time');
+  if (unknownEl) unknownEl.checked = false;
+  syncUnknownTimeControls();
+
+  const genderEl = document.getElementById('input-gender');
+  if (genderEl) genderEl.value = 'male';
+
+  setLanguage('en');
+
+  const cityEl = document.getElementById('input-city');
+  if (cityEl) {
+	const singapore = window.CITIES_DATA && Array.isArray(window.CITIES_DATA)
+	  ? window.CITIES_DATA.find(c => c.name_en === 'Singapore')
+	  : null;
+	cityEl.value = singapore ? singapore.name_en : 'Singapore';
+  }
+
   populateDates();
-  document.getElementById('input-city').value = currentLang === 'en' ? 'Singapore' : '新加坡';
+  checkLeapMonth();
+
   goToScreen('screen-welcome');
 }
 
