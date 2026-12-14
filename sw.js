@@ -1,10 +1,13 @@
-const CACHE_NAME = 'cny2027-bazi-cache-v34';
+const CACHE_NAME = 'cny2027-bazi-cache-v35';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './styles.css',
   './app.js',
+  './birth-details.js',
+  './fortune-engine.js',
+  './fortune-ceremony.js',
   './lib/lunar.min.js',
   './lib/bazi-core.js',
   './lib/bazi-app-helpers.js',
