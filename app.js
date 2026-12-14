@@ -300,11 +300,8 @@ function setLanguage(lang) {
 	'btn-reveal': text.btn_reveal,
 	'btn-back': text.btn_back,
 	'btn-edit': lang === 'en' ? 'Edit Details' : '编辑资料',
-	'btn-copy': text.btn_copy,
 	'btn-save-png': text.btn_save_png,
-	'btn-share': text.btn_share,
 	'btn-restart': text.btn_restart,
-	'label-privacy': text.label_privacy,
 	'nuance-summary': text.label_master_nuance,
 	'title-hetu': text.label_hetu_title,
 	'label-lucky-numbers': text.label_lucky_numbers,
@@ -1095,47 +1092,10 @@ function skipCeremony() {
   goToScreen('screen-result');
 }
 
-function copyWhatsAppText() {
-  if (!window._lastFortune) return;
-  const f = window._lastFortune;
-  const isPrivacy = document.getElementById('privacy-toggle').checked;
-  const isEn = currentLang === 'en';
-  let text = isEn
-	? `🐐🔥 2027 Fire Goat Fortune Pavilion\n\n`
-	: `🐐🔥 2027 丁未火羊运势阁\n\n`;
-  if (!isPrivacy) {
-	text += isEn
-	  ? `BaZi Chart: ${f.chartStr}\nDay Master: ${f.dayMaster}\nLuck Pillar: ${f.luck}\n`
-	  : `八字命盘：${f.chartStr}\n日主：${f.dayMaster}\n大运：${f.luck}\n`;
-  }
-  text += isEn ? `\nZodiac: ${f.zodiac}\n` : `\n生肖：${f.zodiac}\n`;
-  if (f.annual) {
-	text += isEn
-	  ? `\n2027 Annual Outlook:\n${f.annual.outlook}\n`
-	  : `\n2027 流年运势：\n${f.annual.outlook}\n`;
-  }
-  if (f.areas) {
-	Object.keys(f.areas).forEach(area => {
-	  text += `\n${f.areas[area].title}:\n${f.areas[area].outlook}\n`;
-	});
-  }
-  text += isEn
-	? `\nMaster's Blessing: ${f.blessing}`
-	: `\n大师祝语：${f.blessing}`;
-  navigator.clipboard.writeText(text).then(() => {
-	alert(isEn ? "Copied to clipboard!" : "已复制到剪贴板！");
-  }).catch(() => alert(isEn ? "Failed to copy text." : "复制文本失败。"));
-}
-
 async function saveFortuneAsPNG() {
   const target = document.getElementById('fortune-card-body');
   if (!target) return;
-  const isPrivacy = document.getElementById('privacy-toggle').checked;
   const isEn = currentLang === 'en';
-  const originalChartText = document.getElementById('result-chart').textContent;
-  if (isPrivacy) {
-	document.getElementById('result-chart').textContent = "█████ | █████ | █████ | █████";
-  }
   try {
 	const canvas = await html2canvas(target, { backgroundColor: '#450a0a', scale: 2, useCORS: true });
 	canvas.toBlob((blob) => {
@@ -1149,32 +1109,7 @@ async function saveFortuneAsPNG() {
 	});
   } catch (err) {
 	console.error(err);
-	alert(isEn ? "Could not save image. Please try copying the text instead." : "无法保存图片。请尝试复制文字。");
-  } finally {
-	if (isPrivacy) document.getElementById('result-chart').textContent = originalChartText;
-  }
-}
-
-async function shareFortune() {
-  if (!window._lastFortune) return;
-  const f = window._lastFortune;
-  const isPrivacy = document.getElementById('privacy-toggle').checked;
-  const isEn = currentLang === 'en';
-  let text = isEn
-	? `🐐🔥 2027 Fire Goat Fortune Pavilion\n\n`
-	: `🐐🔥 2027 丁未火羊运势阁\n\n`;
-  if (!isPrivacy) {
-	text += isEn
-	  ? `BaZi Chart: ${f.chartStr}\nDay Master: ${f.dayMaster}\n`
-	  : `八字命盘：${f.chartStr}\n日主：${f.dayMaster}\n`;
-  }
-  text += isEn
-	? `Zodiac: ${f.zodiac}\nMaster's Blessing: ${f.blessing}`
-	: `生肖：${f.zodiac}\n大师祝语：${f.blessing}`;
-  if (navigator.share) {
-	try { await navigator.share({ title: isEn ? '2027 Fire Goat Fortune Pavilion' : '2027 丁未火羊运势阁', text }); } catch (e) {}
-  } else {
-	alert(isEn ? "Share not supported on this browser. Try copying the text instead." : "此浏览器不支持分享。请尝试复制文字。");
+	alert(isEn ? "Could not save image. Please try again." : "无法保存图片。请重试。");
   }
 }
 
@@ -1229,12 +1164,6 @@ window.addEventListener('DOMContentLoaded', () => {
 
   const btnSavePng = document.getElementById('btn-save-png');
   if (btnSavePng) btnSavePng.addEventListener('click', saveFortuneAsPNG);
-
-  const btnCopy = document.getElementById('btn-copy');
-  if (btnCopy) btnCopy.addEventListener('click', copyWhatsAppText);
-
-  const btnShare = document.getElementById('btn-share');
-  if (btnShare) btnShare.addEventListener('click', shareFortune);
 
   const btnRestart = document.getElementById('btn-restart');
   if (btnRestart) btnRestart.addEventListener('click', restartApp);
