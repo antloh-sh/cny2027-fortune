@@ -8,12 +8,11 @@ let _chatStepIndex = 0;
 let _chatState = createDefaultChatState();
 
 function createDefaultChatState() {
-  const defaultYear = (new Date().getFullYear() - 70).toString();
   return {
     calendar: 'gregorian',
-    year: defaultYear,
-    month: '1',
-    day: '1',
+    year: '',
+    month: '',
+    day: '',
     leap: false,
     knowsBirthTime: null,
     hour: '12',
@@ -22,6 +21,17 @@ function createDefaultChatState() {
     gender: '',
     city: ''
   };
+}
+
+function getChatTotalStepsForState() {
+  return _chatState.knowsBirthTime === false ? 5 : CHAT_TOTAL_STEPS;
+}
+
+function getChatDisplayStepNumber() {
+  if (_chatState.knowsBirthTime === false && _chatStepIndex >= 4) {
+    return _chatStepIndex;
+  }
+  return _chatStepIndex + 1;
 }
 
 function findExactCityEntry(cityText) {
@@ -42,29 +52,32 @@ function getChatCopy(lang) {
       next: '下一步',
       reviewBtn: '核对出生信息',
       restart: '重新开始',
-      q1: '您好，我是您的命理向导。请问您的出生日期采用公历还是农历？',
+      q1: '欢迎您。我将为您进行 2027 年运程解读。请问您的出生日期是按公历还是农历记录的？',
       calGregorian: '公历',
       calLunar: '农历',
-      q2: '请告诉我您的出生年、月、日。',
+      q2: '谢谢您。请告诉我您的出生年月日。',
       yearLabel: '出生年份',
       monthLabel: '出生月份',
       dayLabel: '出生日期',
+      yearPlaceholder: '请选择年份',
+      monthPlaceholder: '请选择月份',
+      dayPlaceholder: '请选择日期',
       leapLabel: '是否为闰月？',
       errDate: '请选择完整的出生年、月、日。',
-      q3: '请问您是否知道自己的具体出生时辰？',
+      q3: '请问您大约知道自己的出生时间吗？',
       knowsYes: '知道出生时间',
       knowsNo: '不知道 / 不确定',
       errKnowsTime: '请先选择您是否知道出生时间。',
-      q4: '请选择您的出生时、分与上下午。',
+      q4: '请选出您的出生时间。',
       hourLabel: '时',
       minuteLabel: '分',
       ampmLabel: '时段',
       errTime: '请选择完整的出生时、分与上下午。',
-      q5: '请问您的性别是？（用于排算大运参考）',
+      q5: '请问您的性别是？这将用于传统八字命理的排算。',
       genderMale: '男',
       genderFemale: '女',
       errGender: '请选择性别后再继续。',
-      q6: '请问您的出生城市是哪里？（请从搜索结果中选择或输入准确城市名）',
+      q6: '最后，请问您出生于哪个城市？',
       cityPlaceholder: '搜索城市...',
       errCity: '请从搜索结果中选择或输入准确有效的城市名称。',
       offlineReady: '已支持离线使用',
@@ -77,29 +90,32 @@ function getChatCopy(lang) {
     next: 'Continue',
     reviewBtn: 'Review Details',
     restart: 'Restart',
-    q1: 'Welcome. I am your guide for 2027. Which calendar applies to your birth date?',
+    q1: 'Welcome. I will guide you through your birth details for your 2027 reading. Was your birth date recorded using the Gregorian or Lunar calendar?',
     calGregorian: 'Gregorian',
     calLunar: 'Lunar',
-    q2: 'Please share your birth year, month, and day.',
+    q2: 'Thank you. What is your date of birth?',
     yearLabel: 'Year',
     monthLabel: 'Month',
     dayLabel: 'Day',
+    yearPlaceholder: 'Select year',
+    monthPlaceholder: 'Select month',
+    dayPlaceholder: 'Select day',
     leapLabel: 'Is this a Leap Month?',
     errDate: 'Please select a valid birth year, month, and day.',
-    q3: 'Do you know your birth time?',
+    q3: 'Do you know approximately what time you were born?',
     knowsYes: 'Yes, I know my birth time',
     knowsNo: "I don't know",
     errKnowsTime: 'Please let me know whether you know your birth time.',
-    q4: 'What hour, minute, and AM/PM were you born?',
+    q4: 'Please select your birth time.',
     hourLabel: 'Hour',
     minuteLabel: 'Minute',
     ampmLabel: 'AM/PM',
     errTime: 'Please select a valid birth time.',
-    q5: 'What is your gender? (Used for Luck Pillar reference)',
+    q5: 'May I ask your gender? This is used in the traditional BaZi calculation.',
     genderMale: 'Male',
     genderFemale: 'Female',
     errGender: 'Please select Male or Female to continue.',
-    q6: 'Which city were you born in? (Select from search results or enter an exact city name)',
+    q6: 'Finally, which city were you born in?',
     cityPlaceholder: 'Search city...',
     errCity: 'Please select a city from the search results or enter an exact valid city name.',
     offlineReady: 'Offline Ready',
@@ -211,7 +227,7 @@ function renderChatStep() {
     masterImg.classList.remove('divining');
   }
   if (progressEl) {
-    progressEl.textContent = copy.stepLabel(_chatStepIndex + 1, CHAT_TOTAL_STEPS);
+    progressEl.textContent = copy.stepLabel(getChatDisplayStepNumber(), getChatTotalStepsForState());
   }
   if (restartBtn) restartBtn.textContent = copy.restart;
   if (backBtn) backBtn.textContent = copy.back;
@@ -235,8 +251,10 @@ function renderChatStep() {
       btn.textContent = label;
       btn.addEventListener('click', () => {
         _chatState.calendar = mode;
-        const maxD = getMaxDaysForCalendar(mode, _chatState.year, _chatState.month);
-        if (parseInt(_chatState.day, 10) > maxD) _chatState.day = String(maxD);
+        if (_chatState.year && _chatState.month && _chatState.day) {
+          const maxD = getMaxDaysForCalendar(mode, _chatState.year, _chatState.month);
+          if (parseInt(_chatState.day, 10) > maxD) _chatState.day = String(maxD);
+        }
         if (mode !== 'lunar') _chatState.leap = false;
         renderChatStep();
       });
@@ -257,17 +275,25 @@ function renderChatStep() {
     const ySel = document.createElement('select');
     ySel.className = 'form-select-flex';
     ySel.setAttribute('aria-label', copy.yearLabel);
+    const yPlaceholder = document.createElement('option');
+    yPlaceholder.value = '';
+    yPlaceholder.textContent = copy.yearPlaceholder;
+    ySel.appendChild(yPlaceholder);
     for (let y = 2027; y >= 1920; y--) {
       const opt = document.createElement('option');
       opt.value = String(y);
       opt.textContent = String(y);
       ySel.appendChild(opt);
     }
-    ySel.value = _chatState.year || '1956';
+    ySel.value = _chatState.year || '';
 
     const mSel = document.createElement('select');
     mSel.className = 'form-select-flex';
     mSel.setAttribute('aria-label', copy.monthLabel);
+    const mPlaceholder = document.createElement('option');
+    mPlaceholder.value = '';
+    mPlaceholder.textContent = copy.monthPlaceholder;
+    mSel.appendChild(mPlaceholder);
     for (let m = 1; m <= 12; m++) {
       const opt = document.createElement('option');
       opt.value = String(m);
@@ -278,7 +304,7 @@ function renderChatStep() {
       }
       mSel.appendChild(opt);
     }
-    mSel.value = _chatState.month || '1';
+    mSel.value = _chatState.month || '';
 
     const dSel = document.createElement('select');
     dSel.className = 'form-select-flex';
@@ -302,25 +328,46 @@ function renderChatStep() {
     const syncChatDateOptions = (preferredDay) => {
       const yVal = parseInt(ySel.value, 10);
       const mVal = parseInt(mSel.value, 10);
-      const maxDays = getMaxDaysForCalendar(_chatState.calendar, yVal, mVal);
-      const currentD = preferredDay || dSel.value || _chatState.day || '1';
+      const currentD = preferredDay !== undefined ? preferredDay : (dSel.value || _chatState.day || '');
       dSel.innerHTML = '';
-      for (let d = 1; d <= maxDays; d++) {
-        const opt = document.createElement('option');
-        opt.value = String(d);
-        opt.textContent = d < 10 ? '0' + d : String(d);
-        dSel.appendChild(opt);
-      }
-      if (parseInt(currentD, 10) <= maxDays) {
-        dSel.value = String(parseInt(currentD, 10));
+
+      const dPlaceholder = document.createElement('option');
+      dPlaceholder.value = '';
+      dPlaceholder.textContent = copy.dayPlaceholder;
+      dSel.appendChild(dPlaceholder);
+
+      if (!Number.isNaN(yVal) && !Number.isNaN(mVal)) {
+        const maxDays = getMaxDaysForCalendar(_chatState.calendar, yVal, mVal);
+        for (let d = 1; d <= maxDays; d++) {
+          const opt = document.createElement('option');
+          opt.value = String(d);
+          opt.textContent = d < 10 ? '0' + d : String(d);
+          dSel.appendChild(opt);
+        }
+        if (currentD && parseInt(currentD, 10) >= 1 && parseInt(currentD, 10) <= maxDays) {
+          dSel.value = String(parseInt(currentD, 10));
+        } else {
+          dSel.value = '';
+        }
       } else {
-        dSel.value = String(maxDays);
+        for (let d = 1; d <= 31; d++) {
+          const opt = document.createElement('option');
+          opt.value = String(d);
+          opt.textContent = d < 10 ? '0' + d : String(d);
+          dSel.appendChild(opt);
+        }
+        if (currentD && parseInt(currentD, 10) >= 1 && parseInt(currentD, 10) <= 31) {
+          dSel.value = String(parseInt(currentD, 10));
+        } else {
+          dSel.value = '';
+        }
       }
+
       _chatState.year = ySel.value;
       _chatState.month = mSel.value;
       _chatState.day = dSel.value;
 
-      if (_chatState.calendar === 'lunar') {
+      if (_chatState.calendar === 'lunar' && !Number.isNaN(yVal) && !Number.isNaN(mVal)) {
         try {
           const leapMonth = LunarYear.fromYear(yVal).getLeapMonth();
           leapWrap.style.display = leapMonth === mVal ? 'flex' : 'none';
@@ -564,11 +611,14 @@ function validateCurrentChatStep() {
     return _chatState.calendar === 'gregorian' || _chatState.calendar === 'lunar' ? '' : copy.errDate;
   }
   if (_chatStepIndex === 1) {
+    if (!_chatState.year || !_chatState.month || !_chatState.day) {
+      return copy.errDate;
+    }
     const y = parseInt(_chatState.year, 10);
     const m = parseInt(_chatState.month, 10);
     const d = parseInt(_chatState.day, 10);
     const maxD = getMaxDaysForCalendar(_chatState.calendar, y, m);
-    if (Number.isNaN(y) || Number.isNaN(m) || Number.isNaN(d) || d < 1 || d > maxD) {
+    if (Number.isNaN(y) || Number.isNaN(m) || Number.isNaN(d) || m < 1 || m > 12 || d < 1 || d > maxD) {
       return copy.errDate;
     }
     return '';
