@@ -155,8 +155,8 @@ function syncChatStateFromForm(preserveKnowsBirthTime = true, syncDateFromForm =
     if (yearEl && yearEl.value) _chatState.year = yearEl.value;
     if (monthEl && monthEl.value) _chatState.month = monthEl.value;
     if (dayEl && dayEl.value) _chatState.day = dayEl.value;
+    if (leapEl) _chatState.leap = !!leapEl.checked;
   }
-  if (leapEl) _chatState.leap = !!leapEl.checked;
   if (preserveKnowsBirthTime && unknownEl) {
     _chatState.knowsBirthTime = !unknownEl.checked;
   }
