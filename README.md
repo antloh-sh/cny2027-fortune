@@ -1,8 +1,6 @@
----
-
 ## Verification Status (v1.0)
 
-The BaZi calculation engine has been verified through automated tests (79 tests, all passing) covering:
+The BaZi calculation engine has been verified through automated tests (165 total entries: 162 passed, 0 failed, 3 observational/skipped) covering:
 
 - ✅ **Ten Gods mapping** — all 10 Day Masters against the 2027 丁 Fire stem
 - ✅ **Strength scoring arithmetic** — 100-point (4-pillar) and 81-point (3-pillar) max scores, all classification boundaries
