@@ -859,7 +859,7 @@ const WISH_GUIDANCE = {
         wealth: {
           outlook: 'Centers on practical budgeting, asset care and avoiding speculative leaps.',
           opportunities: 'Reviewing household plans, maintaining reserves and budgeting for real needs.',
-          cautions: 'Buying items just for comfort without checking value or taking unmeasured risks.',
+          cautions: 'Spending to maintain appearances or for short-term comfort without checking value, or taking unmeasured financial risks.',
           guidance: 'Keep spending practical and review major commitments carefully before signing.'
         },
         health: {
@@ -966,8 +966,8 @@ const WISH_GUIDANCE = {
         wealth: {
           outlook: 'Centers on sensible budgeting, avoiding impulse spending and steady planning.',
           opportunities: 'Reviewing household and personal budgets, organizing bills and saving consistently.',
-          cautions: 'Small emotional purchases or taking on uncertain financial commitments.',
-          guidance: 'Keep a clear spending plan and take time before committing funds to new plans.'
+          cautions: 'Small impulse purchases, especially when feeling low, or taking on uncertain financial commitments.',
+          guidance: 'Track everyday expenses, keep bills organised and take time to check the details before committing money to unfamiliar plans.'
         },
         health: {
           outlook: 'Focuses on meal comfort, regular rest and gentle daily movement.',
@@ -999,7 +999,7 @@ const WISH_GUIDANCE = {
           outlook: '重在理性预算、稳健储蓄与避免盲目跟风。',
           opportunities: '整理账单与预算、稳步累积存款，按实际需要消费。',
           cautions: '情绪低落或顺手消费，或对未弄清细节的财务安排贸然投入。',
-          guidance: '制定清晰预算，大额或长期支出前多核对细节。'
+          guidance: '记录日常开支，整理好各项账单；面对不熟悉的财务安排时，先花时间核对细节再作决定。'
         },
         health: {
           outlook: '重在饮食规律、作息安稳与情绪舒缓。',
