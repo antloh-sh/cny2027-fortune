@@ -1072,9 +1072,9 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: 'Focuses on financial discipline, budgeting and measured risk awareness.',
-          opportunities: 'Reviewing recurring costs, building a sensible buffer and comparing options before buying.',
-          cautions: 'Impulse spending to unwind or committing funds without full review.',
-          guidance: 'Do a monthly budget check and pause before non-essential purchases.'
+          opportunities: 'Review recurring obligations, build a sensible cash buffer and compare the full terms and costs before making larger commitments.',
+          cautions: 'Taking on new financial obligations without checking repayment terms, fees or the effect on existing commitments.',
+          guidance: 'List regular obligations, check the full terms before signing and make sure each commitment fits your budget.'
         },
         health: {
           outlook: 'Centers on steady daily rhythm, recovery and gentle movement suited to your energy.',
@@ -1104,9 +1104,9 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: '重在稳健规划、量入为出与风险意识。',
-          opportunities: '检视日常开销、整理储蓄与预算结构，在大件消费前多作比较。',
-          cautions: '情绪不佳时冲动消费，或对条款与细节尚未看清便匆忙作财务决定。',
-          guidance: '保持简单的每月收支盘点，非必要开支不妨多冷静一两天再决定。'
+          opportunities: '检视固定支出与既有责任，预留稳妥的备用资金，并在作出较大财务承诺前比较整体费用与条款。',
+          cautions: '未看清还款条件、相关费用或对现有责任的影响，便贸然承担新的财务义务。',
+          guidance: '列明固定财务责任，签约前核对完整条款，并确认每项承诺都在预算能力范围内。'
         },
         health: {
           outlook: '重在规律作息、充足休养与贴合自身状态的温和运动。',
@@ -1181,7 +1181,7 @@ const WISH_GUIDANCE = {
           outlook: 'Centers on careful budgeting, avoiding rushed decisions and steady saving.',
           opportunities: 'Checking hidden expenses, keeping a clear spending plan and comparing value calmly.',
           cautions: 'Stress-driven spending or jumping into unfamiliar financial commitments.',
-          guidance: 'Sleep on non-essential choices and keep financial steps transparent.'
+          guidance: 'When under pressure, avoid rushed financial decisions; review fees and conditions carefully and allow time before committing.'
         },
         health: {
           outlook: 'Focuses on relieving tension, steady movement and restful sleep.',
@@ -1211,9 +1211,9 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: '重在审慎预算、避免急躁决策与稳步累积。',
-          opportunities: '检视日常开支、守住预算边界，多比较再作决定。',
+          opportunities: '检视隐性开支，守住预算边界，多比较再作决定。',
           cautions: '因压力而冲动消费，或在不够了解的情况下匆忙投入。',
-          guidance: '非必要开销多放一晚再决定，保持稳妥节奏。'
+          guidance: '感到压力时避免仓促作出财务决定；仔细核对费用与条件，并留出时间再作承诺。'
         },
         health: {
           outlook: '重在舒缓紧绷、规律作息与温和活动。',
