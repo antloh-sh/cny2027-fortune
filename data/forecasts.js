@@ -430,9 +430,9 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: 'Centers on steady household budgeting, intentional spending and avoiding overcommitment.',
-          opportunities: 'Trimming unused recurring expenses, setting aside regular savings and planning ahead for known costs.',
+          opportunities: 'Turning practical ideas or helpful skills into structured value, trimming unused recurring costs and setting aside steady savings.',
           cautions: 'Impulse purchases tied to shifting moods or putting too much money into untested side ventures.',
-          guidance: 'Set a clear spending limit before buying and review monthly bills calmly.'
+          guidance: 'Anchor spending choices in a clear budget, check practical limits before committing and review monthly bills calmly.'
         },
         health: {
           outlook: 'Highlights keeping a steady daily rhythm and easing mental tension during busy stretches.',
@@ -462,9 +462,9 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: '重在日常预算管理、理性消费与避免过度投入。',
-          opportunities: '清理不常用的固定支出、留出固定储蓄，并为已知开支提前准备。',
+          opportunities: '将务实构想或实用技能转化为实际价值，清理不常用的固定开支，并稳步累积储蓄。',
           cautions: '情绪起伏时冲动消费，或对尚未成熟的副业与合作投入过多资金。',
-          guidance: '消费前先设预算上限，每月定期平静核对账目。'
+          guidance: '围绕明确预算安排开支，作出承诺前先衡量实际能力，并定期平静地检视账目。'
         },
         health: {
           outlook: '重在维持规律作息与舒缓忙碌时的紧绷感。',
@@ -537,9 +537,9 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: 'Emphasizes careful pacing, comparing value and avoiding unnecessary financial friction.',
-          opportunities: 'Tracking small daily expenses, building regular savings and reviewing terms before committing.',
+          opportunities: 'Turning steady skills or careful craftsmanship into practical value, tracking small daily expenses and reviewing terms clearly before committing.',
           cautions: 'Frequent small spending adding up unnoticed or agreeing to unclear arrangements.',
-          guidance: 'Keep a simple record of daily spending and check details calmly before paying.'
+          guidance: 'Keep a simple daily spending record, verify terms calmly before paying and focus on arrangements you can sustain.'
         },
         health: {
           outlook: 'Centers on gentle movement, restful sleep and easing quiet tension.',
@@ -569,9 +569,9 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: '重在量力而行、比较性价比与减少不必要的财务摩擦。',
-          opportunities: '记录零碎开销、培养固定储蓄，并在作承诺前核对条款。',
+          opportunities: '以稳定专长或细致手艺创造实际价值，记录日常零碎开销，并在作出承诺前仔细核对条款。',
           cautions: '小额支出积少成多，或在条件未明朗时仓促作资金决定。',
-          guidance: '养成简单记账习惯，付款或签约前多核对细节。'
+          guidance: '保持简单的日常记账习惯，付款或签约前冷静核对细节，并专注于能够长期维持的安排。'
         },
         health: {
           outlook: '重在温和运动、充足睡眠与舒缓内心紧绷。',
