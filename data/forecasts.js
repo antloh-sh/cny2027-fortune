@@ -624,7 +624,7 @@ const WISH_GUIDANCE = {
         guidance: '量力接下承诺，乐于分享功劳，并为自己安排安静的放松时段。'
       },
       careerNuanceEn: {
-        strong: 'Step back to let others share the floor.',
+        strong: 'Make room for others to contribute and listen to different viewpoints.',
         weak: 'Pace your energy so you do not drain yourself early in the week.',
         bal: '',
         uncertain: ''
