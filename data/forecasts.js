@@ -624,7 +624,7 @@ const WISH_GUIDANCE = {
         guidance: '量力接下承诺，乐于分享功劳，并为自己安排安静的放松时段。'
       },
       careerNuanceEn: {
-        strong: 'Step back to let others share the floor.',
+        strong: 'Make room for others to contribute and listen to different viewpoints.',
         weak: 'Pace your energy so you do not drain yourself early in the week.',
         bal: '',
         uncertain: ''
@@ -751,7 +751,7 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: 'Favours thoughtful financial organisation and measured decisions over impulsive spending.',
-          opportunities: 'Review recurring expenses, strengthen regular savings and plan ahead for larger commitments.',
+          opportunities: 'Reviewing recurring expenses, strengthen regular savings and plan ahead for larger commitments.',
           cautions: 'Letting social comparisons, emotional spending or financial worries influence decisions.',
           guidance: 'Set a realistic budget, review it regularly and allow time to consider non-essential purchases.'
         },
