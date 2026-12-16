@@ -751,7 +751,7 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: 'Favours thoughtful financial organisation and measured decisions over impulsive spending.',
-          opportunities: 'Reviewing recurring expenses, strengthen regular savings and plan ahead for larger commitments.',
+          opportunities: 'Review recurring expenses, strengthen regular savings and plan ahead for larger commitments.',
           cautions: 'Letting social comparisons, emotional spending or financial worries influence decisions.',
           guidance: 'Set a realistic budget, review it regularly and allow time to consider non-essential purchases.'
         },
