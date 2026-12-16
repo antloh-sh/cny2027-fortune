@@ -644,9 +644,9 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: 'Focuses on keeping spending grounded and avoiding impulse commitments.',
-          opportunities: 'Setting aside savings first, reviewing subscriptions and planning discretionary costs.',
+          opportunities: 'Plan shared outings or family occasions with an agreed budget, while keeping regular savings separate from social spending.',
           cautions: 'Social or celebratory spending running ahead of budget or hasty agreements.',
-          guidance: 'Wait a day on non-essential purchases and stick to a clear plan.'
+          guidance: 'Agree on shared costs in advance, keep personal limits clear and pause before lending or contributing more than planned.'
         },
         health: {
           outlook: 'Centers on cooling down after busy days, staying hydrated and protecting sleep.',
@@ -676,9 +676,9 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: '重在控制冲动消费与守住预算底线。',
-          opportunities: '先留出储蓄再安排弹性支出，检视订阅项目与日常开销。',
+          opportunities: '安排聚会或家庭活动时先商定预算，并将固定储蓄与社交开支分开管理。',
           cautions: '聚会请客或跟风消费超出预算，或仓促作资金决定。',
-          guidance: '非必要开销先缓一天再定，按既定计划理财。'
+          guidance: '事先厘清共同开支，守住个人预算界线；借款或额外分担费用前，先停下来审慎考虑。'
         },
         health: {
           outlook: '重在舒缓紧绷、补充水分、保证睡眠与规律活动。',
@@ -751,9 +751,9 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: 'Favours thoughtful financial organisation and measured decisions over impulsive spending.',
-          opportunities: 'Review recurring expenses, strengthen regular savings and plan ahead for larger commitments.',
+          opportunities: 'Build savings through steady contributions, and use clear personal goals rather than other people\'s spending or milestones as a benchmark.',
           cautions: 'Letting social comparisons, emotional spending or financial worries influence decisions.',
-          guidance: 'Set a realistic budget, review it regularly and allow time to consider non-essential purchases.'
+          guidance: 'Review your budget regularly, separate needs from wants and give yourself time before matching another person\'s purchase or commitment.'
         },
         health: {
           outlook: 'Emphasizes a balanced routine, restorative rest and making space to unwind.',
@@ -783,9 +783,9 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: '重视财务整理与审慎安排，避免冲动消费。',
-          opportunities: '检视固定开支、建立定期储蓄习惯，并为较大的支出提前规划。',
+          opportunities: '通过持续储蓄逐步累积资金，以个人目标为依据，不必拿他人的消费方式或进度作比较。',
           cautions: '因攀比、情绪或过度担忧而影响财务判断。',
-          guidance: '制定切实可行的预算，定期检视，非必要消费不妨多考虑一天。'
+          guidance: '定期检视预算，分清需要与想要；面对他人的消费或财务承诺时，不必急于跟随。'
         },
         health: {
           outlook: '注重生活规律、适度休息与身心放松。',
