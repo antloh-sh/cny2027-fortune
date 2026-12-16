@@ -1286,9 +1286,9 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: 'Centers on clear budgeting, practical value and avoiding scattered spending.',
-          opportunities: 'Organizing accounts, setting aside savings and planning ahead for known costs.',
-          cautions: 'Casual spending adding up across many small items or taking unverified risks.',
-          guidance: 'Keep a simple spending plan and verify details before committing money.'
+          opportunities: 'Organize regular income and recurring obligations, set aside savings first and plan for predictable expenses.',
+          cautions: 'Letting small discretionary costs accumulate or accepting financial commitments that exceed dependable income.',
+          guidance: 'Match regular commitments to dependable income, keep a clear monthly cash-flow plan and review it before taking on new expenses.'
         },
         health: {
           outlook: 'Focuses on steady routines, adequate rest and balanced pacing.',
@@ -1318,9 +1318,9 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: '重在清晰预算、讲究实用与避免零散超支。',
-          opportunities: '理顺收支账目、稳步留存储蓄，提前规划已知开支。',
-          cautions: '日常零碎开销不知不觉增多，或对条款未清的安排贸然出手。',
-          guidance: '保持简单预算表，涉及资金决定前多核对。'
+          opportunities: '理顺固定收入与经常性责任，先安排储蓄，再为可预见的开支做好规划。',
+          cautions: '零散非必要开支逐渐累积，或承担超出稳定收入所能负担的财务责任。',
+          guidance: '按稳定收入安排固定责任，做好每月收支规划，并在增加新开支前先行检视。'
         },
         health: {
           outlook: '重在规律作息、适度休息与舒缓奔波感。',
@@ -1393,9 +1393,9 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: 'Centers on sensible budgeting, cautious choices and steady accumulation.',
-          opportunities: 'Reviewing expenses, setting aside modest savings and comparing options carefully.',
-          cautions: 'Worrying over money without a simple plan or making impulsive small purchases.',
-          guidance: 'Keep a calm monthly check-in and avoid rushed financial moves.'
+          opportunities: 'Assess occasional or variable opportunities carefully, compare their full costs and keep essential savings separate from discretionary funds.',
+          cautions: 'Chasing too many small opportunities, worrying without a clear plan or making impulsive purchases.',
+          guidance: 'Set a clear limit for flexible spending, assess each opportunity on its own merits and avoid committing money before the costs are clear.'
         },
         health: {
           outlook: 'Focuses on restful sleep, gentle movement and easing quiet mental strain.',
@@ -1425,9 +1425,9 @@ const WISH_GUIDANCE = {
         },
         wealth: {
           outlook: '重在务实预算、审慎选择与稳步累积。',
-          opportunities: '检视日常收支、留存稳妥存款，多作比较再决定。',
-          cautions: '因担心财务而焦虑，或零碎消费不知不觉增多。',
-          guidance: '固定时间平静盘点收支，不急躁作决定。'
+          opportunities: '审慎评估临时或不固定的机会，比较整体成本，并将必要储蓄与弹性开支分开管理。',
+          cautions: '同时追逐过多零散机会、缺乏规划而反复担忧，或一时冲动消费。',
+          guidance: '为弹性开支设定清晰上限，逐项衡量机会是否切实可行，未弄清成本前不急于投入。'
         },
         health: {
           outlook: '重在安稳睡眠、适度活动与舒缓内心思虑。',
