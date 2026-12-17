@@ -388,6 +388,19 @@ const HEALTH_STRENGTH_NOTES = {
   }
 };
 
+const RELATIONSHIP_STRENGTH_NOTES = {
+  en: {
+    strong: "Invite others' perspectives into shared decisions and leave room for mutual give-and-take rather than steering everything alone.",
+    weak: "Keep relationship commitments manageable, state your needs clearly, and welcome mutual support rather than over-extending yourself.",
+    balanced: "Maintain steady, two-way check-ins and clear up small misunderstandings early before they turn into distance."
+  },
+  zh: {
+    strong: "商议共同事务时多听对方想法、分担决定，留出双向沟通空间，避免独自主导。",
+    weak: "量力安排人际与家庭事务，清楚表达自身需求，在适度承担的同时善用彼此支持。",
+    balanced: "保持平稳的双向交流与日常照应，遇到小误会及早说开，避免日久生隙。"
+  }
+};
+
 const BAZI_PROFILES = {
   en: {},
   zh: {}
