@@ -41,17 +41,41 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  e.respondWith(
-    fetch(e.request)
-      .then((response) => {
-        const responseClone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(e.request, responseClone);
-        });
-        return response;
-      })
-      .catch(() => {
-        return caches.match(e.request);
-      })
-  );
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) {
+    return;
+  }
+
+  e.respondWith((async () => {
+    let response;
+    try {
+      response = await fetch(req);
+    } catch (_) {
+      const cached = await caches.match(req);
+      if (cached) {
+        return cached;
+      }
+      if (req.mode === 'navigate') {
+        const fallback = await caches.match('./index.html');
+        if (fallback) {
+          return fallback;
+        }
+      }
+      return new Response('Service Unavailable', {
+        status: 503,
+        statusText: 'Service Unavailable',
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+      });
+    }
+
+    if (response && response.ok) {
+      try {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(req, response.clone());
+      } catch (_) {
+        // Ignore cache write errors so a successful network response is still returned.
+      }
+    }
+    return response;
+  })());
 });
