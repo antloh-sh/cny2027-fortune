@@ -6,11 +6,126 @@ const BRANCH_EN = {
   '子': 'Rat', '丑': 'Ox', '寅': 'Tiger', '卯': 'Rabbit', '辰': 'Dragon', '巳': 'Snake',
   '午': 'Horse', '未': 'Goat', '申': 'Monkey', '酉': 'Rooster', '戌': 'Dog', '亥': 'Pig'
 };
+const BRANCH_ZH = {
+  '子': '子鼠', '丑': '丑牛', '寅': '寅虎', '卯': '卯兔', '辰': '辰龙', '巳': '巳蛇',
+  '午': '午马', '未': '未羊', '申': '申猴', '酉': '酉鸡', '戌': '戌狗', '亥': '亥猪'
+};
+const PILLAR_LABEL_EN = {
+  year: 'Year',
+  month: 'Month',
+  day: 'Day',
+  hour: 'Hour'
+};
+const PILLAR_LABEL_ZH = {
+  year: '年柱',
+  month: '月柱',
+  day: '日柱',
+  hour: '时柱'
+};
 const STRENGTH_CLASS_ZH = {
   'strong': '身强',
   'weak': '身弱',
   'balanced': '中和',
   'uncertain': '待定'
+};
+
+const BRANCH_PLAIN_TEMPLATES = {
+  three_branch_punishment_complete: {
+    headingEn: 'Traditional Three-Sign Pattern — Complete Set',
+    headingZh: '传统三合刑格局 · 完整组合',
+    termEn: 'Three-Branch Punishment (Complete)',
+    termZh: '三刑（完整成局）',
+    bodyEn: 'All three animal signs associated with this traditional three-sign pattern appear in the chart. Traditionally, this grouping is associated with heightened movement or friction; it is a cultural reference rather than a prediction of events.',
+    bodyZh: '命盘中集齐了该传统三支组合所对应的三种生肖地支。传统命理常将其与变动或摩擦联系起来，仅作文化参考，并非必然发生的具体事件。'
+  },
+  three_branch_punishment_partial: {
+    headingEn: 'Traditional Three-Sign Pattern — Partial Match',
+    headingZh: '传统三合刑格局 · 部分出现',
+    termEn: 'Three-Branch Punishment (Partial)',
+    termZh: '三刑（偏局／见其二）',
+    bodyEn: 'The chart includes part of a traditional three-sign grouping rather than all three signs. Traditionally, this pairing is associated with possible tension or friction; it does not predict conflict or misfortune.',
+    bodyZh: '命盘中出现了该传统三支组合的部分地支，尚未集齐全部三支。传统上常与潜在张力或摩擦相关，并不预示冲突或厄运。'
+  },
+  three_harmony_complete: {
+    headingEn: 'Traditional Three-Sign Harmony — Complete Set',
+    headingZh: '传统三合局 · 完整组合',
+    termEn: 'Three Harmony (Complete)',
+    termZh: '三合局（完整成局）',
+    bodyEn: 'All three animal signs of this traditional harmony group appear together in the chart. Traditionally, it is associated with alignment and shared momentum, without guaranteeing specific outcomes or claiming an elemental transformation.',
+    bodyZh: '命盘中集齐了该传统三合组合的三种地支。传统上常与协同、顺势相呼应，既不保证特定结果，也不代表五行必然转化。'
+  },
+  three_harmony_partial: {
+    headingEn: 'Traditional Three-Sign Harmony — Partial Match',
+    headingZh: '传统三合局 · 部分出现',
+    termEn: 'Three Harmony (Partial)',
+    termZh: '三合（半合／见其二）',
+    bodyEn: 'Two of the three animal signs from this traditional harmony group appear in the chart, forming a partial match. Traditionally, it suggests supportive alignment in part, without promising favourable events or claiming elemental transformation.',
+    bodyZh: '命盘中出现了该传统三合组合中的两种地支，属于部分契合。传统上可视作局部呼应，并不承诺顺利结果，也不代表五行转化。'
+  },
+  three_meeting_complete: {
+    headingEn: 'Traditional Seasonal Sign Grouping — Complete Set',
+    headingZh: '传统三会局 · 完整组合',
+    termEn: 'Three Meetings (Complete)',
+    termZh: '三会局（完整成局）',
+    bodyEn: 'All three seasonal animal signs of this traditional grouping appear in the chart. Traditionally, it reflects a concentrated seasonal theme, without predicting outcomes or claiming that an elemental transformation has occurred.',
+    bodyZh: '命盘中集齐了该传统三会组合的三种同季地支。传统上体现较为集中的季节气场意象，不作事件预测，也不表示发生了五行转化。'
+  },
+  three_meeting_partial: {
+    headingEn: 'Traditional Seasonal Sign Grouping — Partial Match',
+    headingZh: '传统三会局 · 部分出现',
+    termEn: 'Three Meetings (Partial)',
+    termZh: '三会（局部／见其二）',
+    bodyEn: 'Two of the three animal signs associated with this seasonal grouping appear in the chart, so the grouping is incomplete. No elemental transformation is implied, and this does not predict specific events.',
+    bodyZh: '命盘中出现了该传统三会组合中的两种地支，组合尚不完整。此处不代表发生五行转化，也不预示具体事件。'
+  },
+  self_punishment: {
+    headingEn: 'Repeated Sign Pattern in Chart',
+    headingZh: '命盘同支重复格局',
+    termEn: 'Self-Punishment',
+    termZh: '自刑',
+    bodyEn: 'The same animal sign appears more than once across chart positions in a traditional pattern. Traditionally, it is viewed as a theme of inner deliberation or self-reflection, not as a personal flaw or prediction of hardship.',
+    bodyZh: '命盘不同柱位中出现了相同的地支，构成传统上的同支重复格局。传统上多从自我审视或内心斟酌的角度理解，并非对个人品行或遭遇的定论。'
+  },
+  six_harmony: {
+    headingEn: 'Traditional Two-Sign Pairing — Coming Together',
+    headingZh: '传统六合配对 · 协力相合',
+    termEn: 'Six Harmony',
+    termZh: '六合',
+    bodyEn: 'These two animal signs form a traditional pairing associated with cooperation, affinity, or coming together. This is a cultural association and does not promise favourable events.',
+    bodyZh: '这两个地支构成传统六合配对，传统上常与合作、融洽或彼此靠拢相关。这属于文化意象参考，并不保证出现顺遂事件。'
+  },
+  six_clash: {
+    headingEn: 'Traditional Two-Sign Pairing — Contrasting Pull',
+    headingZh: '传统六冲配对 · 方向对冲',
+    termEn: 'Six Clash',
+    termZh: '六冲',
+    bodyEn: 'These two animal signs sit opposite one another in the traditional cycle. Traditionally, this pairing is associated with contrasting perspectives, change, or friction, rather than a certain event or outcome.',
+    bodyZh: '这两个地支在传统方位上处于相对位置。传统上常与观点差异、变动或摩擦联系在一起，并非必然发生某件事或某种结果。'
+  },
+  six_harm: {
+    headingEn: 'Traditional Two-Sign Pairing — Subtle Friction',
+    headingZh: '传统六害配对 · 暗中掣肘',
+    termEn: 'Six Harm',
+    termZh: '六害',
+    bodyEn: 'These two animal signs form a traditional pairing associated with subtle friction or mutual interference. In everyday terms, it invites thoughtful communication rather than serving as a prediction of trouble.',
+    bodyZh: '这两个地支构成传统六害配对，传统上常与细微摩擦或彼此牵制相关。日常理解上更提示留意沟通与分寸，而非预示困厄。'
+  },
+  six_destruction: {
+    headingEn: 'Traditional Two-Sign Pairing — Disruption or Adjustment',
+    headingZh: '传统六破配对 · 格局折损／调整',
+    termEn: 'Six Destruction',
+    termZh: '六破',
+    bodyEn: 'These two animal signs form a traditional pairing associated with disruption, breaking up an existing pattern, or needing adjustment. Traditionally, this is a cautious cultural theme rather than an alarming prediction.',
+    bodyZh: '这两个地支构成传统六破配对，传统上常与原有格局受到冲击、拆解或需要调整相关。这属于审慎的文化参考，并非危言耸听的预言。'
+  },
+  ungrateful_punishment: {
+    headingEn: 'Traditional Relational Theme — Misaligned Expectations',
+    headingZh: '传统恩义落差意象',
+    termEn: 'Ungrateful Punishment',
+    termZh: '恃势／恩义刑（忘恩负义之刑）',
+    bodyEn: 'This traditional label refers to a classic BaZi relationship category often discussed around differing expectations in give-and-take. It is a traditional cultural term and does not describe a person’s character or destiny.',
+    bodyZh: '这是传统命理中的一个关系类别名称，常用于讨论往来与期待之间的落差意象。它仅属传统文化术语，并不评判个人品格，也非命运定数。'
+  }
 };
 
 const {
@@ -60,6 +175,80 @@ function composeHealthGuidance(baseGuidance, strengthNote, lang) {
   return `${body} ${strengthNote}${suffix}`;
 }
 
+function extractBranchesFromItem(item) {
+  if (Array.isArray(item.branches) && item.branches.length > 0) {
+	return item.branches.filter(b => BRANCH_EN[b]);
+  }
+  const sourceText = `${item.key || ''} ${item.titleZh || ''} ${item.textZh || ''}`;
+  const found = [];
+  for (const ch of sourceText) {
+	if (BRANCH_EN[ch] && !found.includes(ch)) {
+	  found.push(ch);
+	}
+  }
+  return found;
+}
+
+function extractPillarsFromItem(item) {
+  if (Array.isArray(item.pillars) && item.pillars.length > 0) {
+	return item.pillars;
+  }
+  const sourceText = `${item.textEn || ''} ${item.titleEn || ''}`;
+  const found = [];
+  ['year', 'month', 'day', 'hour'].forEach(p => {
+	if (new RegExp(`\\b${p}\\b`, 'i').test(sourceText)) {
+	  found.push(p);
+	}
+  });
+  return found;
+}
+
+function buildPlainInteractionPresentation(item, lang) {
+  const typeKey = item && item.type ? item.type : '';
+  const tpl = BRANCH_PLAIN_TEMPLATES[typeKey];
+  const branches = extractBranchesFromItem(item || {});
+  const pillars = extractPillarsFromItem(item || {});
+
+  if (!tpl) {
+	const fallbackTitle = lang === 'zh' ? (item.titleZh || '') : (item.titleEn || '');
+	const fallbackBody = lang === 'zh' ? (item.textZh || '') : (item.textEn || '');
+	return {
+	  heading: fallbackTitle,
+	  body: fallbackBody,
+	  secondaryTerm: ''
+	};
+  }
+
+  if (lang === 'zh') {
+	const signPart = branches.length > 0
+	  ? `涉及地支：${branches.map(b => BRANCH_ZH[b] || b).join('、')}。`
+	  : '';
+	const posPart = pillars.length > 0
+	  ? `涉及柱位：${pillars.map(p => PILLAR_LABEL_ZH[p] || p).join('、')}。`
+	  : '';
+	const detailPart = [signPart, posPart].filter(Boolean).join(' ');
+	return {
+	  heading: tpl.headingZh,
+	  body: detailPart ? `${tpl.bodyZh} ${detailPart}` : tpl.bodyZh,
+	  secondaryTerm: `传统术语：${tpl.termZh}`
+	};
+  }
+
+  const signPartEn = branches.length > 0
+	? `Signs involved: ${branches.map(b => `${BRANCH_EN[b]} (${b})`).join(', ')}.`
+	: '';
+  const posPartEn = pillars.length > 0
+	? `Chart positions: ${pillars.map(p => PILLAR_LABEL_EN[p] || p).join(', ')}.`
+	: '';
+  const detailPartEn = [signPartEn, posPartEn].filter(Boolean).join(' ');
+
+  return {
+	heading: tpl.headingEn,
+	body: detailPartEn ? `${tpl.bodyEn} ${detailPartEn}` : tpl.bodyEn,
+	secondaryTerm: `Traditional term: ${tpl.termEn}`
+  };
+}
+
 function renderBranchCategoryBlock(container, headingText, emptyText, items, lang, countLabelFn) {
   const headingEl = document.createElement('div');
   headingEl.className = 'interaction-cat-heading';
@@ -75,28 +264,40 @@ function renderBranchCategoryBlock(container, headingText, emptyText, items, lan
   }
 
   items.forEach(item => {
+	const cardEl = document.createElement('div');
+	cardEl.className = 'branch-interaction-item';
+
 	if (typeof countLabelFn === 'function') {
 	  const badgeText = countLabelFn(item, lang);
 	  if (badgeText) {
 		const badge = document.createElement('div');
 		badge.className = 'interaction-scope-badge';
 		badge.textContent = badgeText;
-		container.appendChild(badge);
+		cardEl.appendChild(badge);
 	  }
 	}
-	const h4 = document.createElement('h4');
-	h4.style.color = 'var(--gold)';
-	h4.style.margin = '3px 0 3px 0';
-	h4.style.fontSize = '0.92rem';
-	h4.textContent = lang === 'zh' ? item.titleZh : item.titleEn;
 
-	const p = document.createElement('p');
-	p.style.fontSize = '0.88rem';
-	p.style.margin = '0 0 8px 0';
-	p.textContent = lang === 'zh' ? item.textZh : item.textEn;
+	const pres = buildPlainInteractionPresentation(item, lang);
 
-	container.appendChild(h4);
-	container.appendChild(p);
+	const titleEl = document.createElement('h4');
+	titleEl.className = 'branch-interaction-title';
+	titleEl.textContent = pres.heading;
+
+	const descEl = document.createElement('p');
+	descEl.className = 'branch-interaction-desc';
+	descEl.textContent = pres.body;
+
+	cardEl.appendChild(titleEl);
+	cardEl.appendChild(descEl);
+
+	if (pres.secondaryTerm) {
+	  const metaEl = document.createElement('p');
+	  metaEl.className = 'branch-interaction-meta';
+	  metaEl.textContent = pres.secondaryTerm;
+	  cardEl.appendChild(metaEl);
+	}
+
+	container.appendChild(cardEl);
   });
 }
 
@@ -471,9 +672,7 @@ function generateFortune() {
 	renderBranchCategoryBlock(branchList, catBHeading, catBEmpty, annualGoatItems, currentLang, null);
   } else {
 	const provBranchNote = document.createElement('p');
-	provBranchNote.style.fontSize = '0.82rem';
-	provBranchNote.style.color = 'var(--gold)';
-	provBranchNote.style.margin = '0 0 8px 0';
+	provBranchNote.className = 'branch-provisional-note';
 	provBranchNote.textContent = currentLang === 'en'
 	  ? 'Illustrative note: each distinct candidate chart is evaluated independently; identical chart configurations are counted once for occurrence counts without merging mutually exclusive intervals.'
 	  : '示例说明：各不同候选排盘分别独立评估；相同柱位组合在统计出现次数时仅计一次，不会合并互斥时辰区间。';
