@@ -362,6 +362,19 @@ const MASTERS_BLESSINGS = {
   }
 };
 
+const WEALTH_STRENGTH_NOTES = {
+  en: {
+    strong: "Use financial capacity thoughtfully; avoid overcommitting or treating available funds as risk-free.",
+    weak: "Protect essential reserves, keep commitments manageable and prioritise dependable cash flow over stretching your means.",
+    balanced: "Maintain a consistent budget, review savings and commitments regularly, and adjust spending before costs build up."
+  },
+  zh: {
+    strong: "善用现有财务能力，但避免过度承担责任，也不要把手头资金视为没有风险。",
+    weak: "优先保留必要储备，控制财务责任，并以稳定现金流为先，避免勉强承担超出能力的开支。",
+    balanced: "维持稳定预算，定期检视储蓄与财务责任，并在开支累积前及时调整。"
+  }
+};
+
 const BAZI_PROFILES = {
   en: {},
   zh: {}

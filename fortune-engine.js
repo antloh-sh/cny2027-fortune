@@ -511,6 +511,13 @@ function generateFortune() {
   document.getElementById('result-zodiac-disclaimer').textContent = text.zodiac_disclaimer || '';
 
   const careerNote = profileData.careerStrengthNote ? ` ${profileData.careerStrengthNote}` : '';
+  const rawWealthNote = (
+	classification === 'strong' || classification === 'weak' || classification === 'balanced'
+  ) && typeof WEALTH_STRENGTH_NOTES !== 'undefined' && WEALTH_STRENGTH_NOTES[currentLang]
+	? WEALTH_STRENGTH_NOTES[currentLang][classification]
+	: '';
+  const wealthStrengthNote = rawWealthNote ? ` ${rawWealthNote}` : '';
+
   ['career','wealth','health','relationship','growth'].forEach(area => {
 	const areaData = WISH_GUIDANCE[currentLang][area][dayStemEn];
 	if (areaData) {
@@ -519,7 +526,9 @@ function generateFortune() {
 	  document.getElementById(`result-${area}-caution`).textContent = areaData.cautions;
 	  document.getElementById(`result-${area}-guidance`).textContent = area === 'career'
 		? `${areaData.guidance}${careerNote}`
-		: areaData.guidance;
+		: area === 'wealth'
+		  ? `${areaData.guidance}${wealthStrengthNote}`
+		  : areaData.guidance;
 	}
   });
 
@@ -543,7 +552,11 @@ function generateFortune() {
 	  window._lastFortune.areas[area] = {
 		title: text[`title_${area}`],
 		...areaData,
-		guidance: area === 'career' ? `${areaData.guidance}${careerNote}` : areaData.guidance
+		guidance: area === 'career'
+		  ? `${areaData.guidance}${careerNote}`
+		  : area === 'wealth'
+			? `${areaData.guidance}${wealthStrengthNote}`
+			: areaData.guidance
 	  };
 	}
   });
