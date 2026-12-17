@@ -770,6 +770,13 @@ body {
   color: var(--text-dark);
 }
 
+#title-branch-interactions {
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--bg-imperial-red);
+  letter-spacing: 0.01em;
+}
+
 .sub-label {
   margin: 12px 0 4px;
   font-size: 0.86rem;
@@ -890,21 +897,93 @@ body {
 
 .branch-interaction-box {
   background: var(--bg-card-ivory);
-  border: 1px solid rgba(92, 40, 32, 0.2);
+  border: 1.5px solid var(--border-gold);
   border-radius: 12px;
-  padding: 12px 14px;
+  padding: 14px;
 }
 
-#branch-list > div {
-  padding: 6px 0;
-  border-bottom: 1px dashed rgba(92, 40, 32, 0.16);
-  font-size: 0.93rem;
-  color: var(--text-dark);
+.interaction-cat-heading {
+  margin: 14px 0 8px;
+  padding: 6px 10px;
+  border-left: 4px solid var(--accent-gold-dark);
+  border-radius: 0 8px 8px 0;
+  background: rgba(232, 192, 122, 0.2);
+  color: var(--bg-imperial-red);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
 }
 
-#branch-list > div:last-child {
+.interaction-cat-heading:first-child {
+  margin-top: 0;
+}
+
+.branch-provisional-note {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(232, 192, 122, 0.16);
+  border: 1px solid rgba(156, 114, 40, 0.35);
+  color: var(--text-dark-muted);
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.interaction-empty {
+  margin: 0 0 12px;
+  padding: 6px 2px;
+  color: var(--text-dark-muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.interaction-scope-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(156, 114, 40, 0.14);
+  border: 1px solid rgba(156, 114, 40, 0.35);
+  color: var(--text-dark-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.branch-interaction-item {
+  padding: 10px 0 12px;
+  border-bottom: 1px dashed rgba(92, 40, 32, 0.2);
+}
+
+.branch-interaction-item:last-child {
   border-bottom: none;
-  padding-bottom: 0;
+  padding-bottom: 2px;
+}
+
+.branch-interaction-title {
+  margin: 0 0 5px;
+  color: var(--text-dark);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.branch-interaction-desc {
+  margin: 0 0 5px;
+  color: var(--text-dark);
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.branch-interaction-meta {
+  margin: 0;
+  color: var(--text-dark-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .zodiac-card {
@@ -1342,5 +1421,13 @@ body {
   .hero-title,
   #welcome-title {
     font-size: 1.45rem;
+  }
+
+  .branch-interaction-box {
+    padding: 12px;
+  }
+
+  .interaction-cat-heading {
+    font-size: 0.95rem;
   }
 }
