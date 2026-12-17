@@ -535,6 +535,12 @@ function generateFortune() {
   ) && typeof HEALTH_STRENGTH_NOTES !== 'undefined' && HEALTH_STRENGTH_NOTES[currentLang]
 	? HEALTH_STRENGTH_NOTES[currentLang][classification]
 	: '';
+  const rawRelationshipNote = (
+	classification === 'strong' || classification === 'weak' || classification === 'balanced'
+  ) && typeof RELATIONSHIP_STRENGTH_NOTES !== 'undefined' && RELATIONSHIP_STRENGTH_NOTES[currentLang]
+	? RELATIONSHIP_STRENGTH_NOTES[currentLang][classification]
+	: '';
+  const relationshipStrengthNote = rawRelationshipNote ? ` ${rawRelationshipNote}` : '';
 
   ['career','wealth','health','relationship','growth'].forEach(area => {
 	const areaData = WISH_GUIDANCE[currentLang][area][dayStemEn];
@@ -548,7 +554,9 @@ function generateFortune() {
 		  ? `${areaData.guidance}${wealthStrengthNote}`
 		  : area === 'health'
 			? composeHealthGuidance(areaData.guidance, healthStrengthNote, currentLang)
-			: areaData.guidance;
+			: area === 'relationship'
+			  ? `${areaData.guidance}${relationshipStrengthNote}`
+			  : areaData.guidance;
 	}
   });
 
@@ -578,7 +586,9 @@ function generateFortune() {
 			? `${areaData.guidance}${wealthStrengthNote}`
 			: area === 'health'
 			  ? composeHealthGuidance(areaData.guidance, healthStrengthNote, currentLang)
-			  : areaData.guidance
+			  : area === 'relationship'
+				? `${areaData.guidance}${relationshipStrengthNote}`
+				: areaData.guidance
 	  };
 	}
   });
