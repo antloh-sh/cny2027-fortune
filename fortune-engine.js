@@ -235,7 +235,7 @@ function buildPlainInteractionPresentation(item, lang) {
   }
 
   const signPartEn = branches.length > 0
-	? `Signs involved: ${branches.map(b => `${BRANCH_EN[b]} (${b})`).join(', ')}.`
+	? `Signs involved: ${branches.map(b => BRANCH_EN[b] || b).join(', ')}.`
 	: '';
   const posPartEn = pillars.length > 0
 	? `Chart positions: ${pillars.map(p => PILLAR_LABEL_EN[p] || p).join(', ')}.`
