@@ -119,12 +119,12 @@ const BRANCH_PLAIN_TEMPLATES = {
     bodyZh: '这两个地支构成传统六破配对，传统上常与原有格局受到冲击、拆解或需要调整相关。这属于审慎的文化参考，并非危言耸听的预言。'
   },
   ungrateful_punishment: {
-    headingEn: 'Traditional Relational Theme — Misaligned Expectations',
-    headingZh: '传统恩义落差意象',
-    termEn: 'Ungrateful Punishment',
-    termZh: '恃势／恩义刑（忘恩负义之刑）',
-    bodyEn: 'This traditional label refers to a classic BaZi relationship category often discussed around differing expectations in give-and-take. It is a traditional cultural term and does not describe a person’s character or destiny.',
-    bodyZh: '这是传统命理中的一个关系类别名称，常用于讨论往来与期待之间的落差意象。它仅属传统文化术语，并不评判个人品格，也非命运定数。'
+    headingEn: 'Traditional Two-Sign Pattern — Differences in Courtesy and Boundaries',
+    headingZh: '传统双支关系 · 礼节与分寸',
+    termEn: 'Zi–Mao Mutual Punishment (Traditional term: Discourtesy Punishment)',
+    termZh: '子卯相刑（无礼之刑）',
+    bodyEn: 'This traditional pairing involves the Rat and Rabbit signs. Classical BaZi terminology associates it with questions of courtesy, respect and appropriate boundaries. It is a cultural interpretation, not a judgement of anyone\'s character or a prediction of conflict.',
+    bodyZh: '这组传统配对涉及子鼠与卯兔。传统命理常从礼节、尊重与相处分寸的角度理解这一关系。此处仅作文化参考，并非对个人品格的评判，也不预示必然发生冲突。'
   }
 };
 
