@@ -47,6 +47,19 @@ function setBanner(el, visible, msg) {
   el.textContent = visible ? (msg || '') : '';
 }
 
+function composeHealthGuidance(baseGuidance, strengthNote, lang) {
+  if (!strengthNote) return baseGuidance;
+  const suffix = lang === 'zh'
+	? '（以上仅为一般身心保健参考，不构成医疗建议。）'
+	: ' (General wellbeing guidance only, not medical advice.)';
+  const idx = baseGuidance.lastIndexOf(suffix);
+  if (idx === -1) {
+	return `${baseGuidance} ${strengthNote}`;
+  }
+  const body = baseGuidance.slice(0, idx);
+  return `${body} ${strengthNote}${suffix}`;
+}
+
 function renderBranchCategoryBlock(container, headingText, emptyText, items, lang, countLabelFn) {
   const headingEl = document.createElement('div');
   headingEl.className = 'interaction-cat-heading';
@@ -517,6 +530,11 @@ function generateFortune() {
 	? WEALTH_STRENGTH_NOTES[currentLang][classification]
 	: '';
   const wealthStrengthNote = rawWealthNote ? ` ${rawWealthNote}` : '';
+  const healthStrengthNote = (
+	classification === 'strong' || classification === 'weak' || classification === 'balanced'
+  ) && typeof HEALTH_STRENGTH_NOTES !== 'undefined' && HEALTH_STRENGTH_NOTES[currentLang]
+	? HEALTH_STRENGTH_NOTES[currentLang][classification]
+	: '';
 
   ['career','wealth','health','relationship','growth'].forEach(area => {
 	const areaData = WISH_GUIDANCE[currentLang][area][dayStemEn];
@@ -528,7 +546,9 @@ function generateFortune() {
 		? `${areaData.guidance}${careerNote}`
 		: area === 'wealth'
 		  ? `${areaData.guidance}${wealthStrengthNote}`
-		  : areaData.guidance;
+		  : area === 'health'
+			? composeHealthGuidance(areaData.guidance, healthStrengthNote, currentLang)
+			: areaData.guidance;
 	}
   });
 
@@ -556,7 +576,9 @@ function generateFortune() {
 		  ? `${areaData.guidance}${careerNote}`
 		  : area === 'wealth'
 			? `${areaData.guidance}${wealthStrengthNote}`
-			: areaData.guidance
+			: area === 'health'
+			  ? composeHealthGuidance(areaData.guidance, healthStrengthNote, currentLang)
+			  : areaData.guidance
 	  };
 	}
   });
