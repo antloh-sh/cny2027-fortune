@@ -375,6 +375,19 @@ const WEALTH_STRENGTH_NOTES = {
   }
 };
 
+const HEALTH_STRENGTH_NOTES = {
+  en: {
+    strong: "Keep a steady pace, with regular breaks and enough rest rather than letting busy periods crowd out recovery.",
+    weak: "Keep daily commitments manageable with unhurried routines and timely rest rather than stretching yourself thin.",
+    balanced: "Maintain consistent daily habits and make small, timely adjustments whenever work or rest starts to slip."
+  },
+  zh: {
+    strong: "保持稳定节奏，规律安排休息，避免忙碌时忽略适当的放松与恢复。",
+    weak: "日常安排宜量力而行，维持从容作息与适度休息，不必勉强承担过多事务。",
+    balanced: "保持稳定的日常习惯，一旦工作或休息节奏出现偏差，便及时作出适度调整。"
+  }
+};
+
 const BAZI_PROFILES = {
   en: {},
   zh: {}
