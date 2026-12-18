@@ -437,13 +437,13 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Jia Wood encounters Ding Fire as Hurting Officer alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination brings active expression, constructive refinement and a need to anchor ideas in practical limits and steady pacing rather than rushing ahead.',
+        outlook: 'In 2027 (Ding-Wei), Jia Wood encounters Ding Fire as Hurting Officer. The Wei branch contains three hidden stems: Ji Earth (Direct Wealth), Ding Fire (Hurting Officer), and Yi Wood (Rob Wealth). This combination brings active expression, constructive refinement and a need to anchor ideas in practical limits and steady pacing rather than rushing ahead.',
         opportunities: 'Refining creative or practical methods, sharing clear ideas constructively and turning early concepts into structured plans.',
         cautions: 'Speaking too bluntly when impatient, opening too many fronts at once or overlooking practical time and resource constraints.',
         guidance: 'Pair fresh ideas with a concrete next step, listen before locking in decisions and keep a measured rhythm.'
       },
       annualZh: {
-        outlook: '2027 年为丁未年，甲木日主见丁火为伤官，地支未土藏干为己、丁、乙（木与土呈木克土关系）。整体体现为表达欲与改进动力较强，同时需要把想法落到现实条件与稳健步调上，避免急于求成。',
+        outlook: '2027 年为丁未年，甲木日主见丁火为伤官，地支未土藏干为己土（正财）、丁火（伤官）、乙木（劫财）。整体体现为表达欲与改进动力较强，同时需要把想法落到现实条件与稳健步调上，避免急于求成。',
         opportunities: '打磨创意或工作方法、提出务实建议，并将初步构想整理成清晰可行的方案。',
         cautions: '急躁时说话过直、同时铺开过多新事，或忽略时间与资源等现实限制。',
         guidance: '先为想法定下可执行的一步，拍板前多听意见，保持从容节奏。'
@@ -544,13 +544,13 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Yi Wood meets Ding Fire as Eating God alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination favours thoughtful craft, supportive exchanges and steady cultivation over rushed showiness.',
+        outlook: 'In 2027 (Ding-Wei), Yi Wood meets Ding Fire as Eating God. The Wei branch contains three hidden stems: Ji Earth (Indirect Wealth), Ding Fire (Eating God), and Yi Wood (Friend). This combination favours thoughtful craft, supportive exchanges and steady cultivation over rushed showiness.',
         opportunities: 'Polishing a skill or craft, building cooperative goodwill and working steadily on long-term habits.',
         cautions: 'Over-thinking minor details, hesitating when a simple choice is needed or taking on too many side requests.',
         guidance: 'Keep daily routines simple, set a clear decision window and focus on what you can sustain.'
       },
       annualZh: {
-        outlook: '2027 年为丁未年，乙木日主见丁火为食神，地支未土藏干为己、丁、乙（木与土呈木克土关系）。整体更利于细心打磨、良性互动与稳步耕耘，而非急功近利。',
+        outlook: '2027 年为丁未年，乙木日主见丁火为食神，地支未土藏干为己土（偏财）、丁火（食神）、乙木（比肩）。整体更利于细心打磨、良性互动与稳步耕耘，而非急功近利。',
         opportunities: '打磨专业或兴趣技能、积累合作善意，并把长期习惯做实。',
         cautions: '过度纠结细枝末节、做决定时犹豫不决，或额外揽下过多事务。',
         guidance: '精简日常安排，为重要决定设定时间节点，专注可持续之事。'
@@ -651,13 +651,13 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Bing Fire encounters Ding Fire as Rob Wealth alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination brings lively interaction, shared momentum and output energy, calling for clear boundaries and steady follow-through.',
+        outlook: 'In 2027 (Ding-Wei), Bing Fire encounters Ding Fire as Rob Wealth. The Wei branch contains three hidden stems: Ji Earth (Hurting Officer), Ding Fire (Rob Wealth), and Yi Wood (Direct Resource). This combination brings lively interaction, shared momentum and output energy, calling for clear boundaries and steady follow-through.',
         opportunities: 'Collaborating with peers, sharing visible work and turning active momentum into practical outcomes.',
         cautions: 'Over-promising out of enthusiasm, competing unnecessarily or running on too little rest.',
         guidance: 'Keep commitments realistic, share credit generously and schedule quiet recovery time.'
       },
       annualZh: {
-        outlook: '2027 年为丁未年，丙火日主见丁火为劫财，地支未土藏干为己、丁、乙（火与土呈火生土关系）。整体互动较多、能量输出活跃，关键在于守住分寸与踏实落地。',
+        outlook: '2027 年为丁未年，丙火日主见丁火为劫财，地支未土藏干为己土（伤官）、丁火（劫财）、乙木（正印）。整体互动较多、能量输出活跃，关键在于守住分寸与踏实落地。',
         opportunities: '团队合作、公开展示成果，并将活跃状态转化为实际进展。',
         cautions: '热情上头时轻易允诺、无谓攀比，或作息失衡导致疲惫。',
         guidance: '量力接下承诺，乐于分享功劳，并为自己安排安静的放松时段。'
@@ -758,13 +758,13 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Ding Fire meets Ding Fire in a Friend relationship, alongside Wei Earth containing the hidden stems Ji, Ding and Yi. This traditional combination highlights shared interests, personal initiative and the value of dependable connections. Progress is best supported by focused effort, cooperation and a steady pace rather than comparison or unnecessary competition.',
+        outlook: 'In 2027 (Ding-Wei), Ding Fire meets Ding Fire in a Friend relationship. The Wei branch contains three hidden stems: Ji Earth (Eating God), Ding Fire (Friend), and Yi Wood (Indirect Resource). This traditional combination highlights shared interests, personal initiative and the value of dependable connections. Progress is best supported by focused effort, cooperation and a steady pace rather than comparison or unnecessary competition.',
         opportunities: 'Deepen an area of expertise, exchange ideas with like-minded people, and turn personal interests into practical achievements.',
         cautions: 'Comparing your progress with others, keeping concerns to yourself, or spending too much energy perfecting minor details.',
         guidance: 'Set a few meaningful priorities, communicate concerns early, and make room for both collaboration and personal recovery.'
       },
       annualZh: {
-        outlook: '2027 年为丁未年，丁火日主遇丁火流年，形成比肩关系；未土藏干为己、丁、乙。此组合在传统命理中侧重共同目标、自主行动与伙伴关系。与其比较或争强，不如专注自身所长、善用合作，并以稳健节奏逐步落实计划。',
+        outlook: '2027 年为丁未年，丁火日主遇丁火流年，形成比肩关系；地支未土藏干为己土（食神）、丁火（比肩）、乙木（偏印）。此组合在传统命理中侧重共同目标、自主行动与伙伴关系。与其比较或争强，不如专注自身所长、善用合作，并以稳健节奏逐步落实计划。',
         opportunities: '深化专业能力，与志同道合的人交流切磋，并将个人兴趣转化为实际成果。',
         cautions: '避免过度比较、把心事长期藏在心里，或因过分追求细节而耗费太多精力。',
         guidance: '选定几个重要目标，及早沟通心中疑虑，并为合作与休息预留适当空间。'
@@ -865,13 +865,13 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Wu Earth meets Ding Fire as Direct Resource alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination highlights supportive learning, steady consolidation and practical follow-through.',
+        outlook: 'In 2027 (Ding-Wei), Wu Earth meets Ding Fire as Direct Resource. The Wei branch contains three hidden stems: Ji Earth (Rob Wealth), Ding Fire (Direct Resource), and Yi Wood (Direct Officer). This combination highlights supportive learning, steady consolidation and practical follow-through.',
         opportunities: 'Strengthening foundational skills, receiving helpful guidance or mentorship and consolidating existing plans.',
         cautions: 'Holding onto outdated habits out of comfort, adjusting too slowly when change helps or over-burdening yourself.',
         guidance: 'Review what already works, stay open to practical advice and take steady, measured steps.'
       },
       annualZh: {
-        outlook: '2027 年为丁未年，戊土日主见丁火为正印，地支未土藏干为己、丁、乙，分别属土、火、木。整体更利于巩固基础、学习借力与稳步推进，而非仓促冒进。',
+        outlook: '2027 年为丁未年，戊土日主见丁火为正印，地支未土藏干为己土（劫财）、丁火（正印）、乙木（正官）。整体更利于巩固基础、学习借力与稳步推进，而非仓促冒进。',
         opportunities: '夯实基础能力、吸收有用经验，并将既有计划做扎实。',
         cautions: '习惯性抗拒改变、调整过慢，或无形中承担过多杂务。',
         guidance: '先理清现有基础，乐于听取务实建议，按步就班推进。'
@@ -972,13 +972,13 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Ji Earth meets Ding Fire as Indirect Resource alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination favours practical problem-solving, learning new approaches and steady upkeep.',
+        outlook: 'In 2027 (Ding-Wei), Ji Earth meets Ding Fire as Indirect Resource. The Wei branch contains three hidden stems: Ji Earth (Friend), Ding Fire (Indirect Resource), and Yi Wood (Seven Killings). This combination favours practical problem-solving, learning new approaches and steady upkeep.',
         opportunities: 'Finding practical solutions to everyday tasks, learning fresh approaches and strengthening supportive networks.',
         cautions: 'Worrying over too many small details, second-guessing plans or over-extending yourself to help others.',
         guidance: 'Focus on high-impact details first, set clear limits on extra tasks and keep a calm routine.'
       },
       annualZh: {
-        outlook: '2027 年为丁未年，己土日主见丁火为偏印，地支未土藏干为己、丁、乙，分别属土、火、木。整体适合务实变通、吸收新方法与稳固日常。',
+        outlook: '2027 年为丁未年，己土日主见丁火为偏印，地支未土藏干为己土（比肩）、丁火（偏印）、乙木（七杀）。整体适合务实变通、吸收新方法与稳固日常。',
         opportunities: '用巧劲解决实际问题、接触新知识，并维系互助关系。',
         cautions: '过度纠结小细节、反复犹豫，或为了帮忙而超负荷。',
         guidance: '先抓关键细节，对额外事务设定界限，保持平稳作息。'
@@ -1079,13 +1079,13 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Geng Metal meets Ding Fire as Direct Officer alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination brings clear standards and structured expectations, rewarding disciplined effort and steady pacing.',
+        outlook: 'In 2027 (Ding-Wei), Geng Metal meets Ding Fire as Direct Officer. The Wei branch contains three hidden stems: Ji Earth (Direct Resource), Ding Fire (Direct Officer), and Yi Wood (Direct Wealth). This combination brings clear standards and structured expectations, rewarding disciplined effort and steady pacing.',
         opportunities: 'Clarifying rules and workflows, building reliable habits and working constructively within structured goals.',
         cautions: 'Feeling overly constrained by strict expectations, pushing through fatigue or entering rigid conflict.',
         guidance: 'Keep agreements clear, pace demanding tasks in stages and leave room for rest.'
       },
       annualZh: {
-        outlook: '2027 年为丁未年，庚金日主见丁火为正官，地支未土藏干为己、丁、乙（土与金呈土生金关系）。整体规范与要求较明确，适合稳扎稳打、循序落实。',
+        outlook: '2027 年为丁未年，庚金日主见丁火为正官，地支未土藏干为己土（正印）、丁火（正官）、乙木（正财）。整体规范与要求较明确，适合稳扎稳打、循序落实。',
         opportunities: '梳理规则与流程、打磨专业能力，并与可靠伙伴稳步协作。',
         cautions: '同时接下过多高强度任务，或因外界要求过高、休息不足而感到紧绷。',
         guidance: '围绕核心事项安排重心，事先对齐约定与预期，分阶段推进并留出休息空间。'
@@ -1186,13 +1186,13 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Xin Metal meets Ding Fire as Seven Killings alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination may bring sharper demands or fast-moving tasks, making calm boundaries and steady pacing especially valuable.',
+        outlook: 'In 2027 (Ding-Wei), Xin Metal meets Ding Fire as Seven Killings. The Wei branch contains three hidden stems: Ji Earth (Indirect Resource), Ding Fire (Seven Killings), and Yi Wood (Indirect Wealth). This combination may bring sharper demands or fast-moving tasks, making calm boundaries and steady pacing especially valuable.',
         opportunities: 'Sharpening core craft, handling high-care tasks methodically and turning pressure into clear priorities.',
         cautions: 'Reacting defensively under pressure, over-working to prove a point or letting stress build up quietly.',
         guidance: 'Stay calm when plans shift, clarify what is truly urgent and protect your recovery time.'
       },
       annualZh: {
-        outlook: '2027 年为丁未年，辛金日主见丁火为七杀，地支未土藏干为己、丁、乙（土与金呈土生金关系）。整体节奏与要求可能较紧凑，关键在于稳住心态、理清轻重。',
+        outlook: '2027 年为丁未年，辛金日主见丁火为七杀，地支未土藏干为己土（偏印）、丁火（七杀）、乙木（偏财）。整体节奏与要求可能较紧凑，关键在于稳住心态、理清轻重。',
         opportunities: '打磨核心技艺、处理讲究细致的任务，并在变化中理出清晰重点。',
         cautions: '遇事过度紧绷或防备心重、硬撑消耗，或把压力闷在心里。',
         guidance: '遇事保持冷静，分清轻重缓急，并守住自己的休整时间。'
@@ -1293,13 +1293,13 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Ren Water encounters Ding Fire as Direct Wealth alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination highlights practical resourcefulness, organizing resources clearly and turning broad ideas into concrete arrangements.',
+        outlook: 'In 2027 (Ding-Wei), Ren Water encounters Ding Fire as Direct Wealth. The Wei branch contains three hidden stems: Ji Earth (Direct Officer), Ding Fire (Direct Wealth), and Yi Wood (Hurting Officer). This combination highlights practical resourcefulness, organizing resources clearly and turning broad ideas into concrete arrangements.',
         opportunities: 'Focusing on practical results, organizing resources clearly and building steady working relationships.',
         cautions: 'Spreading yourself across too many directions, overlooking routine details or letting plans drift without clear dates.',
         guidance: 'Pick two or three clear priorities, set practical milestones and review progress regularly.'
       },
       annualZh: {
-        outlook: '2027 年为丁未年，壬水日主见丁火为正财，地支未土藏干为己、丁、乙（土与水呈土克水关系）。整体更利于把想法落到实处、理顺资源与稳步经营。',
+        outlook: '2027 年为丁未年，壬水日主见丁火为正财，地支未土藏干为己土（正官）、丁火（正财）、乙木（伤官）。整体更利于把想法落到实处、理顺资源与稳步经营。',
         opportunities: '聚焦具体成果、梳理现有资源，并在合作中稳步推进事务。',
         cautions: '战线拉得过长、忽略常规细节，或计划缺少明确节点而拖延。',
         guidance: '选定少数核心目标，设定具体时间节点，定期检视进展。'
@@ -1400,13 +1400,13 @@ const WISH_GUIDANCE = {
         uncertain: '因强弱尚不明确（如出生时辰不详或各候选盘存在差异），此说明仅供示例参考，并非已确认的个人解读，亦不等同于“中和”。'
       },
       annualEn: {
-        outlook: 'In 2027 (Ding–Wei), Gui Water encounters Ding Fire as Indirect Wealth alongside Wei Earth with hidden stems Ji, Ding and Yi. This combination favours observant planning, steady budgeting and taking sensible, measured steps.',
+        outlook: 'In 2027 (Ding-Wei), Gui Water encounters Ding Fire as Indirect Wealth. The Wei branch contains three hidden stems: Ji Earth (Seven Killings), Ding Fire (Indirect Wealth), and Yi Wood (Eating God). This combination favours observant planning, steady budgeting and taking sensible, measured steps.',
         opportunities: 'Spotting practical improvements, building steady savings habits and working calmly on focused tasks.',
         cautions: 'Quiet worry over uncertain outcomes, over-extending on too many small options or neglecting rest.',
         guidance: 'Keep your daily rhythm calm, choose practical options you can manage well and talk things through early.'
       },
       annualZh: {
-        outlook: '2027 年为丁未年，癸水日主见丁火为偏财，地支未土藏干为己、丁、乙（土与水呈土克水关系）。整体适合细心观察、稳妥理财与循序推进。',
+        outlook: '2027 年为丁未年，癸水日主见丁火为偏财，地支未土藏干为己土（七杀）、丁火（偏财）、乙木（食神）。整体适合细心观察、稳妥理财与循序推进。',
         opportunities: '发现实际可改进之处、养成稳步储蓄习惯，并在专注事务中积累进展。',
         cautions: '对尚未明朗的事过度担忧、选择过多小事务分散精力，或休息不足。',
         guidance: '保持平稳作息，挑选自己能稳妥驾驭的方向，有想法尽早交流。'
