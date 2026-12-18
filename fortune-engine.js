@@ -175,30 +175,87 @@ function composeHealthGuidance(baseGuidance, strengthNote, lang) {
   return `${body} ${strengthNote}${suffix}`;
 }
 
+function branchZhChar(b) {
+  // BRANCH_ZH values are two-char strings like '未羊', '子鼠'. First char = Earthly Branch.
+  const v = BRANCH_ZH[b] || b;
+  return typeof v === 'string' && v.length > 0 ? v.charAt(0) : b;
+}
+
+function branchZhWithAnimal(b) {
+  const char = branchZhChar(b);
+  const animal = BRANCH_ZH[b] ? BRANCH_ZH[b].slice(1) : '';
+  return animal ? `${char}（${animal}）` : char;
+}
+
+function formatPillarsWithBranches(pillars, lang) {
+  if (!Array.isArray(pillars) || pillars.length === 0) return '';
+  if (lang === 'zh') {
+    return pillars.map(p => {
+      const label = PILLAR_LABEL_ZH[p.pillar] || p.pillar;
+      return `${label}${branchZhChar(p.branch)}`;
+    }).join('、');
+  }
+  return pillars.map(p => {
+    const label = PILLAR_LABEL_EN[p.pillar] || p.pillar;
+    const branch = BRANCH_EN[p.branch] || p.branch;
+    return `${label} ${branch}`;
+  }).join(', ');
+}
+
+function formatMissingBranches(missingBranches, lang) {
+  if (!Array.isArray(missingBranches) || missingBranches.length === 0) return '';
+  if (lang === 'zh') {
+    return missingBranches.map(b => branchZhWithAnimal(b)).join('、');
+  }
+  return missingBranches.map(b => BRANCH_EN[b] || b).join(', ');
+}
+
+// Format pillar positions ONLY (no branch char), e.g. 年支、时支 / Year, Hour.
+// Uses an explicit ZH branch-position mapping (年支/月支/日支/时支) so the branch
+// character is not repeated and the wording reads naturally.
+function formatPillarPositionsOnly(pillars, lang) {
+  if (!Array.isArray(pillars) || pillars.length === 0) return '';
+
+  if (lang === 'zh') {
+    const labels = {
+      year: '年支',
+      month: '月支',
+      day: '日支',
+      hour: '时支'
+    };
+    return pillars.map(p => labels[p.pillar] || p.pillar).join('、');
+  }
+
+  return pillars.map(p => PILLAR_LABEL_EN[p.pillar] || p.pillar).join(', ');
+}
+
 function extractBranchesFromItem(item) {
+  if (Array.isArray(item.natalBranches) && item.natalBranches.length > 0) {
+    return item.natalBranches.filter(b => BRANCH_EN[b]);
+  }
   if (Array.isArray(item.branches) && item.branches.length > 0) {
-	return item.branches.filter(b => BRANCH_EN[b]);
+    return item.branches.filter(b => BRANCH_EN[b]);
   }
   const sourceText = `${item.key || ''} ${item.titleZh || ''} ${item.textZh || ''}`;
   const found = [];
   for (const ch of sourceText) {
-	if (BRANCH_EN[ch] && !found.includes(ch)) {
-	  found.push(ch);
-	}
+    if (BRANCH_EN[ch] && !found.includes(ch)) {
+      found.push(ch);
+    }
   }
   return found;
 }
 
 function extractPillarsFromItem(item) {
   if (Array.isArray(item.pillars) && item.pillars.length > 0) {
-	return item.pillars;
+    return item.pillars;
   }
   const sourceText = `${item.textEn || ''} ${item.titleEn || ''}`;
   const found = [];
   ['year', 'month', 'day', 'hour'].forEach(p => {
-	if (new RegExp(`\\b${p}\\b`, 'i').test(sourceText)) {
-	  found.push(p);
-	}
+    if (new RegExp(`\\b${p}\\b`, 'i').test(sourceText)) {
+      found.push(p);
+    }
   });
   return found;
 }
@@ -207,46 +264,144 @@ function buildPlainInteractionPresentation(item, lang) {
   const typeKey = item && item.type ? item.type : '';
   const tpl = BRANCH_PLAIN_TEMPLATES[typeKey];
   const branches = extractBranchesFromItem(item || {});
-  const pillars = extractPillarsFromItem(item || {});
+  const structuredPillars = Array.isArray(item && item.pillars) ? item.pillars : null;
+  const pillarsFallback = extractPillarsFromItem(item || {});
+  const hasAnnual = !!(item && item.annualBranch);
+  const missingBranches = (item && Array.isArray(item.missingBranches)) ? item.missingBranches : [];
+  const isCandidate = !!(item && typeof item.count === 'number');
 
   if (!tpl) {
-	const fallbackTitle = lang === 'zh' ? (item.titleZh || '') : (item.titleEn || '');
-	const fallbackBody = lang === 'zh' ? (item.textZh || '') : (item.textEn || '');
-	return {
-	  heading: fallbackTitle,
-	  body: fallbackBody,
-	  secondaryTerm: ''
-	};
+    const fallbackTitle = lang === 'zh' ? (item.titleZh || '') : (item.titleEn || '');
+    const fallbackBody = lang === 'zh' ? (item.textZh || '') : (item.textEn || '');
+    return { heading: fallbackTitle, body: fallbackBody, secondaryTerm: '' };
   }
+
+  const showPositions = structuredPillars
+    ? (!isCandidate || item.pillarsConsistent === true)
+    : (pillarsFallback.length > 0);
+
+  const showMissing = missingBranches.length > 0 && (!isCandidate || item.missingBranchesConsistent !== false);
 
   if (lang === 'zh') {
-	const signPart = branches.length > 0
-	  ? `涉及地支：${branches.map(b => BRANCH_ZH[b] || b).join('、')}。`
-	  : '';
-	const posPart = pillars.length > 0
-	  ? `涉及柱位：${pillars.map(p => PILLAR_LABEL_ZH[p] || p).join('、')}。`
-	  : '';
-	const detailPart = [signPart, posPart].filter(Boolean).join(' ');
-	return {
-	  heading: tpl.headingZh,
-	  body: detailPart ? `${tpl.bodyZh} ${detailPart}` : tpl.bodyZh,
-	  secondaryTerm: `传统术语：${tpl.termZh}`
-	};
+    const parts = [];
+
+    if (hasAnnual) {
+      const natalList = branches.length > 0
+        ? `本命地支：${branches.map(b => branchZhWithAnimal(b)).join('、')}。`
+        : '';
+      if (natalList) parts.push(natalList);
+      parts.push('2027 流年支：未（羊）。');
+    } else if (branches.length > 0) {
+      parts.push(`涉及地支：${branches.map(b => branchZhWithAnimal(b)).join('、')}。`);
+    }
+
+    if (showPositions) {
+      const posStr = structuredPillars
+        ? formatPillarsWithBranches(structuredPillars, 'zh')
+        : pillarsFallback.map(p => PILLAR_LABEL_ZH[p] || p).join('、');
+      if (posStr) parts.push(`涉及柱位：${posStr}。`);
+    }
+
+    if (showMissing) {
+      const missingStr = formatMissingBranches(missingBranches, 'zh');
+      parts.push(`尚缺${missingStr}方可成局。`);
+    }
+
+    const detail = parts.filter(Boolean).join(' ');
+    return {
+      heading: tpl.headingZh,
+      body: detail ? `${tpl.bodyZh} ${detail}` : tpl.bodyZh,
+      secondaryTerm: `传统术语：${tpl.termZh}`
+    };
   }
 
-  const signPartEn = branches.length > 0
-	? `Signs involved: ${branches.map(b => BRANCH_EN[b] || b).join(', ')}.`
-	: '';
-  const posPartEn = pillars.length > 0
-	? `Chart positions: ${pillars.map(p => PILLAR_LABEL_EN[p] || p).join(', ')}.`
-	: '';
-  const detailPartEn = [signPartEn, posPartEn].filter(Boolean).join(' ');
+  const partsEn = [];
 
+  if (hasAnnual) {
+    if (branches.length > 0) {
+      partsEn.push(`Natal branches: ${branches.map(b => BRANCH_EN[b] || b).join(', ')}.`);
+    }
+    partsEn.push('2027 incoming branch: Wei (Goat).');
+  } else if (branches.length > 0) {
+    partsEn.push(`Signs involved: ${branches.map(b => BRANCH_EN[b] || b).join(', ')}.`);
+  }
+
+  if (showPositions) {
+    const posStr = structuredPillars
+      ? formatPillarsWithBranches(structuredPillars, 'en')
+      : pillarsFallback.map(p => PILLAR_LABEL_EN[p] || p).join(', ');
+    if (posStr) partsEn.push(`Chart positions: ${posStr}.`);
+  }
+
+  if (showMissing) {
+    const missingStr = formatMissingBranches(missingBranches, 'en');
+    partsEn.push(`To complete this grouping, ${missingStr} is not present in the chart.`);
+  }
+
+  const detailEn = partsEn.filter(Boolean).join(' ');
   return {
-	heading: tpl.headingEn,
-	body: detailPartEn ? `${tpl.bodyEn} ${detailPartEn}` : tpl.bodyEn,
-	secondaryTerm: `Traditional term: ${tpl.termEn}`
+    heading: tpl.headingEn,
+    body: detailEn ? `${tpl.bodyEn} ${detailEn}` : tpl.bodyEn,
+    secondaryTerm: `Traditional term: ${tpl.termEn}`
   };
+}
+
+function appendNatalGoatSummary(container, natalGoat, lang) {
+  if (!natalGoat || !natalGoat.hasGoat) return;
+  const el = document.createElement('p');
+  el.className = 'branch-interaction-meta';
+  if (lang === 'zh') {
+    const positions = formatPillarPositionsOnly(natalGoat.pillars, 'zh'); // e.g. 时支
+    el.textContent = `本命未（羊）出现在${positions}；2027 流年未羊是额外的影响。`;
+  } else {
+    const positions = formatPillarsWithBranches(natalGoat.pillars, 'en'); // unchanged English
+    el.textContent = `You already carry a natal Goat (Wei) at ${positions}; the 2027 Goat is an additional incoming branch.`;
+  }
+  container.appendChild(el);
+}
+
+function appendCandidateNatalGoatSummary(container, summary, lang) {
+  if (!summary || !summary.chartsWithGoat || summary.chartsWithGoat <= 0) return;
+  const el = document.createElement('p');
+  el.className = 'branch-interaction-meta';
+  const N = summary.candidateCount;
+  const K = summary.chartsWithGoat;
+
+  if (lang === 'zh') {
+    const positions = (summary.positionsConsistent && summary.positions)
+      ? formatPillarPositionsOnly(summary.positions, 'zh')   // e.g. 年支 / 年支、时支
+      : '';
+    if (K === N) {
+      if (positions) {
+        el.textContent = `全部 ${N} 个候选排盘的本命未（羊）均出现在${positions}；2027 流年未羊是额外的影响。`;
+      } else {
+        el.textContent = `全部 ${N} 个候选排盘均含有本命未（羊），但所在柱位不一致；2027 流年未羊是额外的影响。`;
+      }
+    } else {
+      if (positions && K === 1) {
+        el.textContent = `${N} 个候选排盘中有 ${K} 个含有本命未（羊），位于${positions}；2027 流年未羊是额外的影响。`;
+      } else {
+        el.textContent = `${N} 个候选排盘中有 ${K} 个含有本命未（羊）；2027 流年未羊是额外的影响。`;
+      }
+    }
+  } else {
+    if (K === N) {
+      if (summary.positionsConsistent && summary.positions) {
+        const positionsEn = formatPillarsWithBranches(summary.positions, 'en');
+        el.textContent = `All ${N} candidate charts carry a natal Goat (Wei) at ${positionsEn}; the 2027 Goat is an additional incoming branch.`;
+      } else {
+        el.textContent = `All ${N} candidate charts carry a natal Goat (Wei), at differing pillar positions; the 2027 Goat is an additional incoming branch.`;
+      }
+    } else {
+      if (summary.positionsConsistent && summary.positions && K === 1) {
+        const positionsEn = formatPillarsWithBranches(summary.positions, 'en');
+        el.textContent = `Natal Goat (Wei) is present in ${K} of ${N} candidate charts (at ${positionsEn}); the 2027 Goat is an additional incoming branch.`;
+      } else {
+        el.textContent = `Natal Goat (Wei) is present in ${K} of ${N} candidate charts; the 2027 Goat is an additional incoming branch.`;
+      }
+    }
+  }
+  container.appendChild(el);
 }
 
 function renderBranchCategoryBlock(container, headingText, emptyText, items, lang, countLabelFn) {
@@ -658,43 +813,56 @@ function generateFortune() {
 	: '与 2027 流年未羊未见明显作用。';
 
   if (!isUnknownTime) {
-	const knownPillars = [
-	  { pillar: 'year', branch: ec.getYear() ? ec.getYear()[1] : null },
-	  { pillar: 'month', branch: ec.getMonth() ? ec.getMonth()[1] : null },
-	  { pillar: 'day', branch: ec.getDay() ? ec.getDay()[1] : null },
-	  { pillar: 'hour', branch: ec.getTime() ? ec.getTime()[1] : null }
-	].filter(p => !!p.branch);
+    const knownPillars = [
+      { pillar: 'year', branch: ec.getYear() ? ec.getYear()[1] : null },
+      { pillar: 'month', branch: ec.getMonth() ? ec.getMonth()[1] : null },
+      { pillar: 'day', branch: ec.getDay() ? ec.getDay()[1] : null },
+      { pillar: 'hour', branch: ec.getTime() ? ec.getTime()[1] : null }
+    ].filter(p => !!p.branch);
 
-	const natalItems = evaluateNatalBranchInteractions(knownPillars);
-	const annualGoatItems = evaluateAnnualGoatInteractions(knownPillars, '未');
+    const natalItems = evaluateNatalBranchInteractions(knownPillars);
+    const annualGoatItems = evaluateAnnualGoatInteractions(knownPillars, '未');
+    const natalGoat = (typeof window.BaziAppTestHooks.summarizeNatalGoat === 'function')
+      ? window.BaziAppTestHooks.summarizeNatalGoat(knownPillars)
+      : { hasGoat: false, pillars: [] };
 
-	renderBranchCategoryBlock(branchList, catAHeading, catAEmpty, natalItems, currentLang, null);
-	renderBranchCategoryBlock(branchList, catBHeading, catBEmpty, annualGoatItems, currentLang, null);
+    renderBranchCategoryBlock(branchList, catAHeading, catAEmpty, natalItems, currentLang, null);
+    renderBranchCategoryBlock(branchList, catBHeading, catBEmpty, annualGoatItems, currentLang, null);
+    if (natalGoat.hasGoat) {
+      appendNatalGoatSummary(branchList, natalGoat, currentLang);
+    }
   } else {
-	const provBranchNote = document.createElement('p');
-	provBranchNote.className = 'branch-provisional-note';
-	provBranchNote.textContent = currentLang === 'en'
-	  ? 'Illustrative note: each distinct candidate chart is evaluated independently; identical chart configurations are counted once for occurrence counts without merging mutually exclusive intervals.'
-	  : '示例说明：各不同候选排盘分别独立评估；相同柱位组合在统计出现次数时仅计一次，不会合并互斥时辰区间。';
-	branchList.appendChild(provBranchNote);
+    const provBranchNote = document.createElement('p');
+    provBranchNote.className = 'branch-provisional-note';
+    provBranchNote.textContent = currentLang === 'en'
+      ? 'Illustrative note: each distinct candidate chart is evaluated independently; identical chart configurations are counted once for occurrence counts without merging mutually exclusive intervals.'
+      : '示例说明：各不同候选排盘分别独立评估；相同柱位组合在统计出现次数时仅计一次，不会合并互斥时辰区间。';
+    branchList.appendChild(provBranchNote);
 
-	const summary = evaluateCandidateChartInteractions(chartList, '未');
-	const totalDistinct = summary.distinctChartCount;
+    const summary = evaluateCandidateChartInteractions(chartList, '未');
+    const totalDistinct = summary.distinctChartCount;
 
-	const formatCandidateBadge = (item, lang) => {
-	  if (totalDistinct <= 1) return null;
-	  if (item.count === totalDistinct) {
-		return lang === 'en'
-		  ? 'Consistent across all candidate charts'
-		  : '所有候选排盘一致';
-	  }
-	  return lang === 'en'
-		? `Possible interaction (in ${item.count} of ${totalDistinct} candidate charts)`
-		: `可能存在（出现在 ${totalDistinct} 个候选排盘中的 ${item.count} 个）`;
-	};
+    const formatCandidateBadge = (item, lang) => {
+      if (totalDistinct <= 1) return null;
+      if (item.count === totalDistinct) {
+        return lang === 'en'
+          ? 'Consistent across all candidate charts'
+          : '所有候选排盘一致';
+      }
+      return lang === 'en'
+        ? `Possible interaction (in ${item.count} of ${totalDistinct} candidate charts)`
+        : `可能存在（出现在 ${totalDistinct} 个候选排盘中的 ${item.count} 个）`;
+    };
 
-	renderBranchCategoryBlock(branchList, catAHeading, catAEmpty, summary.natalItems, currentLang, formatCandidateBadge);
-	renderBranchCategoryBlock(branchList, catBHeading, catBEmpty, summary.annualGoatItems, currentLang, formatCandidateBadge);
+    renderBranchCategoryBlock(branchList, catAHeading, catAEmpty, summary.natalItems, currentLang, formatCandidateBadge);
+    renderBranchCategoryBlock(branchList, catBHeading, catBEmpty, summary.annualGoatItems, currentLang, formatCandidateBadge);
+
+    const natalGoatSummary = (typeof window.BaziAppTestHooks.summarizeNatalGoatAcrossCandidates === 'function')
+      ? window.BaziAppTestHooks.summarizeNatalGoatAcrossCandidates(chartList)
+      : { candidateCount: totalDistinct, chartsWithGoat: 0, positionsConsistent: false, positions: null };
+    if (natalGoatSummary.chartsWithGoat > 0) {
+      appendCandidateNatalGoatSummary(branchList, natalGoatSummary, currentLang);
+    }
   }
   branchBox.style.display = 'block';
 
