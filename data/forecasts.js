@@ -871,7 +871,7 @@ const WISH_GUIDANCE = {
         guidance: 'Review what already works, stay open to practical advice and take steady, measured steps.'
       },
       annualZh: {
-        outlook: '2027 年为丁未年，戊土日主见丁火为正印，地支未土藏干为己、丁、乙（与未土同属土行）。整体更利于巩固基础、学习借力与稳步推进，而非仓促冒进。',
+        outlook: '2027 年为丁未年，戊土日主见丁火为正印，地支未土藏干为己、丁、乙，分别属土、火、木。整体更利于巩固基础、学习借力与稳步推进，而非仓促冒进。',
         opportunities: '夯实基础能力、吸收有用经验，并将既有计划做扎实。',
         cautions: '习惯性抗拒改变、调整过慢，或无形中承担过多杂务。',
         guidance: '先理清现有基础，乐于听取务实建议，按步就班推进。'
@@ -978,7 +978,7 @@ const WISH_GUIDANCE = {
         guidance: 'Focus on high-impact details first, set clear limits on extra tasks and keep a calm routine.'
       },
       annualZh: {
-        outlook: '2027 年为丁未年，己土日主见丁火为偏印，地支未土藏干为己、丁、乙（与未土同属土行）。整体适合务实变通、吸收新方法与稳固日常。',
+        outlook: '2027 年为丁未年，己土日主见丁火为偏印，地支未土藏干为己、丁、乙，分别属土、火、木。整体适合务实变通、吸收新方法与稳固日常。',
         opportunities: '用巧劲解决实际问题、接触新知识，并维系互助关系。',
         cautions: '过度纠结小细节、反复犹豫，或为了帮忙而超负荷。',
         guidance: '先抓关键细节，对额外事务设定界限，保持平稳作息。'

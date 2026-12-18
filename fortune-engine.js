@@ -32,7 +32,7 @@ const STRENGTH_CLASS_ZH = {
 const BRANCH_PLAIN_TEMPLATES = {
   three_branch_punishment_complete: {
     headingEn: 'Traditional Three-Sign Pattern — Complete Set',
-    headingZh: '传统三合刑格局 · 完整组合',
+    headingZh: '传统三刑格局 · 完整组合',
     termEn: 'Three-Branch Punishment (Complete)',
     termZh: '三刑（完整成局）',
     bodyEn: 'All three animal signs associated with this traditional three-sign pattern appear in the chart. Traditionally, this grouping is associated with heightened movement or friction; it is a cultural reference rather than a prediction of events.',
@@ -40,7 +40,7 @@ const BRANCH_PLAIN_TEMPLATES = {
   },
   three_branch_punishment_partial: {
     headingEn: 'Traditional Three-Sign Pattern — Partial Match',
-    headingZh: '传统三合刑格局 · 部分出现',
+    headingZh: '传统三刑格局 · 部分出现',
     termEn: 'Three-Branch Punishment (Partial)',
     termZh: '三刑（偏局／见其二）',
     bodyEn: 'The chart includes part of a traditional three-sign grouping rather than all three signs. Traditionally, this pairing is associated with possible tension or friction; it does not predict conflict or misfortune.',
