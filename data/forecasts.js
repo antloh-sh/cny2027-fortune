@@ -128,7 +128,7 @@ const UI_TEXT = {
     chart_month: "月柱",
     chart_day: "日柱",
     chart_hour: "时柱",
-    luck_ok: "2027 年行运大运",
+    luck_ok: "2027 年所处大运",
     luck_transition: "大运交接时间：",
     luck_unknown_time_note: "大运推算需要明确出生时辰；出生时辰不详时暂不显示大运。",
     luck_suppressed: "当前性别选项未启用大运推算。",
