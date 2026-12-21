@@ -1060,7 +1060,7 @@ function setLanguage(lang, options = {}) {
 
 function getResultSectionCandidates(resultScreen) {
   if (!resultScreen) return [];
-  const selector = '.section-block, .blessing-block, .disclaimer-block, .disclaimer-box';
+  const selector = '.section-block, .blessing-block, .disclaimer-block, .disclaimer-box, .action-buttons';
   return Array.from(resultScreen.querySelectorAll(selector)).filter(el => {
     const style = window.getComputedStyle(el);
     if (style.display === 'none' || style.visibility === 'hidden') return false;
@@ -1070,6 +1070,7 @@ function getResultSectionCandidates(resultScreen) {
 }
 
 function getSectionKey(el, index) {
+  if (el.classList && el.classList.contains('action-buttons')) return 'id:action-buttons';
   if (el.id) return `id:${el.id}`;
   if (el.dataset && el.dataset.resultSection) return `attr:${el.dataset.resultSection}`;
   const heading = el.querySelector('[id^="title-"], .section-title, .section-heading, .blessing-title');
