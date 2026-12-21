@@ -137,7 +137,13 @@
   
   <!-- SCREEN 3: Fortune Card -->
   <div id="screen-result" class="screen">
-    <h2 id="result-title">Your 2027 Fortune Card</h2>
+    <div class="result-top-bar">
+      <h2 id="result-title">Your 2027 Fortune Card</h2>
+      <div class="lang-switch result-lang-switch" role="group" aria-label="Reading language">
+        <button type="button" id="btn-result-lang-en" class="lang-btn active" aria-pressed="true">English</button>
+        <button type="button" id="btn-result-lang-zh" class="lang-btn" aria-pressed="false">简体中文</button>
+      </div>
+    </div>
     
     <div id="fortune-card-body" class="fortune-card-body">
       
