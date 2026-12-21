@@ -7,6 +7,30 @@ const CHAT_TOTAL_STEPS = 6;
 let _chatStepIndex = 0;
 let _chatState = createDefaultChatState();
 
+const RESULT_SECTION_ANCHORS = [
+  'result-section-overview',
+  'result-section-branch-interactions',
+  'result-section-annual',
+  'result-section-zodiac',
+  'result-section-life-areas',
+  'result-section-career',
+  'result-section-wealth',
+  'result-section-health',
+  'result-section-relationship',
+  'result-section-growth',
+  'result-section-blessing',
+  'result-section-disclaimer',
+  'result-section-actions'
+];
+
+const LIFE_AREA_ANCHOR_IDS = new Set([
+  'result-section-career',
+  'result-section-wealth',
+  'result-section-health',
+  'result-section-relationship',
+  'result-section-growth'
+]);
+
 const GREGORIAN_MONTH_EN = [
   '',
   'January',
@@ -727,50 +751,50 @@ function handleChatBack() {
 
 function saveSession() {
   const data = {
-	year: document.getElementById('input-year').value,
-	month: document.getElementById('input-month').value,
-	day: document.getElementById('input-day').value,
-	leap: document.getElementById('input-leap-month').checked,
-	calendar: currentCalendarMode,
-	hour: document.getElementById('input-hour').value,
-	minute: document.getElementById('input-minute').value,
-	ampm: document.getElementById('input-ampm').value,
-	unknown: document.getElementById('input-unknown-time').checked,
-	gender: document.getElementById('input-gender').value,
-	city: document.getElementById('input-city').value,
-	lang: currentLang
+    year: document.getElementById('input-year').value,
+    month: document.getElementById('input-month').value,
+    day: document.getElementById('input-day').value,
+    leap: document.getElementById('input-leap-month').checked,
+    calendar: currentCalendarMode,
+    hour: document.getElementById('input-hour').value,
+    minute: document.getElementById('input-minute').value,
+    ampm: document.getElementById('input-ampm').value,
+    unknown: document.getElementById('input-unknown-time').checked,
+    gender: document.getElementById('input-gender').value,
+    city: document.getElementById('input-city').value,
+    lang: currentLang
   };
-  try { sessionStorage.setItem('cny2027_form', JSON.stringify(data)); } catch(e) {}
+  try { sessionStorage.setItem('cny2027_form', JSON.stringify(data)); } catch (e) {}
 }
 
 function restoreSession() {
   try {
-	const raw = sessionStorage.getItem('cny2027_form');
-	if (!raw) return false;
-	const data = JSON.parse(raw);
-	if (!data) return false;
-	if (data.lang) setLanguage(data.lang);
-	if (data.calendar) {
-	  currentCalendarMode = data.calendar;
-	  document.getElementById('input-calendar').value = data.calendar;
-	  populateDates();
-	}
-	if (data.year) document.getElementById('input-year').value = data.year;
-	if (data.month) document.getElementById('input-month').value = data.month;
-	updateDays(data.day);
-	if (data.leap) document.getElementById('input-leap-month').checked = true;
-	if (data.hour) document.getElementById('input-hour').value = data.hour;
-	if (data.minute) document.getElementById('input-minute').value = data.minute;
-	if (data.ampm) document.getElementById('input-ampm').value = data.ampm;
-	if (typeof data.unknown === 'boolean') document.getElementById('input-unknown-time').checked = data.unknown;
-	if (data.gender) document.getElementById('input-gender').value = data.gender;
-	if (data.city) document.getElementById('input-city').value = data.city;
-	syncUnknownTimeControls();
-	syncChatStateFromForm(true, true);
-	return true;
-  } catch(e) {
-	syncUnknownTimeControls();
-	return false;
+    const raw = sessionStorage.getItem('cny2027_form');
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    if (!data) return false;
+    if (data.lang) setLanguage(data.lang);
+    if (data.calendar) {
+      currentCalendarMode = data.calendar;
+      document.getElementById('input-calendar').value = data.calendar;
+      populateDates();
+    }
+    if (data.year) document.getElementById('input-year').value = data.year;
+    if (data.month) document.getElementById('input-month').value = data.month;
+    updateDays(data.day);
+    if (data.leap) document.getElementById('input-leap-month').checked = true;
+    if (data.hour) document.getElementById('input-hour').value = data.hour;
+    if (data.minute) document.getElementById('input-minute').value = data.minute;
+    if (data.ampm) document.getElementById('input-ampm').value = data.ampm;
+    if (typeof data.unknown === 'boolean') document.getElementById('input-unknown-time').checked = data.unknown;
+    if (data.gender) document.getElementById('input-gender').value = data.gender;
+    if (data.city) document.getElementById('input-city').value = data.city;
+    syncUnknownTimeControls();
+    syncChatStateFromForm(true, true);
+    return true;
+  } catch (e) {
+    syncUnknownTimeControls();
+    return false;
   }
 }
 
@@ -782,12 +806,12 @@ function resetFortuneCardAndTransientUI() {
 
   const ceremonyImg = document.getElementById('ceremony-img');
   if (ceremonyImg) {
-	ceremonyImg.src = './assets/master-idle.webp';
-	ceremonyImg.classList.remove('divining');
+    ceremonyImg.src = './assets/master-idle.webp';
+    ceremonyImg.classList.remove('divining');
   }
   const ceremonySubtitle = document.getElementById('ceremony-subtitle');
   if (ceremonySubtitle) {
-	ceremonySubtitle.textContent = 'Aligning the stars...';
+    ceremonySubtitle.textContent = 'Aligning the stars...';
   }
 
   const solarTooltip = document.getElementById('solar-time-tooltip');
@@ -795,27 +819,27 @@ function resetFortuneCardAndTransientUI() {
 
   const cityDropdown = document.getElementById('city-dropdown');
   if (cityDropdown) {
-	cityDropdown.innerHTML = '';
-	cityDropdown.style.display = 'none';
+    cityDropdown.innerHTML = '';
+    cityDropdown.style.display = 'none';
   }
 
   const setText = (id, val) => {
-	const el = document.getElementById(id);
-	if (el) el.textContent = val;
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
   };
   const hideEl = (id) => {
-	const el = document.getElementById(id);
-	if (el) el.style.display = 'none';
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
   };
 
   [
-	'result-unknown-time-note',
-	'result-provisional-note',
-	'result-strength-status-note',
-	'result-hetu-provisional-note',
-	'result-annual-provisional-note',
-	'result-life-provisional-note',
-	'result-blessing-provisional-note'
+    'result-unknown-time-note',
+    'result-provisional-note',
+    'result-strength-status-note',
+    'result-hetu-provisional-note',
+    'result-annual-provisional-note',
+    'result-life-provisional-note',
+    'result-blessing-provisional-note'
   ].forEach(id => setBanner(document.getElementById(id), false, ''));
 
   setText('result-chart', '(Chart)');
@@ -836,8 +860,8 @@ function resetFortuneCardAndTransientUI() {
 
   const nuance = document.getElementById('nuance-accordion');
   if (nuance) {
-	nuance.open = false;
-	nuance.style.display = 'none';
+    nuance.open = false;
+    nuance.style.display = 'none';
   }
   setText('nuance-content', '(Alternative pillars)');
 
@@ -852,18 +876,18 @@ function resetFortuneCardAndTransientUI() {
   setText('result-zodiac', '(Zodiac)');
 
   ['career', 'wealth', 'health', 'relationship', 'growth'].forEach(area => {
-	setText(`result-${area}-outlook`, '');
-	setText(`result-${area}-opp`, '');
-	setText(`result-${area}-caution`, '');
-	setText(`result-${area}-guidance`, '');
+    setText(`result-${area}-outlook`, '');
+    setText(`result-${area}-opp`, '');
+    setText(`result-${area}-caution`, '');
+    setText(`result-${area}-guidance`, '');
   });
 
   setText('result-blessing', '(Blessing)');
 }
 
 function restartApp() {
-  try { sessionStorage.removeItem('cny2027_form'); } catch(e) {}
-  try { localStorage.removeItem('cny2027_form'); } catch(e) {}
+  try { sessionStorage.removeItem('cny2027_form'); } catch (e) {}
+  try { localStorage.removeItem('cny2027_form'); } catch (e) {}
 
   resetFortuneCardAndTransientUI();
 
@@ -899,10 +923,10 @@ function restartApp() {
 
   const cityEl = document.getElementById('input-city');
   if (cityEl) {
-	const singapore = window.CITIES_DATA && Array.isArray(window.CITIES_DATA)
-	  ? window.CITIES_DATA.find(c => c.name_en === 'Singapore')
-	  : null;
-	cityEl.value = singapore ? singapore.name_en : 'Singapore';
+    const singapore = window.CITIES_DATA && Array.isArray(window.CITIES_DATA)
+      ? window.CITIES_DATA.find(c => c.name_en === 'Singapore')
+      : null;
+    cityEl.value = singapore ? singapore.name_en : 'Singapore';
   }
 
   populateDates();
@@ -914,97 +938,112 @@ function restartApp() {
   goToScreen('screen-welcome');
 }
 
-function setLanguage(lang) {
+function syncLanguageToggleButtons(lang) {
+  const isEn = lang === 'en';
+  const pairs = [
+    ['btn-lang-en', 'btn-lang-zh'],
+    ['btn-result-lang-en', 'btn-result-lang-zh']
+  ];
+  pairs.forEach(([enId, zhId]) => {
+    const btnEn = document.getElementById(enId);
+    const btnZh = document.getElementById(zhId);
+    if (btnEn) {
+      btnEn.classList.toggle('active', isEn);
+      btnEn.setAttribute('aria-pressed', String(isEn));
+      btnEn.textContent = 'English';
+    }
+    if (btnZh) {
+      btnZh.classList.toggle('active', !isEn);
+      btnZh.setAttribute('aria-pressed', String(!isEn));
+      btnZh.textContent = '简体中文';
+    }
+  });
+}
+
+function setLanguage(lang, options = {}) {
+  const { repopulateDates = true } = options;
   currentLang = lang;
   const text = UI_TEXT[lang];
   const copy = getChatCopy(lang);
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.title = lang === 'en' ? '2027 Fire Goat Fortune Pavilion' : text.welcome_title;
-  const btnEn = document.getElementById('btn-lang-en');
-  const btnZh = document.getElementById('btn-lang-zh');
-  if (btnEn) {
-    btnEn.classList.toggle('active', lang === 'en');
-    btnEn.textContent = 'English';
-  }
-  if (btnZh) {
-    btnZh.classList.toggle('active', lang === 'zh');
-    btnZh.textContent = '简体中文';
-  }
+
+  syncLanguageToggleButtons(lang);
 
   const ids = {
-	'welcome-title': text.welcome_title,
-	'welcome-subtitle': text.welcome_subtitle,
-	'label-calendar': text.label_calendar,
-	'opt-gregorian': text.calendar_gregorian,
-	'opt-lunar': text.calendar_lunar,
-	'label-date': text.label_date,
-	'label-leap-month': text.label_leap_month,
-	'label-time': text.label_time,
-	'opt-am': lang === 'en' ? 'AM' : '上午',
-	'opt-pm': lang === 'en' ? 'PM' : '下午',
-	'label-unknown-time': text.label_time_unknown,
-	'label-gender': text.label_gender,
-	'opt-male': text.opt_male,
-	'opt-female': text.opt_female,
-	'opt-skip': text.opt_skip,
-	'label-city': text.label_city,
-	'hint-pre1980': text.label_pre1980,
-	'btn-reveal': text.btn_reveal,
-	'btn-back': text.btn_back,
-	'btn-edit': lang === 'en' ? 'Edit Details' : '编辑资料',
-	'btn-save-png': text.btn_save_png,
-	'btn-restart': text.btn_restart,
-	'nuance-summary': text.label_master_nuance,
-	'title-hetu': text.label_hetu_title,
-	'label-lucky-numbers': text.label_lucky_numbers,
-	'label-lucky-colors': text.label_lucky_colors,
-	'label-lucky-direction': text.label_lucky_direction,
-	'hetu-cultural-note': text.hetu_cultural_note,
-	'title-overview': text.title_overview,
-	'label-day-master-essence': text.label_day_master_essence,
-	'label-reading-heading': text.label_reading,
-	'label-luck-pillar-heading': text.label_luck_pillar,
-	'title-branch-interactions': lang === 'en' ? 'Branch Interactions' : '地支作用',
-	'branch-interactions-note': lang === 'en'
-	  ? 'These are traditional BaZi branch relationships for cultural reference. They do not predict specific events.'
-	  : '以下为传统八字地支关系，仅供文化参考，并不代表具体事件必然发生。',
-	'title-annual': text.title_annual,
-	'result-annual-disclaimer': text.annual_disclaimer || '',
-	'title-zodiac': text.title_zodiac,
-	'zodiac-broad-label': text.zodiac_broad_label,
-	'title-life-areas': text.title_life_areas,
-	'title-career': text.title_career,
-	'title-wealth': text.title_wealth,
-	'title-health': text.title_health,
-	'title-relationship': text.title_relationship,
-	'title-growth': text.title_growth,
-	'label-annual-opportunities': text.label_opportunities,
-	'label-annual-cautions': text.label_cautions,
-	'label-annual-guidance': text.label_guidance,
-	'title-blessing': text.title_blessing,
-	'result-title': text.title_fortune_card,
-	'ceremony-title': text.ceremony_title,
-	'btn-skip': text.btn_skip,
-	'disclaimer-text': lang === 'en'
-	  ? "Chinese metaphysical interpretations are based on traditional cultural systems and are intended for entertainment and personal reflection. They should not be treated as guaranteed predictions or professional medical, financial, or legal advice."
-	  : "中华传统命理与生肖解析源于传统文化体系，仅供娱乐与个人参考启发，不构成任何确定性预言，亦不可替代专业医疗、财务或法律建议。"
+    'welcome-title': text.welcome_title,
+    'welcome-subtitle': text.welcome_subtitle,
+    'label-calendar': text.label_calendar,
+    'opt-gregorian': text.calendar_gregorian,
+    'opt-lunar': text.calendar_lunar,
+    'label-date': text.label_date,
+    'label-leap-month': text.label_leap_month,
+    'label-time': text.label_time,
+    'opt-am': lang === 'en' ? 'AM' : '上午',
+    'opt-pm': lang === 'en' ? 'PM' : '下午',
+    'label-unknown-time': text.label_time_unknown,
+    'label-gender': text.label_gender,
+    'opt-male': text.opt_male,
+    'opt-female': text.opt_female,
+    'opt-skip': text.opt_skip,
+    'label-city': text.label_city,
+    'hint-pre1980': text.label_pre1980,
+    'btn-reveal': text.btn_reveal,
+    'btn-back': text.btn_back,
+    'btn-edit': lang === 'en' ? 'Edit Details' : '编辑资料',
+    'btn-save-png': text.btn_save_png,
+    'btn-restart': text.btn_restart,
+    'nuance-summary': text.label_master_nuance,
+    'title-hetu': text.label_hetu_title,
+    'label-lucky-numbers': text.label_lucky_numbers,
+    'label-lucky-colors': text.label_lucky_colors,
+    'label-lucky-direction': text.label_lucky_direction,
+    'hetu-cultural-note': text.hetu_cultural_note,
+    'title-overview': text.title_overview,
+    'label-day-master-essence': text.label_day_master_essence,
+    'label-reading-heading': text.label_reading,
+    'label-luck-pillar-heading': text.label_luck_pillar,
+    'title-branch-interactions': lang === 'en' ? 'Branch Interactions' : '地支作用',
+    'branch-interactions-note': lang === 'en'
+      ? 'These are traditional BaZi branch relationships for cultural reference. They do not predict specific events.'
+      : '以下为传统八字地支关系，仅供文化参考，并不代表具体事件必然发生。',
+    'title-annual': text.title_annual,
+    'result-annual-disclaimer': text.annual_disclaimer || '',
+    'title-zodiac': text.title_zodiac,
+    'zodiac-broad-label': text.zodiac_broad_label,
+    'title-life-areas': text.title_life_areas,
+    'title-career': text.title_career,
+    'title-wealth': text.title_wealth,
+    'title-health': text.title_health,
+    'title-relationship': text.title_relationship,
+    'title-growth': text.title_growth,
+    'label-annual-opportunities': text.label_opportunities,
+    'label-annual-cautions': text.label_cautions,
+    'label-annual-guidance': text.label_guidance,
+    'title-blessing': text.title_blessing,
+    'result-title': text.title_fortune_card,
+    'ceremony-title': text.ceremony_title,
+    'btn-skip': text.btn_skip,
+    'disclaimer-text': lang === 'en'
+      ? 'Chinese metaphysical interpretations are based on traditional cultural systems and are intended for entertainment and personal reflection. They should not be treated as guaranteed predictions or professional medical, financial, or legal advice.'
+      : '中华传统命理与生肖解析源于传统文化体系，仅供娱乐与个人参考启发，不构成任何确定性预言，亦不可替代专业医疗、财务或法律建议。'
   };
 
   for (const [id, val] of Object.entries(ids)) {
-	const el = document.getElementById(id);
-	if (!el) continue;
-	if (id === 'label-time') {
-	  el.innerHTML = `${val} <span id="solar-time-tip" style="cursor: pointer; font-size: 0.85rem; margin-left: 6px; opacity: 0.85;">ℹ️</span>`;
-	} else {
-	  el.textContent = val;
-	}
+    const el = document.getElementById(id);
+    if (!el) continue;
+    if (id === 'label-time') {
+      el.innerHTML = `${val} <span id="solar-time-tip" style="cursor: pointer; font-size: 0.85rem; margin-left: 6px; opacity: 0.85;">ℹ️</span>`;
+    } else {
+      el.textContent = val;
+    }
   }
 
-  ['career','wealth','health','relationship','growth'].forEach(area => {
-	document.getElementById(`label-${area}-outlook`).textContent = lang === 'en' ? 'Outlook' : '概述';
-	document.getElementById(`label-${area}-opp`).textContent = text.label_opportunities;
-	document.getElementById(`label-${area}-caution`).textContent = text.label_cautions;
-	document.getElementById(`label-${area}-guidance`).textContent = text.label_guidance;
+  ['career', 'wealth', 'health', 'relationship', 'growth'].forEach(area => {
+    document.getElementById(`label-${area}-outlook`).textContent = lang === 'en' ? 'Outlook' : '概述';
+    document.getElementById(`label-${area}-opp`).textContent = text.label_opportunities;
+    document.getElementById(`label-${area}-caution`).textContent = text.label_cautions;
+    document.getElementById(`label-${area}-guidance`).textContent = text.label_guidance;
   });
 
   const offlineText = document.getElementById('offline-text');
@@ -1013,32 +1052,221 @@ function setLanguage(lang) {
   const tip = document.getElementById('solar-time-tip');
   const tooltip = document.getElementById('solar-time-tooltip');
   if (tip && tooltip) {
-	tip.title = text.solar_time_tooltip;
-	tooltip.textContent = text.solar_time_tooltip;
-	tip.onclick = () => {
-	  tooltip.style.display = tooltip.style.display === 'none' ? 'block' : 'none';
-	};
+    tip.title = text.solar_time_tooltip;
+    tooltip.textContent = text.solar_time_tooltip;
+    tip.onclick = () => {
+      tooltip.style.display = tooltip.style.display === 'none' ? 'block' : 'none';
+    };
   }
-  
+
   const installBtn = document.getElementById('btn-install-pwa');
   if (installBtn) installBtn.textContent = text.btn_install_pwa;
 
   const cityInput = document.getElementById('input-city');
   if (cityInput) {
-	cityInput.placeholder = copy.cityPlaceholder;
-	if (window.CITIES_DATA) {
-	  const currentText = cityInput.value;
-	  const matchedCity = CITIES_DATA.find(c => currentText.includes(c.name_en) || currentText.includes(c.name_zh));
-	  if (matchedCity) cityInput.value = lang === 'en' ? matchedCity.name_en : matchedCity.name_zh;
-	}
+    cityInput.placeholder = copy.cityPlaceholder;
+    if (window.CITIES_DATA) {
+      const currentText = cityInput.value;
+      const matchedCity = CITIES_DATA.find(c => currentText.includes(c.name_en) || currentText.includes(c.name_zh));
+      if (matchedCity) cityInput.value = lang === 'en' ? matchedCity.name_en : matchedCity.name_zh;
+    }
   }
 
-  populateDates();
+  if (repopulateDates) {
+    populateDates();
+  }
 
   const chatScreen = document.getElementById('screen-chat');
   if (chatScreen && chatScreen.classList.contains('active')) {
     renderChatStep();
   }
+}
+
+function isElementVisibleForScroll(el) {
+  if (!el) return false;
+  const style = window.getComputedStyle(el);
+  if (style.display === 'none' || style.visibility === 'hidden') return false;
+  const rect = el.getBoundingClientRect();
+  return rect.height > 0;
+}
+
+function getResultSectionCandidates(resultScreen) {
+  if (!resultScreen) return [];
+  const results = [];
+  for (const anchorId of RESULT_SECTION_ANCHORS) {
+    const el = resultScreen.querySelector(`#${anchorId}`) || document.getElementById(anchorId);
+    if (el && resultScreen.contains(el) && isElementVisibleForScroll(el)) {
+      results.push(el);
+    }
+  }
+  return results;
+}
+
+function getSectionKey(el) {
+  if (!el || !el.id) return null;
+  return RESULT_SECTION_ANCHORS.includes(el.id) ? el.id : null;
+}
+
+function getParentSectionKey(anchorId) {
+  if (LIFE_AREA_ANCHOR_IDS.has(anchorId)) return 'result-section-life-areas';
+  if (anchorId === 'result-section-actions') return 'result-section-disclaimer';
+  if (anchorId === 'result-section-disclaimer') return 'result-section-blessing';
+  return null;
+}
+
+function getResultTopBarOffset(resultScreen) {
+  if (!resultScreen) return 8;
+  const topBar = resultScreen.querySelector('.result-top-bar');
+  if (!topBar) return 8;
+  const rect = topBar.getBoundingClientRect();
+  if (rect.height <= 0) return 8;
+  return Math.ceil(rect.bottom + 8);
+}
+
+function captureActiveResultSection() {
+  const resultScreen = document.getElementById('screen-result');
+  if (!resultScreen || !resultScreen.classList.contains('active')) return null;
+
+  const candidates = getResultSectionCandidates(resultScreen);
+  if (candidates.length === 0) {
+    return { key: null, parentKey: null, offsetIntoSection: 0, sectionHeight: 0, atTop: true };
+  }
+
+  const anchorBottom = getResultTopBarOffset(resultScreen);
+  const referenceLine = anchorBottom + 24;
+
+  const entries = candidates.map(el => ({
+    el,
+    key: getSectionKey(el),
+    rect: el.getBoundingClientRect(),
+    isLifeArea: LIFE_AREA_ANCHOR_IDS.has(el.id)
+  })).filter(entry => entry.key !== null);
+
+  if (entries.length === 0) {
+    return { key: null, parentKey: null, offsetIntoSection: 0, sectionHeight: 0, atTop: true };
+  }
+
+  // 1. Prefer visible sections intersecting the reading reference line (leaf life areas beat parent container).
+  const intersecting = entries.filter(
+    e => e.rect.top <= referenceLine && e.rect.bottom > referenceLine
+  );
+
+  let chosenEntry = null;
+  if (intersecting.length > 0) {
+    const leafIntersecting = intersecting.filter(e => e.key !== 'result-section-life-areas');
+    const pool = leafIntersecting.length > 0 ? leafIntersecting : intersecting;
+    pool.sort((a, b) => a.rect.height - b.rect.height);
+    chosenEntry = pool[0];
+  } else {
+    // 2. Between sections: select the section whose vertical span/midpoint best matches the reading position.
+    const visibleEntries = entries.filter(e => e.rect.bottom > anchorBottom);
+    const pool = visibleEntries.length > 0 ? visibleEntries : entries;
+    let bestScore = Infinity;
+    for (const entry of pool) {
+      const midpoint = (entry.rect.top + entry.rect.bottom) / 2;
+      const distToRef = entry.rect.top > referenceLine
+        ? entry.rect.top - referenceLine
+        : Math.abs(midpoint - referenceLine) * 0.75;
+      const leafBonus = entry.key === 'result-section-life-areas' ? 200 : 0;
+      const score = distToRef + leafBonus;
+      if (score < bestScore) {
+        bestScore = score;
+        chosenEntry = entry;
+      }
+    }
+  }
+
+  if (!chosenEntry) {
+    return { key: null, parentKey: null, offsetIntoSection: 0, sectionHeight: 0, atTop: true };
+  }
+
+  const offsetIntoSection = Math.max(0, anchorBottom - chosenEntry.rect.top);
+  return {
+    key: chosenEntry.key,
+    parentKey: getParentSectionKey(chosenEntry.key),
+    offsetIntoSection,
+    sectionHeight: Math.max(0, chosenEntry.rect.height),
+    atTop: false
+  };
+}
+
+function scrollToResultTop(resultScreen) {
+  const fallbackTarget =
+    (resultScreen && (
+      resultScreen.querySelector('#result-section-overview') ||
+      resultScreen.querySelector('.fortune-card-body') ||
+      resultScreen.querySelector('#result-title')
+    )) ||
+    resultScreen;
+  if (!fallbackTarget) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    return;
+  }
+  const offset = getResultTopBarOffset(resultScreen);
+  const rect = fallbackTarget.getBoundingClientRect();
+  const targetTop = Math.max(0, rect.top + (window.scrollY || window.pageYOffset || 0) - offset);
+  window.scrollTo({ top: targetTop, left: 0, behavior: 'auto' });
+}
+
+function resolveAnchorElement(resultScreen, key) {
+  if (!key || !RESULT_SECTION_ANCHORS.includes(key)) return null;
+  const el = resultScreen.querySelector(`#${key}`) || document.getElementById(key);
+  if (!el || !resultScreen.contains(el) || !isElementVisibleForScroll(el)) return null;
+  return el;
+}
+
+function restoreResultSectionScroll(snapshot) {
+  const resultScreen = document.getElementById('screen-result');
+  if (!resultScreen || !resultScreen.classList.contains('active')) return;
+
+  if (!snapshot || snapshot.atTop || !snapshot.key) {
+    scrollToResultTop(resultScreen);
+    return;
+  }
+
+  let target = resolveAnchorElement(resultScreen, snapshot.key);
+  let usedFallbackSection = false;
+
+  if (!target && snapshot.parentKey) {
+    target = resolveAnchorElement(resultScreen, snapshot.parentKey);
+    usedFallbackSection = !!target;
+  }
+
+  if (!target) {
+    scrollToResultTop(resultScreen);
+    return;
+  }
+
+  const offset = getResultTopBarOffset(resultScreen);
+  const rect = target.getBoundingClientRect();
+  const currentScrollY = window.scrollY || window.pageYOffset || 0;
+
+  let clampedOffset = 0;
+  if (!usedFallbackSection && snapshot.offsetIntoSection > 0) {
+    const maxOffset = Math.max(0, rect.height - 24);
+    clampedOffset = Math.min(snapshot.offsetIntoSection, maxOffset);
+  }
+
+  const targetTop = Math.max(0, rect.top + currentScrollY - offset - clampedOffset);
+  window.scrollTo({ top: targetTop, left: 0, behavior: 'auto' });
+}
+
+function switchResultLanguage(lang) {
+  if (lang !== 'en' && lang !== 'zh') return;
+  const sectionSnapshot = captureActiveResultSection();
+
+  setLanguage(lang, { repopulateDates: false });
+  saveSession();
+
+  if (typeof renderFortuneForLanguage === 'function') {
+    renderFortuneForLanguage(lang);
+  }
+
+  syncLanguageToggleButtons(lang);
+
+  requestAnimationFrame(() => {
+    restoreResultSectionScroll(sectionSnapshot);
+  });
 }
 
 function goToScreen(screenId) {
@@ -1055,13 +1283,13 @@ window.addEventListener('beforeinstallprompt', (e) => {
 
 function installPWA() {
   if (!_deferredPrompt) {
-	alert(getChatCopy(currentLang).installPwa);
-	return;
+    alert(getChatCopy(currentLang).installPwa);
+    return;
   }
   _deferredPrompt.prompt();
   _deferredPrompt.userChoice.then(() => {
-	_deferredPrompt = null;
-	document.getElementById('btn-install-pwa').style.display = 'none';
+    _deferredPrompt = null;
+    document.getElementById('btn-install-pwa').style.display = 'none';
   });
 }
 
@@ -1075,6 +1303,12 @@ window.addEventListener('DOMContentLoaded', () => {
 
   const btnLangZh = document.getElementById('btn-lang-zh');
   if (btnLangZh) btnLangZh.addEventListener('click', () => startConversationalJourney('zh'));
+
+  const btnResultLangEn = document.getElementById('btn-result-lang-en');
+  if (btnResultLangEn) btnResultLangEn.addEventListener('click', () => switchResultLanguage('en'));
+
+  const btnResultLangZh = document.getElementById('btn-result-lang-zh');
+  if (btnResultLangZh) btnResultLangZh.addEventListener('click', () => switchResultLanguage('zh'));
 
   const btnChatBack = document.getElementById('btn-chat-back');
   if (btnChatBack) btnChatBack.addEventListener('click', handleChatBack);
@@ -1109,17 +1343,17 @@ window.addEventListener('DOMContentLoaded', () => {
 
   const btnRestart = document.getElementById('btn-restart');
   if (btnRestart) btnRestart.addEventListener('click', restartApp);
-  
+
   document.getElementById('input-calendar').addEventListener('change', (e) => {
-	currentCalendarMode = e.target.value;
-	document.getElementById('input-leap-month').checked = false;
-	populateDates();
-	checkLeapMonth();
-	saveSession();
+    currentCalendarMode = e.target.value;
+    document.getElementById('input-leap-month').checked = false;
+    populateDates();
+    checkLeapMonth();
+    saveSession();
   });
-  
+
   document.getElementById('input-year').addEventListener('change', () => { checkLeapMonth(); saveSession(); });
-  
+
   restoreSession();
   syncUnknownTimeControls();
 });
