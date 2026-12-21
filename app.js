@@ -1058,9 +1058,133 @@ function setLanguage(lang, options = {}) {
   }
 }
 
+function getResultSectionCandidates(resultScreen) {
+  if (!resultScreen) return [];
+  const selector = '.section-block, .blessing-block, .disclaimer-block, .disclaimer-box';
+  return Array.from(resultScreen.querySelectorAll(selector)).filter(el => {
+    const style = window.getComputedStyle(el);
+    if (style.display === 'none' || style.visibility === 'hidden') return false;
+    const rect = el.getBoundingClientRect();
+    return rect.height > 0;
+  });
+}
+
+function getSectionKey(el, index) {
+  if (el.id) return `id:${el.id}`;
+  if (el.dataset && el.dataset.resultSection) return `attr:${el.dataset.resultSection}`;
+  const heading = el.querySelector('[id^="title-"], .section-title, .section-heading, .blessing-title');
+  if (heading && heading.id) return `heading:${heading.id}`;
+  return `idx:${index}`;
+}
+
+function getResultTopBarOffset(resultScreen) {
+  if (!resultScreen) return 8;
+  const topBar = resultScreen.querySelector('.result-top-bar');
+  if (!topBar) return 8;
+  const rect = topBar.getBoundingClientRect();
+  if (rect.height <= 0) return 8;
+  return Math.ceil(rect.bottom + 8);
+}
+
+function captureActiveResultSection() {
+  const resultScreen = document.getElementById('screen-result');
+  if (!resultScreen || !resultScreen.classList.contains('active')) return null;
+
+  const candidates = getResultSectionCandidates(resultScreen);
+  if (candidates.length === 0) {
+    return { key: null, offsetIntoSection: 0, atTop: true };
+  }
+
+  const anchorBottom = getResultTopBarOffset(resultScreen);
+  let chosen = null;
+  let chosenIndex = -1;
+
+  for (let i = 0; i < candidates.length; i++) {
+    const el = candidates[i];
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= anchorBottom && rect.bottom > anchorBottom) {
+      chosen = el;
+      chosenIndex = i;
+      break;
+    }
+  }
+
+  if (!chosen) {
+    let bestDistance = Infinity;
+    for (let i = 0; i < candidates.length; i++) {
+      const el = candidates[i];
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom <= 0) continue;
+      const dist = Math.abs(rect.top - anchorBottom);
+      if (dist < bestDistance) {
+        bestDistance = dist;
+        chosen = el;
+        chosenIndex = i;
+      }
+    }
+  }
+
+  if (!chosen) {
+    return { key: null, offsetIntoSection: 0, atTop: true };
+  }
+
+  const key = getSectionKey(chosen, chosenIndex);
+  chosen.dataset.resultSection = key;
+  const rect = chosen.getBoundingClientRect();
+  const offsetIntoSection = Math.max(0, anchorBottom - rect.top);
+
+  return { key, offsetIntoSection, atTop: false };
+}
+
+function scrollToResultTop(resultScreen) {
+  const fallbackTarget =
+    (resultScreen && resultScreen.querySelector('.fortune-card-body, .fortune-card, #result-title')) ||
+    resultScreen;
+  if (!fallbackTarget) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    return;
+  }
+  const offset = getResultTopBarOffset(resultScreen);
+  const rect = fallbackTarget.getBoundingClientRect();
+  const targetTop = Math.max(0, rect.top + (window.scrollY || window.pageYOffset || 0) - offset);
+  window.scrollTo({ top: targetTop, left: 0, behavior: 'auto' });
+}
+
+function restoreResultSectionScroll(snapshot) {
+  const resultScreen = document.getElementById('screen-result');
+  if (!resultScreen || !resultScreen.classList.contains('active')) return;
+
+  if (!snapshot || snapshot.atTop || !snapshot.key) {
+    scrollToResultTop(resultScreen);
+    return;
+  }
+
+  const candidates = getResultSectionCandidates(resultScreen);
+  let target = null;
+
+  for (let i = 0; i < candidates.length; i++) {
+    const el = candidates[i];
+    if (el.dataset.resultSection === snapshot.key || getSectionKey(el, i) === snapshot.key) {
+      target = el;
+      break;
+    }
+  }
+
+  if (!target) {
+    scrollToResultTop(resultScreen);
+    return;
+  }
+
+  const offset = getResultTopBarOffset(resultScreen);
+  const rect = target.getBoundingClientRect();
+  const currentScrollY = window.scrollY || window.pageYOffset || 0;
+  const targetTop = Math.max(0, rect.top + currentScrollY - offset - snapshot.offsetIntoSection);
+  window.scrollTo({ top: targetTop, left: 0, behavior: 'auto' });
+}
+
 function switchResultLanguage(lang) {
   if (lang !== 'en' && lang !== 'zh') return;
-  const savedScrollY = window.scrollY || window.pageYOffset || 0;
+  const sectionSnapshot = captureActiveResultSection();
 
   setLanguage(lang, { repopulateDates: false });
   saveSession();
@@ -1072,7 +1196,7 @@ function switchResultLanguage(lang) {
   syncLanguageToggleButtons(lang);
 
   requestAnimationFrame(() => {
-    window.scrollTo({ top: savedScrollY, left: 0, behavior: 'auto' });
+    restoreResultSectionScroll(sectionSnapshot);
   });
 }
 
