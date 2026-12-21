@@ -61,3 +61,13 @@ When a chart is classified as Balanced or Uncertain, the app withholds a specifi
 ```
 
 The test file runs when loaded and prints a summary to the console. The result object is also available as `window.BaziTestResults`. Run the snippet again to execute a fresh copy of the test file.
+
+## Result language switching
+
+After the Fortune reading is revealed, guests can switch the displayed result between English and Simplified Chinese. Switching language re-renders the existing reading; it does **not** recalculate the chart or repeat the reveal ceremony. The selected birth details and fortune result are preserved.
+
+The result screen uses semantic section anchors to restore the reader to the corresponding part of the reading after a language switch. Because translated content can have a different length, the exact screen position may shift slightly. If a matching section is unavailable, the app falls back to a broader section or the top of the result.
+
+**Save Image** exports the result in the language currently displayed. The welcome-screen language selection remains separate and unchanged.
+
+Language switching and Save Image have been manually tested. Scroll restoration has also been manually tested, but these browser interactions are not included in the automated BaZi regression-suite count above.
