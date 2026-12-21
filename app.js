@@ -7,6 +7,30 @@ const CHAT_TOTAL_STEPS = 6;
 let _chatStepIndex = 0;
 let _chatState = createDefaultChatState();
 
+const RESULT_SECTION_ANCHORS = [
+  'result-section-overview',
+  'result-section-branch-interactions',
+  'result-section-annual',
+  'result-section-zodiac',
+  'result-section-life-areas',
+  'result-section-career',
+  'result-section-wealth',
+  'result-section-health',
+  'result-section-relationship',
+  'result-section-growth',
+  'result-section-blessing',
+  'result-section-disclaimer',
+  'result-section-actions'
+];
+
+const LIFE_AREA_ANCHOR_IDS = new Set([
+  'result-section-career',
+  'result-section-wealth',
+  'result-section-health',
+  'result-section-relationship',
+  'result-section-growth'
+]);
+
 const GREGORIAN_MONTH_EN = [
   '',
   'January',
@@ -1058,24 +1082,36 @@ function setLanguage(lang, options = {}) {
   }
 }
 
-function getResultSectionCandidates(resultScreen) {
-  if (!resultScreen) return [];
-  const selector = '.section-block, .blessing-block, .disclaimer-block, .disclaimer-box, .action-buttons';
-  return Array.from(resultScreen.querySelectorAll(selector)).filter(el => {
-    const style = window.getComputedStyle(el);
-    if (style.display === 'none' || style.visibility === 'hidden') return false;
-    const rect = el.getBoundingClientRect();
-    return rect.height > 0;
-  });
+function isElementVisibleForScroll(el) {
+  if (!el) return false;
+  const style = window.getComputedStyle(el);
+  if (style.display === 'none' || style.visibility === 'hidden') return false;
+  const rect = el.getBoundingClientRect();
+  return rect.height > 0;
 }
 
-function getSectionKey(el, index) {
-  if (el.classList && el.classList.contains('action-buttons')) return 'id:action-buttons';
-  if (el.id) return `id:${el.id}`;
-  if (el.dataset && el.dataset.resultSection) return `attr:${el.dataset.resultSection}`;
-  const heading = el.querySelector('[id^="title-"], .section-title, .section-heading, .blessing-title');
-  if (heading && heading.id) return `heading:${heading.id}`;
-  return `idx:${index}`;
+function getResultSectionCandidates(resultScreen) {
+  if (!resultScreen) return [];
+  const results = [];
+  for (const anchorId of RESULT_SECTION_ANCHORS) {
+    const el = resultScreen.querySelector(`#${anchorId}`) || document.getElementById(anchorId);
+    if (el && resultScreen.contains(el) && isElementVisibleForScroll(el)) {
+      results.push(el);
+    }
+  }
+  return results;
+}
+
+function getSectionKey(el) {
+  if (!el || !el.id) return null;
+  return RESULT_SECTION_ANCHORS.includes(el.id) ? el.id : null;
+}
+
+function getParentSectionKey(anchorId) {
+  if (LIFE_AREA_ANCHOR_IDS.has(anchorId)) return 'result-section-life-areas';
+  if (anchorId === 'result-section-actions') return 'result-section-disclaimer';
+  if (anchorId === 'result-section-disclaimer') return 'result-section-blessing';
+  return null;
 }
 
 function getResultTopBarOffset(resultScreen) {
@@ -1093,53 +1129,74 @@ function captureActiveResultSection() {
 
   const candidates = getResultSectionCandidates(resultScreen);
   if (candidates.length === 0) {
-    return { key: null, offsetIntoSection: 0, atTop: true };
+    return { key: null, parentKey: null, offsetIntoSection: 0, sectionHeight: 0, atTop: true };
   }
 
   const anchorBottom = getResultTopBarOffset(resultScreen);
-  let chosen = null;
-  let chosenIndex = -1;
+  const referenceLine = anchorBottom + 24;
 
-  for (let i = 0; i < candidates.length; i++) {
-    const el = candidates[i];
-    const rect = el.getBoundingClientRect();
-    if (rect.top <= anchorBottom && rect.bottom > anchorBottom) {
-      chosen = el;
-      chosenIndex = i;
-      break;
-    }
+  const entries = candidates.map(el => ({
+    el,
+    key: getSectionKey(el),
+    rect: el.getBoundingClientRect(),
+    isLifeArea: LIFE_AREA_ANCHOR_IDS.has(el.id)
+  })).filter(entry => entry.key !== null);
+
+  if (entries.length === 0) {
+    return { key: null, parentKey: null, offsetIntoSection: 0, sectionHeight: 0, atTop: true };
   }
 
-  if (!chosen) {
-    let bestDistance = Infinity;
-    for (let i = 0; i < candidates.length; i++) {
-      const el = candidates[i];
-      const rect = el.getBoundingClientRect();
-      if (rect.bottom <= 0) continue;
-      const dist = Math.abs(rect.top - anchorBottom);
-      if (dist < bestDistance) {
-        bestDistance = dist;
-        chosen = el;
-        chosenIndex = i;
+  // 1. Prefer visible sections intersecting the reading reference line (leaf life areas beat parent container).
+  const intersecting = entries.filter(
+    e => e.rect.top <= referenceLine && e.rect.bottom > referenceLine
+  );
+
+  let chosenEntry = null;
+  if (intersecting.length > 0) {
+    const leafIntersecting = intersecting.filter(e => e.key !== 'result-section-life-areas');
+    const pool = leafIntersecting.length > 0 ? leafIntersecting : intersecting;
+    pool.sort((a, b) => a.rect.height - b.rect.height);
+    chosenEntry = pool[0];
+  } else {
+    // 2. Between sections: select the section whose vertical span/midpoint best matches the reading position.
+    const visibleEntries = entries.filter(e => e.rect.bottom > anchorBottom);
+    const pool = visibleEntries.length > 0 ? visibleEntries : entries;
+    let bestScore = Infinity;
+    for (const entry of pool) {
+      const midpoint = (entry.rect.top + entry.rect.bottom) / 2;
+      const distToRef = entry.rect.top > referenceLine
+        ? entry.rect.top - referenceLine
+        : Math.abs(midpoint - referenceLine) * 0.75;
+      const leafBonus = entry.key === 'result-section-life-areas' ? 200 : 0;
+      const score = distToRef + leafBonus;
+      if (score < bestScore) {
+        bestScore = score;
+        chosenEntry = entry;
       }
     }
   }
 
-  if (!chosen) {
-    return { key: null, offsetIntoSection: 0, atTop: true };
+  if (!chosenEntry) {
+    return { key: null, parentKey: null, offsetIntoSection: 0, sectionHeight: 0, atTop: true };
   }
 
-  const key = getSectionKey(chosen, chosenIndex);
-  chosen.dataset.resultSection = key;
-  const rect = chosen.getBoundingClientRect();
-  const offsetIntoSection = Math.max(0, anchorBottom - rect.top);
-
-  return { key, offsetIntoSection, atTop: false };
+  const offsetIntoSection = Math.max(0, anchorBottom - chosenEntry.rect.top);
+  return {
+    key: chosenEntry.key,
+    parentKey: getParentSectionKey(chosenEntry.key),
+    offsetIntoSection,
+    sectionHeight: Math.max(0, chosenEntry.rect.height),
+    atTop: false
+  };
 }
 
 function scrollToResultTop(resultScreen) {
   const fallbackTarget =
-    (resultScreen && resultScreen.querySelector('.fortune-card-body, .fortune-card, #result-title')) ||
+    (resultScreen && (
+      resultScreen.querySelector('#result-section-overview') ||
+      resultScreen.querySelector('.fortune-card-body') ||
+      resultScreen.querySelector('#result-title')
+    )) ||
     resultScreen;
   if (!fallbackTarget) {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
@@ -1151,6 +1208,13 @@ function scrollToResultTop(resultScreen) {
   window.scrollTo({ top: targetTop, left: 0, behavior: 'auto' });
 }
 
+function resolveAnchorElement(resultScreen, key) {
+  if (!key || !RESULT_SECTION_ANCHORS.includes(key)) return null;
+  const el = resultScreen.querySelector(`#${key}`) || document.getElementById(key);
+  if (!el || !resultScreen.contains(el) || !isElementVisibleForScroll(el)) return null;
+  return el;
+}
+
 function restoreResultSectionScroll(snapshot) {
   const resultScreen = document.getElementById('screen-result');
   if (!resultScreen || !resultScreen.classList.contains('active')) return;
@@ -1160,15 +1224,12 @@ function restoreResultSectionScroll(snapshot) {
     return;
   }
 
-  const candidates = getResultSectionCandidates(resultScreen);
-  let target = null;
+  let target = resolveAnchorElement(resultScreen, snapshot.key);
+  let usedFallbackSection = false;
 
-  for (let i = 0; i < candidates.length; i++) {
-    const el = candidates[i];
-    if (el.dataset.resultSection === snapshot.key || getSectionKey(el, i) === snapshot.key) {
-      target = el;
-      break;
-    }
+  if (!target && snapshot.parentKey) {
+    target = resolveAnchorElement(resultScreen, snapshot.parentKey);
+    usedFallbackSection = !!target;
   }
 
   if (!target) {
@@ -1179,7 +1240,14 @@ function restoreResultSectionScroll(snapshot) {
   const offset = getResultTopBarOffset(resultScreen);
   const rect = target.getBoundingClientRect();
   const currentScrollY = window.scrollY || window.pageYOffset || 0;
-  const targetTop = Math.max(0, rect.top + currentScrollY - offset - snapshot.offsetIntoSection);
+
+  let clampedOffset = 0;
+  if (!usedFallbackSection && snapshot.offsetIntoSection > 0) {
+    const maxOffset = Math.max(0, rect.height - 24);
+    clampedOffset = Math.min(snapshot.offsetIntoSection, maxOffset);
+  }
+
+  const targetTop = Math.max(0, rect.top + currentScrollY - offset - clampedOffset);
   window.scrollTo({ top: targetTop, left: 0, behavior: 'auto' });
 }
 

@@ -147,7 +147,7 @@
     
     <div id="fortune-card-body" class="fortune-card-body">
       
-      <div class="section-block">
+      <div class="section-block" id="result-section-overview">
         <h3 id="title-overview" class="section-title">Personal BaZi Overview</h3>
         <p id="result-chart" class="result-chart">(Chart)</p>
         <p id="result-unknown-time-note" class="provisional-banner"></p>
@@ -185,7 +185,7 @@
         </details>
       </div>
 
-      <div class="section-block" id="section-branch-interactions">
+      <div class="section-block" id="result-section-branch-interactions">
         <h3 id="title-branch-interactions" class="section-title">Branch Interactions</h3>
         <p id="branch-interactions-note" class="branch-interactions-note">These are traditional BaZi branch relationships for cultural reference. They do not predict specific events.</p>
         <div id="result-branch-interaction" class="branch-interaction-box">
@@ -193,7 +193,7 @@
         </div>
       </div>
 
-      <div class="section-block">
+      <div class="section-block" id="result-section-annual">
         <h3 id="title-annual" class="section-title">2027 Annual Outlook</h3>
         <p id="result-annual-provisional-note" class="provisional-banner"></p>
         <p id="result-annual-disclaimer" class="annual-disclaimer"></p>
@@ -206,7 +206,7 @@
         <p id="result-annual-guidance" class="sub-text">(Guidance)</p>
       </div>
 
-      <div class="section-block zodiac-card">
+      <div class="section-block zodiac-card" id="result-section-zodiac">
         <h3 id="title-zodiac" class="section-title">Zodiac Outlook</h3>
         <p class="zodiac-intro">
           <span id="zodiac-broad-label">Popular Chinese zodiac overview based on the Chinese New Year boundary — separate from the BaZi Year Pillar (which changes at Li Chun).</span>
@@ -215,11 +215,11 @@
         <p id="result-zodiac-disclaimer" class="zodiac-disclaimer"></p>
       </div>
 
-      <div class="section-block">
+      <div class="section-block" id="result-section-life-areas">
         <h3 id="title-life-areas" class="section-title">Your 2027 Life Areas</h3>
         <p id="result-life-provisional-note" class="provisional-banner"></p>
         
-        <div class="life-area">
+        <div class="life-area" id="result-section-career">
           <h4 id="title-career">Career & Work</h4>
           <div class="sub-label" id="label-career-outlook">Outlook</div>
           <p id="result-career-outlook" class="sub-text"></p>
@@ -231,7 +231,7 @@
           <p id="result-career-guidance" class="sub-text"></p>
         </div>
 
-        <div class="life-area">
+        <div class="life-area" id="result-section-wealth">
           <h4 id="title-wealth">Wealth & Finances</h4>
           <div class="sub-label" id="label-wealth-outlook">Outlook</div>
           <p id="result-wealth-outlook" class="sub-text"></p>
@@ -243,7 +243,7 @@
           <p id="result-wealth-guidance" class="sub-text"></p>
         </div>
 
-        <div class="life-area">
+        <div class="life-area" id="result-section-health">
           <h4 id="title-health">Health & Wellbeing</h4>
           <div class="sub-label" id="label-health-outlook">Outlook</div>
           <p id="result-health-outlook" class="sub-text"></p>
@@ -255,7 +255,7 @@
           <p id="result-health-guidance" class="sub-text"></p>
         </div>
 
-        <div class="life-area">
+        <div class="life-area" id="result-section-relationship">
           <h4 id="title-relationship">Relationships & Family</h4>
           <div class="sub-label" id="label-relationship-outlook">Outlook</div>
           <p id="result-relationship-outlook" class="sub-text"></p>
@@ -267,7 +267,7 @@
           <p id="result-relationship-guidance" class="sub-text"></p>
         </div>
 
-        <div class="life-area">
+        <div class="life-area" id="result-section-growth">
           <h4 id="title-growth">Personal Growth</h4>
           <div class="sub-label" id="label-growth-outlook">Outlook</div>
           <p id="result-growth-outlook" class="sub-text"></p>
@@ -280,19 +280,19 @@
         </div>
       </div>
 
-      <div class="blessing-block">
+      <div class="blessing-block" id="result-section-blessing">
         <h3 id="title-blessing" class="blessing-title">Master's Blessing</h3>
         <p id="result-blessing-provisional-note" class="provisional-banner blessing-provisional-note"></p>
         <p id="result-blessing" class="result-blessing">(Blessing)</p>
       </div>
 
-      <div class="disclaimer-block">
+      <div class="disclaimer-block" id="result-section-disclaimer">
         <p id="disclaimer-text" class="disclaimer-text"></p>
       </div>
 
     </div>
 
-    <div class="action-buttons">
+    <div class="action-buttons" id="result-section-actions">
       <button id="btn-edit">Edit Details</button>
       <button class="btn-save-png" id="btn-save-png">Save Image</button>
       <button class="btn-restart" id="btn-restart">Restart</button>
