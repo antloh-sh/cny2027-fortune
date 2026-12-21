@@ -936,7 +936,8 @@ function syncLanguageToggleButtons(lang) {
   });
 }
 
-function setLanguage(lang) {
+function setLanguage(lang, options = {}) {
+  const { repopulateDates = true } = options;
   currentLang = lang;
   const text = UI_TEXT[lang];
   const copy = getChatCopy(lang);
@@ -1047,7 +1048,9 @@ function setLanguage(lang) {
     }
   }
 
-  populateDates();
+  if (repopulateDates) {
+    populateDates();
+  }
 
   const chatScreen = document.getElementById('screen-chat');
   if (chatScreen && chatScreen.classList.contains('active')) {
@@ -1059,7 +1062,7 @@ function switchResultLanguage(lang) {
   if (lang !== 'en' && lang !== 'zh') return;
   const savedScrollY = window.scrollY || window.pageYOffset || 0;
 
-  setLanguage(lang);
+  setLanguage(lang, { repopulateDates: false });
   saveSession();
 
   if (typeof renderFortuneForLanguage === 'function') {
@@ -1069,7 +1072,7 @@ function switchResultLanguage(lang) {
   syncLanguageToggleButtons(lang);
 
   requestAnimationFrame(() => {
-    window.scrollTo({ top: savedScrollY, left: 0, behavior: 'instant' });
+    window.scrollTo({ top: savedScrollY, left: 0, behavior: 'auto' });
   });
 }
 
