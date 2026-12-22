@@ -1054,6 +1054,15 @@ body {
   line-height: 1.5;
 }
 
+.result-attribution {
+  margin: 12px 0 0;
+  text-align: center;
+  color: rgba(92, 40, 32, 0.62);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
 .kv-row {
   margin-bottom: 6px;
   font-size: 0.96rem;
