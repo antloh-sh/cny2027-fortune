@@ -1026,7 +1026,10 @@ function setLanguage(lang, options = {}) {
     'btn-skip': text.btn_skip,
     'disclaimer-text': lang === 'en'
       ? 'Chinese metaphysical interpretations are based on traditional cultural systems and are intended for entertainment and personal reflection. They should not be treated as guaranteed predictions or professional medical, financial, or legal advice.'
-      : '中华传统命理与生肖解析源于传统文化体系，仅供娱乐与个人参考启发，不构成任何确定性预言，亦不可替代专业医疗、财务或法律建议。'
+      : '中华传统命理与生肖解析源于传统文化体系，仅供娱乐与个人参考启发，不构成任何确定性预言，亦不可替代专业医疗、财务或法律建议。',
+    'result-attribution': lang === 'en'
+      ? 'Developed by Sheng Hong Active Ageing Centre'
+      : '由城隍活跃乐龄护理中心开发'
   };
 
   for (const [id, val] of Object.entries(ids)) {
