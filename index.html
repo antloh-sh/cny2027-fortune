@@ -290,6 +290,8 @@
         <p id="disclaimer-text" class="disclaimer-text"></p>
       </div>
 
+      <p id="result-attribution" class="result-attribution">Developed by Sheng Hong Active Ageing Centre</p>
+
     </div>
 
     <div class="action-buttons" id="result-section-actions">
@@ -315,7 +317,7 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('Service Worker registered!', reg);
-          caches.open('cny2027-bazi-cache-v44').then((cache) => {
+          caches.open('cny2027-bazi-cache-v45').then((cache) => {
             cache.keys().then((keys) => {
               if (keys.length > 0) {
                 const badge = document.getElementById('offline-badge');
